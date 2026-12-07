@@ -1,5 +1,5 @@
 {
-  "version": "H01-v0.1",
+  "version": "H01-v0.2",
   "units": "mm",
   "status": "design proposal; field measurement and manufacturing review pending",
   "cabinet": {
@@ -95,18 +95,55 @@
       "z": 400,
       "width": 940,
       "height": 400,
-      "cols": 2,
       "rows": 2,
-      "middle_rail": 20,
-      "clear": [
-        420,
-        150,
-        350
-      ],
-      "item_limit": [
-        400,
-        130,
-        320
+      "layout": "mixed rows: lower 2 large cells; upper 4 small cells",
+      "rows_layout": [
+        {
+          "z": 400,
+          "height": 200,
+          "module_widths": [
+            460,
+            460
+          ],
+          "gaps": [
+            20
+          ],
+          "clear": [
+            420,
+            150,
+            350
+          ],
+          "item_limit": [
+            400,
+            130,
+            320
+          ]
+        },
+        {
+          "z": 600,
+          "height": 200,
+          "module_widths": [
+            225,
+            225,
+            225,
+            225
+          ],
+          "gaps": [
+            10,
+            20,
+            10
+          ],
+          "clear": [
+            185,
+            150,
+            350
+          ],
+          "item_limit": [
+            165,
+            130,
+            320
+          ]
+        }
       ]
     }
   ],
@@ -560,10 +597,10 @@
     {
       "id": "T01",
       "zone": "T",
-      "x": 30.0,
-      "z": 400.0,
-      "module_width": 460.0,
-      "module_height": 200.0,
+      "x": 30,
+      "z": 400,
+      "module_width": 460,
+      "module_height": 200,
       "clear": [
         420,
         150,
@@ -574,15 +611,16 @@
         130,
         320
       ],
-      "suggested_content": "用户商品"
+      "suggested_content": "用户商品",
+      "size_class": "large"
     },
     {
       "id": "T02",
       "zone": "T",
-      "x": 510.0,
-      "z": 400.0,
-      "module_width": 460.0,
-      "module_height": 200.0,
+      "x": 510,
+      "z": 400,
+      "module_width": 460,
+      "module_height": 200,
       "clear": [
         420,
         150,
@@ -593,46 +631,90 @@
         130,
         320
       ],
-      "suggested_content": "用户商品"
+      "suggested_content": "用户商品",
+      "size_class": "large"
     },
     {
       "id": "T03",
       "zone": "T",
-      "x": 30.0,
-      "z": 600.0,
-      "module_width": 460.0,
-      "module_height": 200.0,
+      "x": 30,
+      "z": 600,
+      "module_width": 225,
+      "module_height": 200,
       "clear": [
-        420,
+        185,
         150,
         350
       ],
       "item_limit": [
-        400,
+        165,
         130,
         320
       ],
-      "suggested_content": "用户商品"
+      "suggested_content": "用户商品",
+      "size_class": "small"
     },
     {
       "id": "T04",
       "zone": "T",
-      "x": 510.0,
-      "z": 600.0,
-      "module_width": 460.0,
-      "module_height": 200.0,
+      "x": 265,
+      "z": 600,
+      "module_width": 225,
+      "module_height": 200,
       "clear": [
-        420,
+        185,
         150,
         350
       ],
       "item_limit": [
-        400,
+        165,
         130,
         320
       ],
-      "suggested_content": "用户商品"
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    },
+    {
+      "id": "T05",
+      "zone": "T",
+      "x": 510,
+      "z": 600,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        350
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    },
+    {
+      "id": "T06",
+      "zone": "T",
+      "x": 745,
+      "z": 600,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        350
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
     }
   ],
-  "clear_volume_litres": 222.6
+  "clear_volume_litres": 217.35,
+  "revision_date": "2026-12-08"
 }

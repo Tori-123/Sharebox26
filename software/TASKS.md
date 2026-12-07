@@ -64,7 +64,7 @@ GitHub：[S03 / #11](https://github.com/Tori-123/Sharebox26/issues/11)。
 
 **设计格口预留、卖家存入、买家取出与库存状态**
 
-新增设计输入：[H01 初版方案](../hardware/deliverables/H01-layout/README.md) 建议 24 个独立门，包含湿伞归还周转与用户自主交易格。用户提出出售 / 租借方向，需分别建模销售库存与租借资产的租出、归还、检查、重新可借；不得以门已关闭直接认定资产归还合格。
+新增设计输入：[H01 初版方案](../hardware/deliverables/H01-layout/README.md) 建议 26 个独立门，包含湿伞归还周转与用户自主交易格。用户提出出售 / 租借方向，需分别建模销售库存与租借资产的租出、归还、检查、重新可借；不得以门已关闭直接认定资产归还合格。
 
 GitHub：[S04 / #12](https://github.com/Tori-123/Sharebox26/issues/12)。
 

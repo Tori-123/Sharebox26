@@ -124,6 +124,8 @@ GitHub：[R08 / #25](https://github.com/Tori-123/Sharebox26/issues/25)。
 
 **确认校园交易边界、角色与完整履约流程**
 
+新增输入：用户已提供物品偏好问卷、新布局草图，并提出物品可出售或租借。参考 [H01 初版方案](../hardware/deliverables/H01-layout/README.md)；逐品类租售划分、租借资产与归还检查、计费及可能的押金规则仍需本任务确认，不能把租借等同于普通售卖。
+
 GitHub：[D01 / #1](https://github.com/Tori-123/Sharebox26/issues/1)。
 
 前置依赖：[R08 / #25](https://github.com/Tori-123/Sharebox26/issues/25)。

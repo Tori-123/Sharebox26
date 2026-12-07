@@ -1,0 +1,638 @@
+{
+  "version": "H01-v0.1",
+  "units": "mm",
+  "status": "design proposal; field measurement and manufacturing review pending",
+  "cabinet": {
+    "width": 1000,
+    "depth": 450,
+    "height": 2000,
+    "base_height": 400,
+    "trade_height": 400,
+    "upper_height": 840,
+    "header_height": 360
+  },
+  "depth_budget": {
+    "door_envelope": 20,
+    "front_fittings": 30,
+    "max_clear_depth": 350,
+    "rear_cable_zone": 40,
+    "back_allowance": 10
+  },
+  "width_budget": {
+    "left_frame": 30,
+    "A": 500,
+    "divider_AB": 20,
+    "B": 200,
+    "divider_BC": 20,
+    "C": 200,
+    "right_frame": 30
+  },
+  "zones": [
+    {
+      "id": "A",
+      "name": "其他物品",
+      "x": 30,
+      "z": 800,
+      "width": 500,
+      "height": 840,
+      "cols": 2,
+      "rows": 6,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ]
+    },
+    {
+      "id": "B",
+      "name": "便携伞",
+      "x": 550,
+      "z": 800,
+      "width": 200,
+      "height": 840,
+      "cols": 1,
+      "rows": 4,
+      "clear": [
+        150,
+        160,
+        350
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ]
+    },
+    {
+      "id": "C",
+      "name": "罐装饮品",
+      "x": 770,
+      "z": 800,
+      "width": 200,
+      "height": 840,
+      "cols": 1,
+      "rows": 4,
+      "clear": [
+        150,
+        160,
+        300
+      ],
+      "item_limit": [
+        110,
+        130,
+        260
+      ]
+    },
+    {
+      "id": "T",
+      "name": "自主交易",
+      "x": 30,
+      "z": 400,
+      "width": 940,
+      "height": 400,
+      "cols": 2,
+      "rows": 2,
+      "middle_rail": 20,
+      "clear": [
+        420,
+        150,
+        350
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ]
+    }
+  ],
+  "survey": {
+    "sample_count": 64,
+    "sample_count_status": "inferred from supplied percentages; verify against original survey",
+    "rows": [
+      [
+        "蓝/黑色笔",
+        22,
+        "34.38"
+      ],
+      [
+        "铅笔/橡皮",
+        22,
+        "34.38"
+      ],
+      [
+        "纸巾/湿巾",
+        21,
+        "32.81"
+      ],
+      [
+        "卫生巾/棉条",
+        13,
+        "20.31"
+      ],
+      [
+        "手机充电器/充电线",
+        34,
+        "53.13"
+      ],
+      [
+        "充电宝",
+        16,
+        "25.00"
+      ],
+      [
+        "计算器",
+        23,
+        "35.94"
+      ],
+      [
+        "雨伞",
+        27,
+        "42.19"
+      ],
+      [
+        "U盘",
+        8,
+        "12.50"
+      ],
+      [
+        "便利贴/小笔记本",
+        13,
+        "20.31"
+      ],
+      [
+        "剪刀/胶带/订书机",
+        20,
+        "31.25"
+      ],
+      [
+        "口罩",
+        14,
+        "21.88"
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "A01",
+      "zone": "A",
+      "x": 30.0,
+      "z": 800.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "充电器/线①"
+    },
+    {
+      "id": "A02",
+      "zone": "A",
+      "x": 280.0,
+      "z": 800.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "计算器"
+    },
+    {
+      "id": "A03",
+      "zone": "A",
+      "x": 30.0,
+      "z": 940.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "充电器/线②"
+    },
+    {
+      "id": "A04",
+      "zone": "A",
+      "x": 280.0,
+      "z": 940.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "纸巾/湿巾"
+    },
+    {
+      "id": "A05",
+      "zone": "A",
+      "x": 30.0,
+      "z": 1080.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "蓝/黑色笔"
+    },
+    {
+      "id": "A06",
+      "zone": "A",
+      "x": 280.0,
+      "z": 1080.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "铅笔/橡皮"
+    },
+    {
+      "id": "A07",
+      "zone": "A",
+      "x": 30.0,
+      "z": 1220.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "充电宝"
+    },
+    {
+      "id": "A08",
+      "zone": "A",
+      "x": 280.0,
+      "z": 1220.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "卫生用品"
+    },
+    {
+      "id": "A09",
+      "zone": "A",
+      "x": 30.0,
+      "z": 1360.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "口罩"
+    },
+    {
+      "id": "A10",
+      "zone": "A",
+      "x": 280.0,
+      "z": 1360.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "工具套装"
+    },
+    {
+      "id": "A11",
+      "zone": "A",
+      "x": 30.0,
+      "z": 1500.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "便签/小本"
+    },
+    {
+      "id": "A12",
+      "zone": "A",
+      "x": 280.0,
+      "z": 1500.0,
+      "module_width": 250.0,
+      "module_height": 140.0,
+      "clear": [
+        200,
+        100,
+        300
+      ],
+      "item_limit": [
+        180,
+        80,
+        260
+      ],
+      "suggested_content": "U盘"
+    },
+    {
+      "id": "B01",
+      "zone": "B",
+      "x": 550.0,
+      "z": 800.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        350
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B02",
+      "zone": "B",
+      "x": 550.0,
+      "z": 1010.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        350
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B03",
+      "zone": "B",
+      "x": 550.0,
+      "z": 1220.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        350
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B04",
+      "zone": "B",
+      "x": 550.0,
+      "z": 1430.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        350
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "C01",
+      "zone": "C",
+      "x": 770.0,
+      "z": 800.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        300
+      ],
+      "item_limit": [
+        110,
+        130,
+        260
+      ],
+      "suggested_content": "单罐饮品"
+    },
+    {
+      "id": "C02",
+      "zone": "C",
+      "x": 770.0,
+      "z": 1010.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        300
+      ],
+      "item_limit": [
+        110,
+        130,
+        260
+      ],
+      "suggested_content": "单罐饮品"
+    },
+    {
+      "id": "C03",
+      "zone": "C",
+      "x": 770.0,
+      "z": 1220.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        300
+      ],
+      "item_limit": [
+        110,
+        130,
+        260
+      ],
+      "suggested_content": "单罐饮品"
+    },
+    {
+      "id": "C04",
+      "zone": "C",
+      "x": 770.0,
+      "z": 1430.0,
+      "module_width": 200.0,
+      "module_height": 210.0,
+      "clear": [
+        150,
+        160,
+        300
+      ],
+      "item_limit": [
+        110,
+        130,
+        260
+      ],
+      "suggested_content": "单罐饮品"
+    },
+    {
+      "id": "T01",
+      "zone": "T",
+      "x": 30.0,
+      "z": 400.0,
+      "module_width": 460.0,
+      "module_height": 200.0,
+      "clear": [
+        420,
+        150,
+        350
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品"
+    },
+    {
+      "id": "T02",
+      "zone": "T",
+      "x": 510.0,
+      "z": 400.0,
+      "module_width": 460.0,
+      "module_height": 200.0,
+      "clear": [
+        420,
+        150,
+        350
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品"
+    },
+    {
+      "id": "T03",
+      "zone": "T",
+      "x": 30.0,
+      "z": 600.0,
+      "module_width": 460.0,
+      "module_height": 200.0,
+      "clear": [
+        420,
+        150,
+        350
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品"
+    },
+    {
+      "id": "T04",
+      "zone": "T",
+      "x": 510.0,
+      "z": 600.0,
+      "module_width": 460.0,
+      "module_height": 200.0,
+      "clear": [
+        420,
+        150,
+        350
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品"
+    }
+  ],
+  "clear_volume_litres": 222.6
+}

@@ -64,6 +64,8 @@ GitHub：[S03 / #11](https://github.com/Tori-123/Sharebox26/issues/11)。
 
 **设计格口预留、卖家存入、买家取出与库存状态**
 
+新增设计输入：[H01 初版方案](../hardware/deliverables/H01-layout/README.md) 建议 24 个独立门，包含湿伞归还周转与用户自主交易格。用户提出出售 / 租借方向，需分别建模销售库存与租借资产的租出、归还、检查、重新可借；不得以门已关闭直接认定资产归还合格。
+
 GitHub：[S04 / #12](https://github.com/Tori-123/Sharebox26/issues/12)。
 
 前置依赖：[S01 / #7](https://github.com/Tori-123/Sharebox26/issues/7), [S03 / #11](https://github.com/Tori-123/Sharebox26/issues/11), [H01 / #2](https://github.com/Tori-123/Sharebox26/issues/2), [H03 / #4](https://github.com/Tori-123/Sharebox26/issues/4)。
@@ -81,6 +83,8 @@ GitHub：[S04 / #12](https://github.com/Tori-123/Sharebox26/issues/12)。
 ## S05
 
 **确定小程序交易与付款、卖家结算及争议处理**
+
+新增设计输入：针对本次提出的租借方向，区分商品售出、资产租出、归还和异常处理；按 D01 确认的规则设计租费、可能的押金、逾期及退款，不自行设定收费。网页仍不提供交易或付款入口。
 
 GitHub：[S05 / #13](https://github.com/Tori-123/Sharebox26/issues/13)。
 

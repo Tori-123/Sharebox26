@@ -1,5 +1,5 @@
 {
-  "version": "H01-v0.2",
+  "version": "H01-v0.3",
   "units": "mm",
   "status": "design proposal; field measurement and manufacturing review pending",
   "cabinet": {
@@ -20,11 +20,11 @@
   },
   "width_budget": {
     "left_frame": 30,
-    "A": 500,
+    "A": 450,
     "divider_AB": 20,
     "B": 200,
     "divider_BC": 20,
-    "C": 200,
+    "C": 250,
     "right_frame": 30
   },
   "zones": [
@@ -33,17 +33,17 @@
       "name": "其他物品",
       "x": 30,
       "z": 800,
-      "width": 500,
+      "width": 450,
       "height": 840,
       "cols": 2,
       "rows": 6,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ]
@@ -51,7 +51,7 @@
     {
       "id": "B",
       "name": "便携伞",
-      "x": 550,
+      "x": 500,
       "z": 800,
       "width": 200,
       "height": 840,
@@ -70,22 +70,22 @@
     },
     {
       "id": "C",
-      "name": "罐装饮品",
-      "x": 770,
+      "name": "纸质笔记本",
+      "x": 720,
       "z": 800,
-      "width": 200,
+      "width": 250,
       "height": 840,
       "cols": 1,
       "rows": 4,
       "clear": [
-        150,
+        200,
         160,
         300
       ],
       "item_limit": [
-        110,
-        130,
-        260
+        185,
+        60,
+        270
       ]
     },
     {
@@ -217,17 +217,17 @@
     {
       "id": "A01",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 800.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -236,17 +236,17 @@
     {
       "id": "A02",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 800.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -255,17 +255,17 @@
     {
       "id": "A03",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 940.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -274,17 +274,17 @@
     {
       "id": "A04",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 940.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -293,17 +293,17 @@
     {
       "id": "A05",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 1080.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -312,17 +312,17 @@
     {
       "id": "A06",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 1080.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -331,17 +331,17 @@
     {
       "id": "A07",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 1220.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -350,17 +350,17 @@
     {
       "id": "A08",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 1220.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -369,17 +369,17 @@
     {
       "id": "A09",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 1360.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -388,17 +388,17 @@
     {
       "id": "A10",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 1360.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -407,36 +407,36 @@
     {
       "id": "A11",
       "zone": "A",
-      "x": 30.0,
+      "x": 30,
       "z": 1500.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
-      "suggested_content": "便签/小本"
+      "suggested_content": "便利贴"
     },
     {
       "id": "A12",
       "zone": "A",
-      "x": 280.0,
+      "x": 255,
       "z": 1500.0,
-      "module_width": 250.0,
+      "module_width": 225,
       "module_height": 140.0,
       "clear": [
-        200,
+        175,
         100,
         300
       ],
       "item_limit": [
-        180,
+        155,
         80,
         260
       ],
@@ -445,7 +445,7 @@
     {
       "id": "B01",
       "zone": "B",
-      "x": 550.0,
+      "x": 500,
       "z": 800.0,
       "module_width": 200.0,
       "module_height": 210.0,
@@ -464,7 +464,7 @@
     {
       "id": "B02",
       "zone": "B",
-      "x": 550.0,
+      "x": 500,
       "z": 1010.0,
       "module_width": 200.0,
       "module_height": 210.0,
@@ -483,7 +483,7 @@
     {
       "id": "B03",
       "zone": "B",
-      "x": 550.0,
+      "x": 500,
       "z": 1220.0,
       "module_width": 200.0,
       "module_height": 210.0,
@@ -502,7 +502,7 @@
     {
       "id": "B04",
       "zone": "B",
-      "x": 550.0,
+      "x": 500,
       "z": 1430.0,
       "module_width": 200.0,
       "module_height": 210.0,
@@ -521,78 +521,78 @@
     {
       "id": "C01",
       "zone": "C",
-      "x": 770.0,
+      "x": 720,
       "z": 800.0,
-      "module_width": 200.0,
+      "module_width": 250,
       "module_height": 210.0,
       "clear": [
-        150,
+        200,
         160,
         300
       ],
       "item_limit": [
-        110,
-        130,
-        260
+        185,
+        60,
+        270
       ],
-      "suggested_content": "单罐饮品"
+      "suggested_content": "纸质笔记本"
     },
     {
       "id": "C02",
       "zone": "C",
-      "x": 770.0,
+      "x": 720,
       "z": 1010.0,
-      "module_width": 200.0,
+      "module_width": 250,
       "module_height": 210.0,
       "clear": [
-        150,
+        200,
         160,
         300
       ],
       "item_limit": [
-        110,
-        130,
-        260
+        185,
+        60,
+        270
       ],
-      "suggested_content": "单罐饮品"
+      "suggested_content": "纸质笔记本"
     },
     {
       "id": "C03",
       "zone": "C",
-      "x": 770.0,
+      "x": 720,
       "z": 1220.0,
-      "module_width": 200.0,
+      "module_width": 250,
       "module_height": 210.0,
       "clear": [
-        150,
+        200,
         160,
         300
       ],
       "item_limit": [
-        110,
-        130,
-        260
+        185,
+        60,
+        270
       ],
-      "suggested_content": "单罐饮品"
+      "suggested_content": "纸质笔记本"
     },
     {
       "id": "C04",
       "zone": "C",
-      "x": 770.0,
+      "x": 720,
       "z": 1430.0,
-      "module_width": 200.0,
+      "module_width": 250,
       "module_height": 210.0,
       "clear": [
-        150,
+        200,
         160,
         300
       ],
       "item_limit": [
-        110,
-        130,
-        260
+        185,
+        60,
+        270
       ],
-      "suggested_content": "单罐饮品"
+      "suggested_content": "纸质笔记本"
     },
     {
       "id": "T01",
@@ -715,6 +715,7 @@
       "size_class": "small"
     }
   ],
-  "clear_volume_litres": 217.35,
-  "revision_date": "2026-12-08"
+  "clear_volume_litres": 217.95,
+  "revision_date": "2026-12-08",
+  "revision_note": "学校不允许销售饮料，C区改售纸质笔记本并兼容A5/B5；C区加宽50mm，A区减宽50mm，B/T区保留尺寸与格数。"
 }

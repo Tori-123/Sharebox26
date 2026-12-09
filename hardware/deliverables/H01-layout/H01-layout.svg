@@ -1,121 +1,121 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420">
 <rect width="100%" height="100%" fill="#f5f7fb"/>
-<text x="70" y="85" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="40" fill="#172b42">Sharebox26 · H01 柜体与格口布局</text>
-<text x="72" y="125" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#526b84">H01-v0.4 · 2026-12-09 · 用户确认保留26门；净尺寸仍待实物、场地和配件复核</text>
+<text x="70" y="85" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="40" fill="#172b42">Sharebox26 · H01 横向分层布局</text>
+<text x="72" y="125" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#526b84">H01-v0.5 · 2026-12-09 · 上其他物品 / 中用户商品 / 下折叠伞与笔记本 · 每格尺寸保持</text>
 <rect x="70" y="150" width="1070" height="1120" rx="18" fill="#ffffff" stroke="#dae2eb" stroke-width="1"/>
 <rect x="1170" y="150" width="560" height="1120" rx="18" fill="#ffffff" stroke="#dae2eb" stroke-width="1"/>
-<rect x="180" y="220" width="480.0" height="960.0" rx="8" fill="#e7edf3" stroke="#60758b" stroke-width="2"/>
-<rect x="180" y="220.0" width="480" height="172.79999999999998" rx="8" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
-<text x="420" y="286" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#1c405c">SHAREBOX</text>
-<text x="420" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#405b78">说明 / 公共标识 / 维护预留</text>
-<text x="420" y="355" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#60758b">非商品格，不配置大屏</text>
-<rect x="196.4" y="730.8" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="751.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A01</text>
-<text x="248.4" y="770.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电器/线</text>
-<rect x="291.4" y="755.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="730.8" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="751.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A02</text>
-<text x="356.4" y="770.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">计算器</text>
-<rect x="399.4" y="755.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="196.4" y="663.5999999999999" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="684.5999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A03</text>
-<text x="248.4" y="703.1999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电器/线</text>
-<rect x="291.4" y="688.1999999999999" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="663.5999999999999" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="684.5999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A04</text>
-<text x="356.4" y="703.1999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">纸巾/湿巾</text>
-<rect x="399.4" y="688.1999999999999" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="196.4" y="596.4" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="617.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A05</text>
-<text x="248.4" y="636.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">蓝/黑色笔</text>
-<rect x="291.4" y="621.0" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="596.4" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="617.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A06</text>
-<text x="356.4" y="636.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">铅笔/橡皮</text>
-<rect x="399.4" y="621.0" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="196.4" y="529.2" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="550.2" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A07</text>
-<text x="248.4" y="568.8000000000001" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电宝</text>
-<rect x="291.4" y="553.8000000000001" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="529.2" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="550.2" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A08</text>
-<text x="356.4" y="568.8000000000001" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">卫生用品</text>
-<rect x="399.4" y="553.8000000000001" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="196.4" y="462.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="483.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A09</text>
-<text x="248.4" y="501.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">口罩</text>
-<rect x="291.4" y="486.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="462.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="483.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A10</text>
-<text x="356.4" y="501.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">工具套装</text>
-<rect x="399.4" y="486.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="196.4" y="394.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="204.4" y="415.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A11</text>
-<text x="248.4" y="434.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">便利贴</text>
-<rect x="291.4" y="419.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="304.4" y="394.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="312.4" y="415.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A12</text>
-<text x="356.4" y="434.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">U盘</text>
-<rect x="399.4" y="419.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
-<rect x="422.0" y="697.2" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
-<text x="430.0" y="718.2" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B01</text>
-<text x="468.0" y="756.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
-<rect x="505.0" y="738.6" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
-<rect x="422.0" y="596.4" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
-<text x="430.0" y="617.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B02</text>
-<text x="468.0" y="655.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
-<rect x="505.0" y="637.8" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
-<rect x="422.0" y="495.59999999999997" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
-<text x="430.0" y="516.5999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B03</text>
-<text x="468.0" y="555.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
-<rect x="505.0" y="537.0" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
-<rect x="422.0" y="394.79999999999995" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
-<text x="430.0" y="415.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B04</text>
-<text x="468.0" y="454.19999999999993" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
-<rect x="505.0" y="436.19999999999993" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
-<rect x="527.5999999999999" y="697.2" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
-<text x="535.5999999999999" y="718.2" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C01</text>
-<text x="585.5999999999999" y="756.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
-<rect x="634.5999999999999" y="738.6" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
-<rect x="527.5999999999999" y="596.4" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
-<text x="535.5999999999999" y="617.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C02</text>
-<text x="585.5999999999999" y="655.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
-<rect x="634.5999999999999" y="637.8" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
-<rect x="527.5999999999999" y="495.59999999999997" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
-<text x="535.5999999999999" y="516.5999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C03</text>
-<text x="585.5999999999999" y="555.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
-<rect x="634.5999999999999" y="537.0" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
-<rect x="527.5999999999999" y="394.79999999999995" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
-<text x="535.5999999999999" y="415.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C04</text>
-<text x="585.5999999999999" y="454.19999999999993" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
-<rect x="634.5999999999999" y="436.19999999999993" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
-<rect x="196.4" y="894.0" width="216.79999999999998" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="204.4" y="915.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T01</text>
-<text x="304.8" y="951.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="404.2" y="933.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
-<rect x="426.79999999999995" y="894.0" width="216.79999999999998" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="434.79999999999995" y="915.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T02</text>
-<text x="535.1999999999999" y="951.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="634.5999999999999" y="933.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
-<rect x="196.4" y="798.0" width="104.0" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="204.4" y="819.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T03</text>
-<text x="248.4" y="855.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="291.4" y="837.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
-<rect x="309.2" y="798.0" width="104.0" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="317.2" y="819.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T04</text>
-<text x="361.2" y="855.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="404.2" y="837.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
-<rect x="426.79999999999995" y="798.0" width="104.0" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="434.79999999999995" y="819.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T05</text>
-<text x="478.79999999999995" y="855.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="521.8" y="837.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
-<rect x="539.5999999999999" y="798.0" width="104.0" height="92.0" rx="4" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="547.5999999999999" y="819.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8974bf">T06</text>
-<text x="591.5999999999999" y="855.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
-<rect x="634.5999999999999" y="837.0" width="3" height="14" rx="1" fill="#8974bf" stroke="#8974bf" stroke-width="1"/>
+<rect x="180" y="220" width="480" height="960" rx="8" fill="#e7edf3" stroke="#60758b" stroke-width="2"/>
+<rect x="180" y="220.0" width="480" height="153.6" rx="8" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
+<text x="420" y="284" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#1c405c">SHAREBOX</text>
+<text x="420" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#405b78">标识 / 说明 / 排水顶面协调区</text>
+<rect x="191.4" y="581.8" width="457.2" height="198.0" rx="5" fill="#f3edff" stroke="#7451b1" stroke-width="3"/>
+<rect x="206.0" y="510.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="213.0" y="530.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A01</text>
+<text x="258.0" y="549.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电器/线</text>
+<rect x="301.0" y="534.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="314.0" y="510.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="321.0" y="530.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A02</text>
+<text x="366.0" y="549.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">计算器</text>
+<rect x="409.0" y="534.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="422.0" y="510.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="429.0" y="530.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A03</text>
+<text x="474.0" y="549.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电器/线</text>
+<rect x="517.0" y="534.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="530.0" y="510.0" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="537.0" y="530.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A04</text>
+<text x="582.0" y="549.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">纸巾/湿巾</text>
+<rect x="625.0" y="534.6" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="206.0" y="442.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="213.0" y="462.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A05</text>
+<text x="258.0" y="482.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">蓝/黑色笔</text>
+<rect x="301.0" y="467.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="314.0" y="442.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="321.0" y="462.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A06</text>
+<text x="366.0" y="482.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">铅笔/橡皮</text>
+<rect x="409.0" y="467.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="422.0" y="442.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="429.0" y="462.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A07</text>
+<text x="474.0" y="482.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">充电宝</text>
+<rect x="517.0" y="467.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="530.0" y="442.79999999999995" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="537.0" y="462.79999999999995" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A08</text>
+<text x="582.0" y="482.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">卫生用品</text>
+<rect x="625.0" y="467.4" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="206.0" y="375.6" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="213.0" y="395.6" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A09</text>
+<text x="258.0" y="415.20000000000005" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">口罩</text>
+<rect x="301.0" y="400.20000000000005" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="314.0" y="375.6" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="321.0" y="395.6" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A10</text>
+<text x="366.0" y="415.20000000000005" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">工具套装</text>
+<rect x="409.0" y="400.20000000000005" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="422.0" y="375.6" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="429.0" y="395.6" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A11</text>
+<text x="474.0" y="415.20000000000005" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">便利贴</text>
+<rect x="517.0" y="400.20000000000005" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="530.0" y="375.6" width="104.0" height="63.2" rx="4" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="537.0" y="395.6" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5d94c8">A12</text>
+<text x="582.0" y="415.20000000000005" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#24405a">U盘</text>
+<rect x="625.0" y="400.20000000000005" width="3" height="14" rx="1" fill="#5d94c8" stroke="#5d94c8" stroke-width="1"/>
+<rect x="196.4" y="889.1999999999999" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
+<text x="203.4" y="909.1999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B01</text>
+<text x="242.4" y="948.5999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
+<rect x="279.4" y="930.5999999999999" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
+<rect x="292.4" y="889.1999999999999" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
+<text x="299.4" y="909.1999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B02</text>
+<text x="338.4" y="948.5999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
+<rect x="375.4" y="930.5999999999999" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
+<rect x="196.4" y="788.4" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
+<text x="203.4" y="808.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B03</text>
+<text x="242.4" y="847.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
+<rect x="279.4" y="829.8" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
+<rect x="292.4" y="788.4" width="92.0" height="96.8" rx="4" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
+<text x="299.4" y="808.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3a9d8a">B04</text>
+<text x="338.4" y="847.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">折叠伞</text>
+<rect x="375.4" y="829.8" width="3" height="14" rx="1" fill="#3a9d8a" stroke="#3a9d8a" stroke-width="1"/>
+<rect x="398.0" y="889.1999999999999" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
+<text x="405.0" y="909.1999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C01</text>
+<text x="456.0" y="948.5999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
+<rect x="505.0" y="930.5999999999999" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
+<rect x="518.0" y="889.1999999999999" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
+<text x="525.0" y="909.1999999999999" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C02</text>
+<text x="576.0" y="948.5999999999999" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
+<rect x="625.0" y="930.5999999999999" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
+<rect x="398.0" y="788.4" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
+<text x="405.0" y="808.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C03</text>
+<text x="456.0" y="847.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
+<rect x="505.0" y="829.8" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
+<rect x="518.0" y="788.4" width="116.0" height="96.8" rx="4" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
+<text x="525.0" y="808.4" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#c59636">C04</text>
+<text x="576.0" y="847.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">纸质笔记本</text>
+<rect x="625.0" y="829.8" width="3" height="14" rx="1" fill="#c59636" stroke="#c59636" stroke-width="1"/>
+<rect x="196.4" y="682.8" width="216.79999999999998" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="203.4" y="702.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T01</text>
+<text x="304.8" y="739.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="404.2" y="721.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
+<rect x="426.79999999999995" y="682.8" width="216.79999999999998" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="433.79999999999995" y="702.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T02</text>
+<text x="535.1999999999999" y="739.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="634.5999999999999" y="721.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
+<rect x="196.4" y="586.8" width="104.0" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="203.4" y="606.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T03</text>
+<text x="248.4" y="643.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="291.4" y="625.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
+<rect x="309.2" y="586.8" width="104.0" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="316.2" y="606.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T04</text>
+<text x="361.2" y="643.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="404.2" y="625.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
+<rect x="426.79999999999995" y="586.8" width="104.0" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="433.79999999999995" y="606.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T05</text>
+<text x="478.79999999999995" y="643.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="521.8" y="625.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
+<rect x="539.5999999999999" y="586.8" width="104.0" height="92.0" rx="4" fill="#e7dcff" stroke="#7451b1" stroke-width="2"/>
+<text x="546.5999999999999" y="606.8" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#7451b1">T06</text>
+<text x="591.5999999999999" y="643.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#24405a">用户商品</text>
+<rect x="634.5999999999999" y="625.8" width="3" height="14" rx="1" fill="#7451b1" stroke="#7451b1" stroke-width="1"/>
 <rect x="180" y="988.0" width="480" height="192.0" rx="6" fill="#dce4ec" stroke="#8ba0b2" stroke-width="1"/>
 <text x="420" y="1065.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" fill="#405b78">设备 / 检修底座</text>
-<text x="420" y="1104.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#60758b">400 mm · 不计入用户商品容量</text>
+<text x="420" y="1103.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#60758b">400 mm · 湿区与设备舱隔离待H02复核</text>
 <line x1="180" y1="185" x2="660" y2="185" stroke="#53677f" stroke-width="2"/>
 <line x1="180" y1="185" x2="189.00447102352678" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
 <line x1="180" y1="185" x2="189.00447102352678" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
@@ -135,40 +135,47 @@
 <line x1="710" y1="988.0" x2="705.6503446588877" y2="997.0044710235268" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="1180.0" x2="705.6503446588877" y2="1170.9955289764732" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="1180.0" x2="714.3496553411123" y2="1170.9955289764732" stroke="#53677f" stroke-width="2"/>
-<text x="746" y="1092.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">400</text>
+<text x="751" y="1092.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">400</text>
 <line x1="660" y1="988.0" x2="703" y2="988.0" stroke="#718096" stroke-width="1"/>
-<line x1="710" y1="796.0" x2="710" y2="988.0" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="796.0" x2="714.3496553411123" y2="805.0044710235268" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="796.0" x2="705.6503446588877" y2="805.0044710235268" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="786.4" x2="710" y2="988.0" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="786.4" x2="714.3496553411123" y2="795.4044710235268" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="786.4" x2="705.6503446588877" y2="795.4044710235268" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="988.0" x2="705.6503446588877" y2="978.9955289764732" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="988.0" x2="714.3496553411123" y2="978.9955289764732" stroke="#53677f" stroke-width="2"/>
-<text x="746" y="900.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">400</text>
-<line x1="660" y1="796.0" x2="703" y2="796.0" stroke="#718096" stroke-width="1"/>
-<line x1="710" y1="392.79999999999995" x2="710" y2="796.0" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="392.79999999999995" x2="714.3496553411123" y2="401.80447102352673" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="392.79999999999995" x2="705.6503446588877" y2="401.80447102352673" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="796.0" x2="705.6503446588877" y2="786.9955289764732" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="796.0" x2="714.3496553411123" y2="786.9955289764732" stroke="#53677f" stroke-width="2"/>
-<text x="746" y="602.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">840</text>
-<line x1="660" y1="392.79999999999995" x2="703" y2="392.79999999999995" stroke="#718096" stroke-width="1"/>
-<line x1="710" y1="220.0" x2="710" y2="392.79999999999995" stroke="#53677f" stroke-width="2"/>
+<text x="751" y="895.2" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">420</text>
+<line x1="660" y1="786.4" x2="703" y2="786.4" stroke="#718096" stroke-width="1"/>
+<line x1="710" y1="584.8" x2="710" y2="776.8" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="584.8" x2="714.3496553411123" y2="593.8044710235267" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="584.8" x2="705.6503446588877" y2="593.8044710235267" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="776.8" x2="705.6503446588877" y2="767.7955289764732" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="776.8" x2="714.3496553411123" y2="767.7955289764732" stroke="#53677f" stroke-width="2"/>
+<text x="751" y="688.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">400</text>
+<line x1="660" y1="584.8" x2="703" y2="584.8" stroke="#718096" stroke-width="1"/>
+<line x1="710" y1="373.6" x2="710" y2="575.2" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="373.6" x2="714.3496553411123" y2="382.6044710235268" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="373.6" x2="705.6503446588877" y2="382.6044710235268" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="575.2" x2="705.6503446588877" y2="566.1955289764733" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="575.2" x2="714.3496553411123" y2="566.1955289764733" stroke="#53677f" stroke-width="2"/>
+<text x="751" y="482.40000000000003" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">420</text>
+<line x1="660" y1="373.6" x2="703" y2="373.6" stroke="#718096" stroke-width="1"/>
+<line x1="710" y1="220.0" x2="710" y2="373.6" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="220.0" x2="714.3496553411123" y2="229.00447102352678" stroke="#53677f" stroke-width="2"/>
 <line x1="710" y1="220.0" x2="705.6503446588877" y2="229.00447102352678" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="392.79999999999995" x2="705.6503446588877" y2="383.7955289764732" stroke="#53677f" stroke-width="2"/>
-<line x1="710" y1="392.79999999999995" x2="714.3496553411123" y2="383.7955289764732" stroke="#53677f" stroke-width="2"/>
-<text x="746" y="314.4" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">360</text>
+<line x1="710" y1="373.6" x2="705.6503446588877" y2="364.59552897647325" stroke="#53677f" stroke-width="2"/>
+<line x1="710" y1="373.6" x2="714.3496553411123" y2="364.59552897647325" stroke="#53677f" stroke-width="2"/>
+<text x="751" y="304.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">320</text>
 <line x1="660" y1="220.0" x2="703" y2="220.0" stroke="#718096" stroke-width="1"/>
-<text x="420" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">正面：左其他 / 中便携伞 / 右笔记本 / 下自主交易</text>
+<text x="420" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">中层用户商品上移；下层B/C并列各2×2</text>
 <rect x="860" y="220" width="216.0" height="960" rx="6" fill="#eef2f6" stroke="#60758b" stroke-width="2"/>
 <rect x="860" y="988.0" width="216.0" height="192.0" rx="0" fill="#dce4ec" stroke="#8ba0b2" stroke-width="1"/>
-<rect x="860" y="220" width="216.0" height="172.79999999999998" rx="0" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
-<rect x="860.0" y="392.79999999999995" width="9.6" height="595.1999999999999" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
-<rect x="869.6" y="392.79999999999995" width="14.399999999999999" height="595.1999999999999" rx="0" fill="#bdd0e1" stroke="#bdd0e1" stroke-width="1"/>
-<rect x="884.0" y="392.79999999999995" width="168.0" height="595.1999999999999" rx="0" fill="#e7f2ff" stroke="#e7f2ff" stroke-width="1"/>
-<rect x="1052.0" y="392.79999999999995" width="19.2" height="595.1999999999999" rx="0" fill="#d5e5d5" stroke="#d5e5d5" stroke-width="1"/>
-<rect x="1071.2" y="392.79999999999995" width="4.8" height="595.1999999999999" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
-<text x="968.0" y="603.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#405b78">净深</text>
-<text x="968.0" y="642.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" fill="#405b78">≤350</text>
+<rect x="860" y="220" width="216.0" height="153.6" rx="0" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
+<rect x="860.0" y="373.6" width="9.6" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
+<rect x="869.6" y="373.6" width="14.399999999999999" height="614.4" rx="0" fill="#bdd0e1" stroke="#bdd0e1" stroke-width="1"/>
+<rect x="884.0" y="373.6" width="168.0" height="614.4" rx="0" fill="#e7f2ff" stroke="#e7f2ff" stroke-width="1"/>
+<rect x="1052.0" y="373.6" width="19.2" height="614.4" rx="0" fill="#d5e5d5" stroke="#d5e5d5" stroke-width="1"/>
+<rect x="1071.2" y="373.6" width="4.8" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
+<text x="968.0" y="604.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#405b78">净深</text>
+<text x="968.0" y="643.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" fill="#405b78">≤350</text>
 <line x1="860" y1="185" x2="1076.0" y2="185" stroke="#53677f" stroke-width="2"/>
 <line x1="860" y1="185" x2="869.0044710235268" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
 <line x1="860" y1="185" x2="869.0044710235268" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
@@ -176,33 +183,31 @@
 <line x1="1076.0" y1="185" x2="1066.9955289764732" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
 <text x="968.0" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">450</text>
 <text x="968.0" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">侧面深度预算</text>
-<text x="1205" y="213" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" fill="#172b42">26门布局方向已确认</text>
+<text x="1205" y="212" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#172b42">26格尺寸保持，仅重排位置</text>
 <text x="1205" y="264" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="29" fill="#264e74">1000 × 450 × 2000 mm</text>
-<text x="1205" y="298" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">宽 × 深 × 总高（含 400 底座）</text>
-<text x="1205" y="359" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="29" fill="#172b42">26 个独立门</text>
-<rect x="1205" y="388" width="20" height="20" rx="3" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
-<text x="1240" y="407" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">其他物品：12 格</text>
-<text x="1240" y="440" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净 175 × 100 × 300 mm</text>
-<rect x="1205" y="484" width="20" height="20" rx="3" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
-<text x="1240" y="503" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">便携伞：4 格</text>
-<text x="1240" y="536" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净 150 × 160 × 350 mm</text>
-<rect x="1205" y="580" width="20" height="20" rx="3" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
-<text x="1240" y="599" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">纸质笔记本：4 格</text>
-<text x="1240" y="632" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净 200 × 160 × 300 mm</text>
-<rect x="1205" y="676" width="20" height="20" rx="3" fill="#eee9ff" stroke="#8974bf" stroke-width="1"/>
-<text x="1240" y="695" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">自主交易：6 格</text>
-<text x="1240" y="728" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">上4：185 × 150 × 350 mm</text>
-<text x="1240" y="755" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#60758b">下2：420 × 150 × 350 mm</text>
-<line x1="1205" y1="790" x2="1695" y2="790" stroke="#dbe3ec" stroke-width="1"/>
-<text x="1205" y="843" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" fill="#172b42">空间与操作约束</text>
-<text x="1205" y="885" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">• 伞沿深度平放，湿伞隔离 / 可拆托盘</text>
-<text x="1205" y="928" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">• 笔记本平放；兼容 A5 / B5 包络</text>
-<text x="1205" y="971" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">• 每个交易格对应一个卖家 / 一单元</text>
-<text x="1205" y="1014" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">• 常用物优先放 870–1150 mm 高度</text>
-<text x="1205" y="1057" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">• 1640 mm 以上留标识，不设取物格</text>
-<text x="1205" y="1122" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">深度预算（mm）</text>
-<text x="1205" y="1161" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">门 20 + 前配件 30 + 净深 350</text>
-<text x="1205" y="1197" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">+ 后走线 40 + 背板余量 10 = 450</text>
-<text x="72" y="1321" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#6b5a3f">模数包含结构和配件余量；“净尺寸”是扣除锁、铰链、灯、托盘后应满足的设计目标，不是已实测结果。</text>
-<text x="72" y="1363" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8e5b47">功能分配图，不表示窗孔或屋面构造；放大观察窗、排水顶面见H02。不是加工图，现场与样门待验证。</text>
+<text x="1205" y="298" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">外形、门数、净空间与包装上限均不变</text>
+<rect x="1205" y="349" width="20" height="20" rx="3" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
+<text x="1240" y="367" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">上层：其他物品12格，4×3</text>
+<text x="1240" y="401" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净175 ×100 ×300 mm</text>
+<rect x="1205" y="449" width="20" height="20" rx="3" fill="#e7dcff" stroke="#7451b1" stroke-width="1"/>
+<text x="1240" y="467" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">中层：用户商品6格，上4下2</text>
+<text x="1240" y="498" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#60758b">小格185 ×150 ×350 / 大格420 ×150 ×350</text>
+<rect x="1205" y="549" width="20" height="20" rx="3" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
+<text x="1240" y="567" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">下层左：折叠伞4格，2×2</text>
+<text x="1240" y="601" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净150 ×160 ×350 mm</text>
+<rect x="1205" y="649" width="20" height="20" rx="3" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
+<text x="1240" y="667" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">下层右：笔记本4格，2×2</text>
+<text x="1240" y="701" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净200 ×160 ×300 mm</text>
+<line x1="1205" y1="765" x2="1695" y2="765" stroke="#dbe3ec" stroke-width="1"/>
+<text x="1205" y="818" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" fill="#172b42">新的门面中心高度</text>
+<text x="1205" y="856" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">用户商品：940 / 1140 mm</text>
+<text x="1205" y="896" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">上层小物：1330 / 1470 / 1610 mm</text>
+<text x="1205" y="936" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">下层伞、本：505 / 715 mm</text>
+<text x="1205" y="976" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">位置改变，锁位与真实取放仍须验证</text>
+<text x="1205" y="1045" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">高度链（mm）</text>
+<text x="1205" y="1082" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">底座400 + 下层420 + 分隔20</text>
+<text x="1205" y="1120" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">+ 中层400 + 分隔20 + 上层420</text>
+<text x="1205" y="1158" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">+ 顶部320 = 2000</text>
+<text x="72" y="1321" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#6b5a3f">功能分配图：每个格子的宽/高/深与上一版相同，蓝绿黄紫仅区分类别；放大观察窗见H02。</text>
+<text x="72" y="1363" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8e5b47">净空间是设计目标；本图不是加工图。顶部320及两条20mm分隔为预算，湿区隔离、结构与安装待校核。</text>
 </svg>

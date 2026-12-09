@@ -1,15 +1,16 @@
 {
-  "version": "H01-v0.4",
+  "version": "H01-v0.5",
   "units": "mm",
-  "status": "26-door layout direction confirmed; dimensions are design targets; no selected SKUs; samples, site and manufacturing review pending",
+  "status": "26 cells rearranged into horizontal upper A / middle T / lower B+C bands; cell dimensions unchanged; manufacturing review pending",
   "cabinet": {
     "width": 1000,
     "depth": 450,
     "height": 2000,
     "base_height": 400,
+    "lower_height": 420,
     "trade_height": 400,
-    "upper_height": 840,
-    "header_height": 360
+    "upper_height": 420,
+    "header_height": 320
   },
   "depth_budget": {
     "door_envelope": 20,
@@ -18,25 +19,16 @@
     "rear_cable_zone": 40,
     "back_allowance": 10
   },
-  "width_budget": {
-    "left_frame": 30,
-    "A": 450,
-    "divider_AB": 20,
-    "B": 200,
-    "divider_BC": 20,
-    "C": 250,
-    "right_frame": 30
-  },
   "zones": [
     {
       "id": "A",
       "name": "其他物品",
-      "x": 30,
-      "z": 800,
-      "width": 450,
-      "height": 840,
-      "cols": 2,
-      "rows": 6,
+      "x": 50,
+      "z": 1260,
+      "width": 900,
+      "height": 420,
+      "cols": 4,
+      "rows": 3,
       "clear": [
         175,
         100,
@@ -46,17 +38,18 @@
         155,
         80,
         260
-      ]
+      ],
+      "band": "upper"
     },
     {
       "id": "B",
       "name": "便携伞",
-      "x": 500,
-      "z": 800,
-      "width": 200,
-      "height": 840,
-      "cols": 1,
-      "rows": 4,
+      "x": 30,
+      "z": 400,
+      "width": 400,
+      "height": 420,
+      "cols": 2,
+      "rows": 2,
       "clear": [
         150,
         160,
@@ -66,17 +59,18 @@
         110,
         110,
         320
-      ]
+      ],
+      "band": "lower"
     },
     {
       "id": "C",
       "name": "纸质笔记本",
-      "x": 720,
-      "z": 800,
-      "width": 250,
-      "height": 840,
-      "cols": 1,
-      "rows": 4,
+      "x": 450,
+      "z": 400,
+      "width": 500,
+      "height": 420,
+      "cols": 2,
+      "rows": 2,
       "clear": [
         200,
         160,
@@ -86,20 +80,21 @@
         185,
         60,
         270
-      ]
+      ],
+      "band": "lower"
     },
     {
       "id": "T",
       "name": "自主交易",
       "x": 30,
-      "z": 400,
+      "z": 840,
       "width": 940,
       "height": 400,
       "rows": 2,
       "layout": "mixed rows: lower 2 large cells; upper 4 small cells",
       "rows_layout": [
         {
-          "z": 400,
+          "z": 840,
           "height": 200,
           "module_widths": [
             460,
@@ -120,7 +115,7 @@
           ]
         },
         {
-          "z": 600,
+          "z": 1040,
           "height": 200,
           "module_widths": [
             225,
@@ -144,7 +139,8 @@
             320
           ]
         }
-      ]
+      ],
+      "band": "middle"
     }
   ],
   "survey": {
@@ -217,8 +213,8 @@
     {
       "id": "A01",
       "zone": "A",
-      "x": 30,
-      "z": 800.0,
+      "x": 50,
+      "z": 1260,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -236,8 +232,8 @@
     {
       "id": "A02",
       "zone": "A",
-      "x": 255,
-      "z": 800.0,
+      "x": 275,
+      "z": 1260,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -255,8 +251,8 @@
     {
       "id": "A03",
       "zone": "A",
-      "x": 30,
-      "z": 940.0,
+      "x": 500,
+      "z": 1260,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -274,8 +270,8 @@
     {
       "id": "A04",
       "zone": "A",
-      "x": 255,
-      "z": 940.0,
+      "x": 725,
+      "z": 1260,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -293,8 +289,8 @@
     {
       "id": "A05",
       "zone": "A",
-      "x": 30,
-      "z": 1080.0,
+      "x": 50,
+      "z": 1400,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -312,8 +308,8 @@
     {
       "id": "A06",
       "zone": "A",
-      "x": 255,
-      "z": 1080.0,
+      "x": 275,
+      "z": 1400,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -331,8 +327,8 @@
     {
       "id": "A07",
       "zone": "A",
-      "x": 30,
-      "z": 1220.0,
+      "x": 500,
+      "z": 1400,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -350,8 +346,8 @@
     {
       "id": "A08",
       "zone": "A",
-      "x": 255,
-      "z": 1220.0,
+      "x": 725,
+      "z": 1400,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -369,8 +365,8 @@
     {
       "id": "A09",
       "zone": "A",
-      "x": 30,
-      "z": 1360.0,
+      "x": 50,
+      "z": 1540,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -388,8 +384,8 @@
     {
       "id": "A10",
       "zone": "A",
-      "x": 255,
-      "z": 1360.0,
+      "x": 275,
+      "z": 1540,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -407,8 +403,8 @@
     {
       "id": "A11",
       "zone": "A",
-      "x": 30,
-      "z": 1500.0,
+      "x": 500,
+      "z": 1540,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -426,8 +422,8 @@
     {
       "id": "A12",
       "zone": "A",
-      "x": 255,
-      "z": 1500.0,
+      "x": 725,
+      "z": 1540,
       "module_width": 225,
       "module_height": 140.0,
       "clear": [
@@ -445,8 +441,8 @@
     {
       "id": "B01",
       "zone": "B",
-      "x": 500,
-      "z": 800.0,
+      "x": 30,
+      "z": 400,
       "module_width": 200.0,
       "module_height": 210.0,
       "clear": [
@@ -464,8 +460,8 @@
     {
       "id": "B02",
       "zone": "B",
-      "x": 500,
-      "z": 1010.0,
+      "x": 230,
+      "z": 400,
       "module_width": 200.0,
       "module_height": 210.0,
       "clear": [
@@ -483,8 +479,8 @@
     {
       "id": "B03",
       "zone": "B",
-      "x": 500,
-      "z": 1220.0,
+      "x": 30,
+      "z": 610,
       "module_width": 200.0,
       "module_height": 210.0,
       "clear": [
@@ -502,8 +498,8 @@
     {
       "id": "B04",
       "zone": "B",
-      "x": 500,
-      "z": 1430.0,
+      "x": 230,
+      "z": 610,
       "module_width": 200.0,
       "module_height": 210.0,
       "clear": [
@@ -521,8 +517,8 @@
     {
       "id": "C01",
       "zone": "C",
-      "x": 720,
-      "z": 800.0,
+      "x": 450,
+      "z": 400,
       "module_width": 250,
       "module_height": 210.0,
       "clear": [
@@ -540,8 +536,8 @@
     {
       "id": "C02",
       "zone": "C",
-      "x": 720,
-      "z": 1010.0,
+      "x": 700,
+      "z": 400,
       "module_width": 250,
       "module_height": 210.0,
       "clear": [
@@ -559,8 +555,8 @@
     {
       "id": "C03",
       "zone": "C",
-      "x": 720,
-      "z": 1220.0,
+      "x": 450,
+      "z": 610,
       "module_width": 250,
       "module_height": 210.0,
       "clear": [
@@ -578,8 +574,8 @@
     {
       "id": "C04",
       "zone": "C",
-      "x": 720,
-      "z": 1430.0,
+      "x": 700,
+      "z": 610,
       "module_width": 250,
       "module_height": 210.0,
       "clear": [
@@ -598,7 +594,7 @@
       "id": "T01",
       "zone": "T",
       "x": 30,
-      "z": 400,
+      "z": 840,
       "module_width": 460,
       "module_height": 200,
       "clear": [
@@ -618,7 +614,7 @@
       "id": "T02",
       "zone": "T",
       "x": 510,
-      "z": 400,
+      "z": 840,
       "module_width": 460,
       "module_height": 200,
       "clear": [
@@ -638,7 +634,7 @@
       "id": "T03",
       "zone": "T",
       "x": 30,
-      "z": 600,
+      "z": 1040,
       "module_width": 225,
       "module_height": 200,
       "clear": [
@@ -658,7 +654,7 @@
       "id": "T04",
       "zone": "T",
       "x": 265,
-      "z": 600,
+      "z": 1040,
       "module_width": 225,
       "module_height": 200,
       "clear": [
@@ -678,7 +674,7 @@
       "id": "T05",
       "zone": "T",
       "x": 510,
-      "z": 600,
+      "z": 1040,
       "module_width": 225,
       "module_height": 200,
       "clear": [
@@ -698,7 +694,7 @@
       "id": "T06",
       "zone": "T",
       "x": 745,
-      "z": 600,
+      "z": 1040,
       "module_width": 225,
       "module_height": 200,
       "clear": [
@@ -717,7 +713,7 @@
   ],
   "clear_volume_litres": 217.95,
   "revision_date": "2026-12-09",
-  "revision_note": "用户明确保留26门和此前分区，不采用上游30小格方向；暂无选定实物，先按现有受理尺寸推进。几何与格口编号不变。",
+  "revision_note": "按用户要求改成横向上中下布局：A上层4列3行，T中层上4小下2大，B/C下层各2列2行；26门、单格模数/净空间/包装上限与主体外形不变。",
   "decisions": [
     {
       "id": "H01-C01",
@@ -730,6 +726,84 @@
       "date": "2026-12-09",
       "decision": "No chosen physical products; continue using existing item acceptance envelopes; no procurement SKU selected.",
       "source": "User explicit reply in current chat."
+    },
+    {
+      "id": "H01-C03",
+      "date": "2026-12-09",
+      "decision": "User requested horizontal bands: miscellaneous goods above, user goods in prominent middle, umbrellas and notebooks below; retain relative cell sizes.",
+      "implementation": "4x3 A;2-row T;side-by-side2x2 B/C;all original module andclear dimensions andcabinet envelope retained."
+    }
+  ],
+  "height_budget": {
+    "base": 400,
+    "lower_BC": 420,
+    "separator_lower_middle": 20,
+    "middle_T": 400,
+    "separator_middle_upper": 20,
+    "upper_A": 420,
+    "header": 320
+  },
+  "width_budgets": {
+    "upper_A": {
+      "left": 50,
+      "A_columns": 900,
+      "right": 50
+    },
+    "middle_T": {
+      "left": 30,
+      "T_columns_and_gaps": 940,
+      "right": 30
+    },
+    "lower_BC": {
+      "left": 30,
+      "B_columns": 400,
+      "divider_BC": 20,
+      "C_columns": 500,
+      "right": 50
+    }
+  },
+  "bands": [
+    {
+      "id": "base",
+      "name": "设备检修底座",
+      "z": 0,
+      "height": 400
+    },
+    {
+      "id": "lower",
+      "name": "折叠伞与纸质笔记本",
+      "z": 400,
+      "height": 420
+    },
+    {
+      "id": "separator_lower",
+      "name": "横向结构预算",
+      "z": 820,
+      "height": 20
+    },
+    {
+      "id": "middle",
+      "name": "校内用户商品",
+      "z": 840,
+      "height": 400
+    },
+    {
+      "id": "separator_upper",
+      "name": "横向结构预算",
+      "z": 1240,
+      "height": 20
+    },
+    {
+      "id": "upper",
+      "name": "其他物品",
+      "z": 1260,
+      "height": 420
+    },
+    {
+      "id": "header",
+      "name": "标识与排水顶面协调区",
+      "z": 1680,
+      "height": 320
     }
   ]
 }

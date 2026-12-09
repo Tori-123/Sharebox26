@@ -16,7 +16,7 @@
 
 ## 如何开始
 
-H01 已根据用户提供的问卷、新草图和文字确认完成初版方案。当前H01-v0.4保留兼容A5/B5的纸质笔记本四格；2026-12-09用户再次确认26门及原分区，不采用上游30小格方案。已补齐 [逐格尺寸清单](deliverables/H01-layout/CELL_SCHEDULE.md)与 [样品/门洞/场地评审包](deliverables/H01-layout/FIT_AND_SITE_REVIEW.md)，暂无实物，先按既有受理尺寸推进。后续先核实 R05 场地、R06 实物包装及 D01 租售流程，再评审 H01；材料、配件和净空间未校核前不冻结制造参数。
+当前 [H01-v0.5](deliverables/H01-layout/README.md)按用户最新要求改为横向分层：上A12（4×3）、中T6（上四下二）、下层B4/C4各2×2并列。用户商品移到中层突出，26门及单格尺寸、柜体外形不变；B5和便携伞能力保留。已同步 [逐格表](deliverables/H01-layout/CELL_SCHEDULE.md)、[样品/场地评审](deliverables/H01-layout/FIT_AND_SITE_REVIEW.md)与H02图示，用户尚未选定实物。后续核对R05/R06、门框与锁位、湿区隔离及安装，不按布局图直接加工。
 
 ## 协作边界
 

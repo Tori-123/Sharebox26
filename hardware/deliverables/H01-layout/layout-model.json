@@ -1,7 +1,7 @@
 {
-  "version": "H01-v0.3",
+  "version": "H01-v0.4",
   "units": "mm",
-  "status": "design proposal; field measurement and manufacturing review pending",
+  "status": "26-door layout direction confirmed; dimensions are design targets; no selected SKUs; samples, site and manufacturing review pending",
   "cabinet": {
     "width": 1000,
     "depth": 450,
@@ -149,7 +149,7 @@
   ],
   "survey": {
     "sample_count": 64,
-    "sample_count_status": "inferred from supplied percentages; verify against original survey",
+    "sample_count_status": "64 stated in upstream survey summary reviewed 2026-12-09; original survey export remains unverified",
     "rows": [
       [
         "蓝/黑色笔",
@@ -716,6 +716,20 @@
     }
   ],
   "clear_volume_litres": 217.95,
-  "revision_date": "2026-12-08",
-  "revision_note": "学校不允许销售饮料，C区改售纸质笔记本并兼容A5/B5；C区加宽50mm，A区减宽50mm，B/T区保留尺寸与格数。"
+  "revision_date": "2026-12-09",
+  "revision_note": "用户明确保留26门和此前分区，不采用上游30小格方向；暂无选定实物，先按现有受理尺寸推进。几何与格口编号不变。",
+  "decisions": [
+    {
+      "id": "H01-C01",
+      "date": "2026-12-09",
+      "decision": "Keep 26 doors and existing A/B/C/T zones, including umbrellas, B5 notebooks and upper 4/lower 2 trading cells.",
+      "source": "User explicit reply in current chat."
+    },
+    {
+      "id": "H01-C02",
+      "date": "2026-12-09",
+      "decision": "No chosen physical products; continue using existing item acceptance envelopes; no procurement SKU selected.",
+      "source": "User explicit reply in current chat."
+    }
+  ]
 }

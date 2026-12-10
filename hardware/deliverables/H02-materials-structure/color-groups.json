@@ -1,0 +1,71 @@
+{
+  "version": "H02-v0.7",
+  "date": "2026-12-10",
+  "status": "Four functional groups and blue/purple/green/yellow color families confirmed by user; physical samples andprocess pending.",
+  "color_area": "Door perimeter identification band; central PC area stays clear anduncolored.",
+  "illustration_values_only": true,
+  "groups": [
+    {
+      "id": "A",
+      "name": "其他物品",
+      "color_name": "蓝色",
+      "cells": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "illustration_hex": "#78acda",
+      "illustration_outline_hex": "#3e709d"
+    },
+    {
+      "id": "T",
+      "name": "用户商品",
+      "color_name": "紫色",
+      "cells": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "illustration_hex": "#a18acf",
+      "illustration_outline_hex": "#7156a4"
+    },
+    {
+      "id": "B",
+      "name": "折叠伞",
+      "color_name": "绿色",
+      "cells": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "illustration_hex": "#6ab6a3",
+      "illustration_outline_hex": "#3a8875"
+    },
+    {
+      "id": "C",
+      "name": "纸质笔记本",
+      "color_name": "黄色",
+      "cells": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "illustration_hex": "#e0ba66",
+      "illustration_outline_hex": "#a77f2e"
+    }
+  ]
+}

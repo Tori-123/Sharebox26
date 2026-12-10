@@ -1,112 +1,200 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
 <rect width="1600" height="1120" fill="#f4f7fa"/>
-<text x="45" y="73" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" fill="#19364c">H02 · 放大观察窗＋排水顶面</text>
-<text x="47" y="112" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#526e83">M1镀锌钢板＋户外涂层 / 26门金属框＋大PC窗 / 排水顶面方向已确认 / 5000元全包上限</text>
+<text x="45" y="73" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" fill="#19364c">H02 · 整片透明PC门板</text>
+<text x="47" y="112" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#526e83">26门采用连续PC门片 / 中部必须透明 / 四周磨砂可选 / 柜体、横向布局与排水方向保持</text>
 <rect  x="35" y="145" width="660" height="860" rx="15" fill="#ffffff" stroke="#cad6df"/>
 <rect  x="725" y="145" width="840" height="860" rx="15" fill="#ffffff" stroke="#cad6df"/>
-<text x="365" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#19364c">26扇商品门：扩大可视区域</text>
+<text x="365" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#19364c">26扇整片PC商品门</text>
 <rect  x="190" y="235" width="350" height="700" rx="6" fill="#dfe7ed" stroke="#748d9f"/>
 <rect  x="190" y="235" width="350" height="112.0" rx="6" fill="#e7edf2" stroke="#a3b3c0"/>
 <text x="365" y="304" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" fill="#19364c">SHAREBOX</text>
-<rect  x="208.5" y="446.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="212.5" y="460.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A01</text>
-<rect class="observation-window" x="216.175" y="461.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="287.25" y="446.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="291.25" y="460.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A02</text>
-<rect class="observation-window" x="294.925" y="461.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="366.0" y="446.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="370.0" y="460.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A03</text>
-<rect class="observation-window" x="373.675" y="461.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="444.75" y="446.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="448.75" y="460.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A04</text>
-<rect class="observation-window" x="452.425" y="461.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="208.5" y="397.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="212.5" y="411.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A05</text>
-<rect class="observation-window" x="216.175" y="412.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="287.25" y="397.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="291.25" y="411.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A06</text>
-<rect class="observation-window" x="294.925" y="412.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="366.0" y="397.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="370.0" y="411.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A07</text>
-<rect class="observation-window" x="373.675" y="412.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="444.75" y="397.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="448.75" y="411.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A08</text>
-<rect class="observation-window" x="452.425" y="412.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="208.5" y="348.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="212.5" y="362.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A09</text>
-<rect class="observation-window" x="216.175" y="363.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="287.25" y="348.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="291.25" y="362.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A10</text>
-<rect class="observation-window" x="294.925" y="363.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="366.0" y="348.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="370.0" y="362.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A11</text>
-<rect class="observation-window" x="373.675" y="363.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="444.75" y="348.0" width="76.75" height="47.0" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="448.75" y="362.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">A12</text>
-<rect class="observation-window" x="452.425" y="363.04" width="61.400000000000006" height="28.2" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="201.5" y="722.5" width="68.0" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="205.5" y="736.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">B01</text>
-<rect class="observation-window" x="208.3" y="745.38" width="54.400000000000006" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="271.5" y="722.5" width="68.0" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="275.5" y="736.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">B02</text>
-<rect class="observation-window" x="278.3" y="745.38" width="54.400000000000006" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="201.5" y="649.0" width="68.0" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="205.5" y="663.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">B03</text>
-<rect class="observation-window" x="208.3" y="671.88" width="54.400000000000006" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="271.5" y="649.0" width="68.0" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="275.5" y="663.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">B04</text>
-<rect class="observation-window" x="278.3" y="671.88" width="54.400000000000006" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="348.5" y="722.5" width="85.5" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="352.5" y="736.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">C01</text>
-<rect class="observation-window" x="357.05" y="745.38" width="68.4" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="436.0" y="722.5" width="85.5" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="440.0" y="736.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">C02</text>
-<rect class="observation-window" x="444.55" y="745.38" width="68.4" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="348.5" y="649.0" width="85.5" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="352.5" y="663.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">C03</text>
-<rect class="observation-window" x="357.05" y="671.88" width="68.4" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="436.0" y="649.0" width="85.5" height="71.5" rx="2" fill="#eef2f5" stroke="#a7b5c0"/>
-<text x="440.0" y="663.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">C04</text>
-<rect class="observation-window" x="444.55" y="671.88" width="68.4" height="42.9" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="201.5" y="572.0" width="159.0" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="205.5" y="586.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T01</text>
-<rect class="observation-window" x="217.4" y="593.76" width="127.2" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="369.5" y="572.0" width="159.0" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="373.5" y="586.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T02</text>
-<rect class="observation-window" x="385.4" y="593.76" width="127.2" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="201.5" y="502.0" width="76.75" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="205.5" y="516.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T03</text>
-<rect class="observation-window" x="209.175" y="523.76" width="61.400000000000006" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="283.75" y="502.0" width="76.75" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="287.75" y="516.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T04</text>
-<rect class="observation-window" x="291.425" y="523.76" width="61.400000000000006" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="369.5" y="502.0" width="76.75" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="373.5" y="516.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T05</text>
-<rect class="observation-window" x="377.175" y="523.76" width="61.400000000000006" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
-<rect  x="451.75" y="502.0" width="76.75" height="68.0" rx="2" fill="#ede5ff" stroke="#7451b1"/>
-<text x="455.75" y="516.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#516d80">T06</text>
-<rect class="observation-window" x="459.425" y="523.76" width="61.400000000000006" height="40.8" rx="2" fill="#b9e5ff" stroke="#3e98c2"/>
+<rect class="pc-door-panel" x="208.5" y="446.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="215.4075" y="458.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="211.5" y="458.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A01</text>
+<rect class="pc-door-panel" x="287.25" y="446.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="294.1575" y="458.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="290.25" y="458.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A02</text>
+<rect class="pc-door-panel" x="366.0" y="446.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="372.9075" y="458.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="369.0" y="458.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A03</text>
+<rect class="pc-door-panel" x="444.75" y="446.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="451.6575" y="458.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="447.75" y="458.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A04</text>
+<rect class="pc-door-panel" x="208.5" y="397.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="215.4075" y="409.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="211.5" y="409.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A05</text>
+<rect class="pc-door-panel" x="287.25" y="397.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="294.1575" y="409.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="290.25" y="409.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A06</text>
+<rect class="pc-door-panel" x="366.0" y="397.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="372.9075" y="409.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="369.0" y="409.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A07</text>
+<rect class="pc-door-panel" x="444.75" y="397.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="451.6575" y="409.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="447.75" y="409.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A08</text>
+<rect class="pc-door-panel" x="208.5" y="348.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="215.4075" y="360.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="211.5" y="360.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A09</text>
+<rect class="pc-door-panel" x="287.25" y="348.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="294.1575" y="360.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="290.25" y="360.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A10</text>
+<rect class="pc-door-panel" x="366.0" y="348.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="372.9075" y="360.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="369.0" y="360.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A11</text>
+<rect class="pc-door-panel" x="444.75" y="348.0" width="76.75" height="47.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="451.6575" y="360.69" width="62.934999999999995" height="30.55" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="447.75" y="360.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">A12</text>
+<rect class="pc-door-panel" x="201.5" y="722.5" width="68.0" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="207.62" y="741.805" width="55.76" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="204.5" y="734.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">B01</text>
+<rect class="pc-door-panel" x="271.5" y="722.5" width="68.0" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="277.62" y="741.805" width="55.76" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="274.5" y="734.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">B02</text>
+<rect class="pc-door-panel" x="201.5" y="649.0" width="68.0" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="207.62" y="668.305" width="55.76" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="204.5" y="661.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">B03</text>
+<rect class="pc-door-panel" x="271.5" y="649.0" width="68.0" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="277.62" y="668.305" width="55.76" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="274.5" y="661.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">B04</text>
+<rect class="pc-door-panel" x="348.5" y="722.5" width="85.5" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="356.195" y="741.805" width="70.11" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="351.5" y="734.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">C01</text>
+<rect class="pc-door-panel" x="436.0" y="722.5" width="85.5" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="443.695" y="741.805" width="70.11" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="439.0" y="734.5" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">C02</text>
+<rect class="pc-door-panel" x="348.5" y="649.0" width="85.5" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="356.195" y="668.305" width="70.11" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="351.5" y="661.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">C03</text>
+<rect class="pc-door-panel" x="436.0" y="649.0" width="85.5" height="71.5" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="443.695" y="668.305" width="70.11" height="46.475" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="439.0" y="661.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">C04</text>
+<rect class="pc-door-panel" x="201.5" y="572.0" width="159.0" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="215.81" y="590.36" width="130.38" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="204.5" y="584.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T01</text>
+<polyline points="201.5,640.0 360.5,640.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
+<rect class="pc-door-panel" x="369.5" y="572.0" width="159.0" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="383.81" y="590.36" width="130.38" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="372.5" y="584.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T02</text>
+<polyline points="369.5,640.0 528.5,640.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
+<rect class="pc-door-panel" x="201.5" y="502.0" width="76.75" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="208.4075" y="520.36" width="62.934999999999995" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="204.5" y="514.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T03</text>
+<polyline points="201.5,570.0 278.25,570.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
+<rect class="pc-door-panel" x="283.75" y="502.0" width="76.75" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="290.6575" y="520.36" width="62.934999999999995" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="286.75" y="514.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T04</text>
+<polyline points="283.75,570.0 360.5,570.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
+<rect class="pc-door-panel" x="369.5" y="502.0" width="76.75" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="376.4075" y="520.36" width="62.934999999999995" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="372.5" y="514.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T05</text>
+<polyline points="369.5,570.0 446.25,570.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
+<rect class="pc-door-panel" x="451.75" y="502.0" width="76.75" height="68.0" rx="2" fill="#e4edf1" stroke="#80a4b8"/>
+<rect class="transparent-center" x="458.6575" y="520.36" width="62.934999999999995" height="44.2" rx="1" fill="#cceeff" stroke="#cceeff"/>
+<text x="454.75" y="514.0" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#4f7184">T06</text>
+<polyline points="451.75,570.0 528.5,570.0" fill="none" stroke="#8f77bf" stroke-width="2"/>
 <rect  x="190" y="795.0" width="350" height="140" rx="3" fill="#d4dfe8" stroke="#97acbc"/>
 <text x="365" y="870.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#19364c">设备/检修底座</text>
-<text x="365" y="974" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#697f90">蓝色窗面放大；金属框保留</text>
-<text x="770" y="212" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#19364c">本轮已确认</text>
-<text x="770" y="262" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 上其他 / 中用户商品 / 下伞、本</text>
-<text x="770" y="308" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 顶部尽量贴近柜体尺寸，坡面向侧后导水</text>
-<text x="770" y="354" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 原R1外挑包络不再作为固定要求</text>
-<text x="770" y="400" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 5000元仍含税、运输、安装及基础固定</text>
-<text x="1145" y="480" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" fill="#19364c">排水顶面 · 侧面原理示意（不按比例）</text>
-<rect  x="825" y="620" width="590" height="140" rx="3" fill="#eef2f5" stroke="#9dafbd"/>
-<polyline points="825,620 825,540 1415,610 1415,620" fill="none" stroke="#4b8d82" stroke-width="5"/>
-<polyline points="950,530 1295,571" fill="none" stroke="#2997ba" stroke-width="4"/>
-<polyline points="1281.9620277412005,561.7257733810967 1295,571 1280.1515609183857,576.960189329173" fill="none" stroke="#2997ba" stroke-width="4"/>
-<polyline points="1416,611 1490,611" fill="none" stroke="#2997ba" stroke-width="4"/>
-<polyline points="1475.958679009754,603.3291913823327 1490,611 1475.958679009754,618.6708086176673" fill="none" stroke="#2997ba" stroke-width="4"/>
-<text x="825" y="808" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#5d7486">前方／商品门侧</text>
-<text x="1340" y="808" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#5d7486">后方</text>
-<text x="1045" y="694" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" fill="#5d7486">柜体</text>
-<text x="1145" y="858" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#5d7486">出口位置、收边和导水构造待校核</text>
-<text x="770" y="914" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#19364c">待厂家提供，再由用户最终确认：</text>
-<text x="770" y="955" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#697f90">实际窗孔/框宽、坡度、出口、外包络及总高</text>
-<text x="45" y="1059" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#506f83">窗面约80%门宽×60%门高，仅表达放大方向；不是开孔比例、PC裁切尺寸或边框最小值。</text>
-<text x="45" y="1096" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8c6248">H02-v0.5 · 2026-12-09 · 顶面坡度与高差仅示意；无工厂报价、样门或防雨验证，非制造文件。</text>
+<text x="365" y="973" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#697f90">边缘浅灰为可选磨砂效果，非金属门叶</text>
+<text x="770" y="212" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#19364c">当前方向</text>
+<text x="770" y="258" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 户外PC透明整板，一门一片主体</text>
+<text x="770" y="301" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 中央清晰透明，四周可以局部磨砂</text>
+<text x="770" y="344" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#35586f">• 固定柜框和铰链/锁扣局部五金另行校核</text>
+<text x="1145" y="414" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19364c">单门放大：同一片板，不拼接透明小窗</text>
+<rect class="door-example" x="825" y="453" width="650" height="245" rx="9" fill="#e6edf1" stroke="#76a3bb"/>
+<rect class="example-transparent-center" x="873" y="497" width="554" height="157" rx="2" fill="#d9f3ff" stroke="#d9f3ff"/>
+<rect  x="840" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="840" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="859" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="859" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="878" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="878" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="897" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="897" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="916" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="916" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="935" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="935" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="954" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="954" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="973" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="973" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="992" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="992" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1011" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1011" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1030" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1030" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1049" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1049" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1068" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1068" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1087" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1087" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1106" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1106" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1125" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1125" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1144" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1144" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1163" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1163" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1182" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1182" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1201" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1201" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1220" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1220" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1239" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1239" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1258" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1258" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1277" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1277" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1296" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1296" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1315" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1315" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1334" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1334" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1353" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1353" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1372" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1372" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1391" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1391" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1410" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1410" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1429" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1429" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1448" y="468" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1448" y="683" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="493" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="493" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="512" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="512" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="531" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="531" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="550" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="550" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="569" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="569" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="588" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="588" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="607" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="607" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="626" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="626" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="645" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="645" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="841" y="664" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<rect  x="1459" y="664" width="2" height="2" rx="1" fill="#adbfca" stroke="#adbfca"/>
+<polyline points="940,596 1050,523" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="968,615 1078,542" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="1145" y="753" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#416d87">浅蓝中部：必须保持清晰透明</text>
+<text x="1145" y="794" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#607b8d">浅灰四周：可选磨砂，仍是同一片PC</text>
+<text x="770" y="868" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#19364c">待工厂方案与用户最终确认：</text>
+<text x="770" y="910" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#697f90">门板厚度、透明范围、磨砂边宽/工艺</text>
+<text x="770" y="949" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#697f90">铰链/锁扣连接、局部加强、密封与实际总价</text>
+<text x="45" y="1059" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#506f83">此图只表达外观与构成：灰边不是金属门叶，淡蓝不代表有色板；边带比例不是加工尺寸。</text>
+<text x="45" y="1096" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8c6248">H02-v0.6 · 2026-12-10 · 户外PC整门方向已确认；磨砂可选，规格/样门/结构及防雨验证待完成。</text>
 </svg>

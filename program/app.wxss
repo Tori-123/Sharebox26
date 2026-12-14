@@ -1,0 +1,46 @@
+page {
+  --brand: #07c160;
+  --brand-deep: #06a552;
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #17181a;
+  --text-sub: #8b9099;
+  --text-weak: #b4b8bf;
+  --line: #edeff2;
+  --danger: #fa5151;
+
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--text-sub);
+  font-size: 26rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 32rpx;
+  border-radius: 16rpx;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn.disabled {
+  background-color: #c8cdd4;
+  color: #ffffff;
+}
+
+.btn.ghost {
+  background-color: #ffffff;
+  color: var(--text);
+  border: 2rpx solid var(--line);
+}

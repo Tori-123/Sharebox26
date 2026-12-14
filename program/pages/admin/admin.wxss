@@ -1,0 +1,97 @@
+.page {
+  min-height: 100%;
+  padding: 24rpx 24rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.hint {
+  margin-bottom: 20rpx;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 12rpx;
+}
+
+.cell {
+  width: 16.666%;
+  padding: 8rpx;
+  box-sizing: border-box;
+}
+
+.cell .no,
+.cell .label {
+  display: block;
+}
+
+.no {
+  font-size: 20rpx;
+  color: #8b9099;
+}
+
+.label {
+  margin-top: 4rpx;
+  padding: 16rpx 8rpx;
+  border-radius: 12rpx;
+  background: #e8f8ef;
+  color: #17181a;
+  font-size: 22rpx;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cell.empty .label {
+  background: #f3f4f6;
+  color: #8b9099;
+}
+
+.cell.active .label {
+  box-shadow: inset 0 0 0 3rpx #07c160;
+}
+
+.editor {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.editor-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #8b9099;
+  font-size: 24rpx;
+}
+
+.field-input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  border-radius: 12rpx;
+  background: #f5f6f8;
+}
+
+.placeholder {
+  color: #b4b8bf;
+}

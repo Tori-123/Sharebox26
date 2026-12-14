@@ -16,7 +16,7 @@ GitHub：[R01 / #20](https://github.com/Tori-123/Sharebox26/issues/20)。
 
 交付物：调研问题与假设清单、卖家和场地调查方案、记录及分析方法。
 
-归档位置：本工作区 `deliverables/R01-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R01-调研计划与证据规范.md](deliverables/R01-调研计划与证据规范.md)（2026-12-08 草案，不是完成证据）。
 
 验收条件：
 
@@ -35,7 +35,7 @@ GitHub：[R03 / #21](https://github.com/Tori-123/Sharebox26/issues/21)。
 
 交付物：脱敏卖家访谈汇总、候选供给清单、卖家存入撤回及售后需求。
 
-归档位置：本工作区 `deliverables/R03-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R03-卖家试点与供给方案.md](deliverables/R03-卖家试点与供给方案.md)（2026-12-08 草案，试点尚未执行）。
 
 验收条件：
 
@@ -54,7 +54,7 @@ GitHub：[R05 / #22](https://github.com/Tori-123/Sharebox26/issues/22)。
 
 交付物：候选场地记录、尺寸和动线草图、网络供电条件、校园管理确认与未决项。
 
-归档位置：本工作区 `deliverables/R05-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R05-场地与基础设施情景.md](deliverables/R05-场地与基础设施情景.md)（2026-12-08 草案，现场尚未测量）。
 
 验收条件：
 
@@ -73,7 +73,7 @@ GitHub：[R06 / #23](https://github.com/Tori-123/Sharebox26/issues/23)。
 
 交付物：候选物品分类表、实测包装尺寸与重量、供给频率、周转假设及存放条件摘要。
 
-归档位置：本工作区 `deliverables/R06-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R06-候选物品尺寸与周转.md](deliverables/R06-候选物品尺寸与周转.md)（2026-12-08 草案，尺寸尚未实测）。
 
 验收条件：
 
@@ -92,7 +92,7 @@ GitHub：[R07 / #24](https://github.com/Tori-123/Sharebox26/issues/24)。
 
 交付物：初步成本区间、运营工作量、收入或收费假设、敏感因素及待确认预算。
 
-归档位置：本工作区 `deliverables/R07-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R07-成本与可行性情景.md](deliverables/R07-成本与可行性情景.md)（2026-12-08 草案，没有供应商报价）。
 
 验收条件：
 
@@ -111,7 +111,7 @@ GitHub：[R08 / #25](https://github.com/Tori-123/Sharebox26/issues/25)。
 
 交付物：调研综合报告、证据到需求映射、首期优先级建议、验证计划及未决问题。
 
-归档位置：本工作区 `deliverables/R08-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[deliverables/R08-证据汇总与首期范围建议.md](deliverables/R08-证据汇总与首期范围建议.md)（2026-12-08 草案，尚未团队评审）。
 
 验收条件：
 

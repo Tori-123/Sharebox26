@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="top">
+    <view>
+      <view class="title">共享盒子</view>
+      <view class="muted">点一格查看里面的东西</view>
+    </view>
+    <view class="admin-link {{openingId ? 'disabled' : ''}}" bindtap="goAdmin">管理</view>
+  </view>
+
+  <view class="cabinet">
+    <view class="plate">SHARE BOX</view>
+    <view class="grid">
+      <view
+        wx:for="{{cells}}"
+        wx:key="id"
+        class="slot"
+        data-id="{{item.id}}"
+        bindtap="onCellTap"
+      >
+        <view class="door {{item.open ? 'open' : ''}} {{item.empty ? 'empty' : 'stocked'}}">
+          <view class="window">
+            <text class="window-text">{{item.label}}</text>
+          </view>
+          <text class="no">{{item.id}}</text>
+          <text wx:if="{{item.open}}" class="count">{{secondsLeft}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{selected}}" class="mask" bindtap="onCloseSheet"></view>
+  <view wx:if="{{selected}}" class="sheet">
+    <view class="sheet-title">第 {{selected.id}} 格</view>
+
+    <block wx:if="{{openingId}}">
+      <view class="sheet-name">{{selected.label}}</view>
+      <view class="sheet-status">已弹开，{{secondsLeft}} 秒后关闭</view>
+    </block>
+
+    <block wx:elif="{{selected.empty}}">
+      <view class="sheet-name">空</view>
+      <view class="muted">这一格是空的，不能购买</view>
+    </block>
+
+    <block wx:else>
+      <view class="sheet-name">{{selected.name}}</view>
+      <view class="sheet-price">¥{{selected.priceYuan}}</view>
+      <view class="btn sheet-btn" bindtap="onBuy">确认购买</view>
+    </block>
+  </view>
+</view>

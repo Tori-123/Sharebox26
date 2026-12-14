@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "mapping_version": "H03-map-v0.1",
+  "mapping_version": "H03-map-v0.2",
   "date": "2026-12-14",
-  "status": "proposed_for_review_not_deployment_configuration",
+  "status": "architecture_confirmed_wiring_mapping_review_pending_not_deployment_configuration",
   "layout_version": "H01-v0.5",
   "cabinet_id": "SB26-001-PROPOSED",
   "cabinet_id_status": "placeholder_assign_on_commissioning",
@@ -12,8 +12,7 @@
   "capacity": 32,
   "assigned_count": 26,
   "reserved_count": 6,
-  "global_concurrency_proposal": 1,
-  "lock_voltage_v": null,
+  "lock_voltage_v": 12,
   "pulse_duration_ms": null,
   "hardware_cutoff_ms": null,
   "activation_requires_approved_mapping": true,
@@ -414,5 +413,7 @@
       "channel": 8,
       "enabled": false
     }
-  ]
+  ],
+  "max_concurrent_energized_locks": 1,
+  "design_inputs_confirmed_date": "2026-12-14"
 }

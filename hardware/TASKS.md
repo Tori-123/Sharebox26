@@ -84,7 +84,7 @@ GitHub：[H04 / #8](https://github.com/Tori-123/Sharebox26/issues/8)。
 
 归档位置：[H04 PCB架构与选型确认](deliverables/H04-pcb-design/README.md)。
 
-当前状态：**H04-v0.2已确认分布式架构并建立诊断优先的推进计划，具体型号/电路待确认**。用户比较集中控制后，明确沿用1套主控＋4块各带本地控制器的8路板，理由是便于诊断。已建立[七阶段计划](deliverables/H04-pcb-design/PLAN.md)，覆盖选型、节点/通道诊断、供电/结构接口、原理图/BOM、PCB、单板验证及26门联调；各阶段先列产物和用户确认点。具体主控、通信、节点MCU、驱动和保护仍未选定，未投板或完成电气验证。
+当前状态：**H04-v0.3主控/RS-485/节点及智能诊断驱动路线已确认，节点接口草案已推进**。主控按ESP32-S3-DevKitC-1U-N16R8、每板STM32G071RBT7细化，新增[节点需求](deliverables/H04-pcb-design/NODE_REQUIREMENTS.md)、[45信号引脚预分配](deliverables/H04-pcb-design/PIN_PLAN.md)和[诊断字段](deliverables/H04-pcb-design/DIAGNOSTIC_FIELDS.md)，已核对数量/端口无重复。采购清单汇总39项需求，区分样机和整柜用量。准确驱动/隔离/收发器、传感器、电源保护及原理图/BOM/PCB待确认和审核；没有投板或实物验证。
 
 前置方案已随H03归档：[PCB与布线](deliverables/H03-lock-control/PCB_WIRING.md)。目前只有候选架构、逻辑接口与布线规则，尚无生产原理图、最终针位、Gerber、ERC/DRC或电气评审结果；不认定H04完成。
 

@@ -1,6 +1,6 @@
 # 主控够不够、小控制器是什么、通信怎么选
 
-> 2026-12-14 · H04-v0.2 · 所有新增型号和通信路线仍为候选。
+> 2026-12-14 · H04-v0.3 · 保留原比较过程；当前选择以入口和确认表为准。
 
 [入口](README.md) · [确认项目表](DECISION_REGISTER.md)
 
@@ -64,3 +64,7 @@ STM32G071RB厂家资料列128KB Flash、36KB RAM、USART、定时器、ADC等，
 ESP32-S3的TWAI需要外部收发器，经典CAN与CAN FD不是可随意互换的同一种能力；若以后选CAN，须按所选芯片和驱动支持重新核对。ESP32-S3以太网可评估外部SPI-Ethernet模块，不把当前开发板当成自带网口。[Espressif TWAI说明](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html) · [Ethernet说明](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/network/esp_eth.html)
 
 当前单柜、四节点且开锁命令由主控统一发出的条件下，助手仍建议RS-485；若希望节点经常主动报告事件并面向更多设备扩展，CAN值得继续比较。以太网暂不优先。**用户尚未确认通信路线，候选MCU、原理图和连接器不据此定型。**
+
+## 2026-12-14本轮确认更新
+
+用户已明确按ESP32-S3-DevKitC-1U-N16R8、RS-485、STM32G0并具体到STM32G071RBT7继续细化。此前“尚未选定”的描述为比较阶段记录，当前以[确认表](DECISION_REGISTER.md)为准。智能诊断驱动路线也已确认，但准确驱动、隔离/收发器、保护和引脚电气审核仍待完成。

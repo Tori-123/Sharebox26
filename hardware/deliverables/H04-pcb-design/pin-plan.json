@@ -1,0 +1,388 @@
+{
+  "version": "H04-pin-v0.1",
+  "date": "2026-12-14",
+  "status": "proposed_for_user_and_electrical_review_not_for_manufacturing",
+  "mcu_design_input": "STM32G071RBT7",
+  "mcu_package_candidate": "LQFP64",
+  "bus_design_input": "RS-485",
+  "driver_assumption": "two four-channel smart drivers with muxed current sense, exact model unselected",
+  "source": "https://www.st.com/resource/en/datasheet/stm32g071rb.pdf",
+  "source_sections": [
+    "Figure 9",
+    "Table 12",
+    "Tables 13-16"
+  ],
+  "signal_count": 45,
+  "signals": [
+    {
+      "signal": "LOCK_CMD_01",
+      "mcu_pin": "PB0",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_02",
+      "mcu_pin": "PB1",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_03",
+      "mcu_pin": "PB2",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_04",
+      "mcu_pin": "PB3",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_05",
+      "mcu_pin": "PB4",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_06",
+      "mcu_pin": "PB5",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_07",
+      "mcu_pin": "PB6",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "LOCK_CMD_08",
+      "mcu_pin": "PB7",
+      "group": "lock_control",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D09: output gating and reset pulls not designed"
+    },
+    {
+      "signal": "DOOR_01",
+      "mcu_pin": "PC6",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_02",
+      "mcu_pin": "PC7",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_03",
+      "mcu_pin": "PC8",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_04",
+      "mcu_pin": "PC9",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_05",
+      "mcu_pin": "PC10",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_06",
+      "mcu_pin": "PC11",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_07",
+      "mcu_pin": "PC12",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "DOOR_08",
+      "mcu_pin": "PD0",
+      "group": "door_position",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D11/D17: sensor type and input conditioning pending"
+    },
+    {
+      "signal": "LATCH_01",
+      "mcu_pin": "PD1",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_02",
+      "mcu_pin": "PD2",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_03",
+      "mcu_pin": "PD3",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_04",
+      "mcu_pin": "PD4",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_05",
+      "mcu_pin": "PD5",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_06",
+      "mcu_pin": "PD6",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_07",
+      "mcu_pin": "PD8",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "LATCH_08",
+      "mcu_pin": "PD9",
+      "group": "latch_reserved",
+      "mode": "protected_digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
+    },
+    {
+      "signal": "DRV1_SEL0",
+      "mcu_pin": "PB8",
+      "group": "driver_diag_select",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
+    },
+    {
+      "signal": "DRV1_SEL1",
+      "mcu_pin": "PB9",
+      "group": "driver_diag_select",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
+    },
+    {
+      "signal": "DRV2_SEL0",
+      "mcu_pin": "PB10",
+      "group": "driver_diag_select",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
+    },
+    {
+      "signal": "DRV2_SEL1",
+      "mcu_pin": "PB11",
+      "group": "driver_diag_select",
+      "mode": "digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
+    },
+    {
+      "signal": "DRV1_CURRENT",
+      "mcu_pin": "PA0",
+      "group": "driver_current",
+      "mode": "adc_input",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D08: analog scaling and clamp pending"
+    },
+    {
+      "signal": "DRV2_CURRENT",
+      "mcu_pin": "PA1",
+      "group": "driver_current",
+      "mode": "adc_input",
+      "status": "proposed_not_approved",
+      "dependency": "D07/D08: analog scaling and clamp pending"
+    },
+    {
+      "signal": "DRV1_FAULT",
+      "mcu_pin": "PA3",
+      "group": "driver_fault",
+      "mode": "digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D07: polarity/pull-up pending"
+    },
+    {
+      "signal": "DRV2_FAULT",
+      "mcu_pin": "PA4",
+      "group": "driver_fault",
+      "mode": "digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D07: polarity/pull-up pending"
+    },
+    {
+      "signal": "RS485_TX",
+      "mcu_pin": "PA9",
+      "group": "rs485",
+      "mode": "usart1_or_gpio",
+      "status": "proposed_not_approved",
+      "dependency": "D05: transceiver, isolation and direction circuit pending"
+    },
+    {
+      "signal": "RS485_RX",
+      "mcu_pin": "PA10",
+      "group": "rs485",
+      "mode": "usart1_or_gpio",
+      "status": "proposed_not_approved",
+      "dependency": "D05: transceiver, isolation and direction circuit pending"
+    },
+    {
+      "signal": "RS485_DIRECTION",
+      "mcu_pin": "PA8",
+      "group": "rs485",
+      "mode": "usart1_or_gpio",
+      "status": "proposed_not_approved",
+      "dependency": "D05: transceiver, isolation and direction circuit pending"
+    },
+    {
+      "signal": "PULSE_TRIGGER",
+      "mcu_pin": "PA5",
+      "group": "hardware_permission",
+      "mode": "to_be_defined",
+      "status": "proposed_not_approved",
+      "dependency": "D09/D10: independent protection topology not approved"
+    },
+    {
+      "signal": "PERMIT_STATUS",
+      "mcu_pin": "PA6",
+      "group": "hardware_permission",
+      "mode": "to_be_defined",
+      "status": "proposed_not_approved",
+      "dependency": "D09/D10: independent protection topology not approved"
+    },
+    {
+      "signal": "CUTOFF_FEEDBACK",
+      "mcu_pin": "PA7",
+      "group": "hardware_permission",
+      "mode": "to_be_defined",
+      "status": "proposed_not_approved",
+      "dependency": "D09/D10: independent protection topology not approved"
+    },
+    {
+      "signal": "NODE_ID0",
+      "mcu_pin": "PC0",
+      "group": "node_id",
+      "mode": "digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D19: ID method pending"
+    },
+    {
+      "signal": "NODE_ID1",
+      "mcu_pin": "PC1",
+      "group": "node_id",
+      "mode": "digital_input",
+      "status": "proposed_not_approved",
+      "dependency": "D19: ID method pending"
+    },
+    {
+      "signal": "SUPPLY_SENSE",
+      "mcu_pin": "PA2",
+      "group": "supply_voltage",
+      "mode": "adc_input",
+      "status": "proposed_not_approved",
+      "dependency": "D13/D14: divider and input protection required"
+    },
+    {
+      "signal": "SWDIO",
+      "mcu_pin": "PA13",
+      "group": "debug",
+      "mode": "debug",
+      "status": "proposed_not_approved",
+      "dependency": "D19: SWD/BOOT0 and programming safety pending"
+    },
+    {
+      "signal": "SWCLK",
+      "mcu_pin": "PA14",
+      "group": "debug",
+      "mode": "debug",
+      "status": "proposed_not_approved",
+      "dependency": "D19: SWD/BOOT0 and programming safety pending"
+    },
+    {
+      "signal": "MAINT_LED1",
+      "mcu_pin": "PC2",
+      "group": "maintenance_indicator",
+      "mode": "optional_digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D16/D19: optional board indicators not confirmed"
+    },
+    {
+      "signal": "MAINT_LED2",
+      "mcu_pin": "PC3",
+      "group": "maintenance_indicator",
+      "mode": "optional_digital_output",
+      "status": "proposed_not_approved",
+      "dependency": "D16/D19: optional board indicators not confirmed"
+    }
+  ],
+  "reserved_pins": [
+    "PF0",
+    "PF1",
+    "PF2-NRST",
+    "PC14",
+    "PC15"
+  ],
+  "reserved_reason": "clock/reset kept separate; power/reference/ground pins must be included in final schematic",
+  "physical_pin_numbers_status": "not_published_pending_final_symbol_and_pinout_review",
+  "activation_allowed": false
+}

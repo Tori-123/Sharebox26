@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "Sharebox26_Draft") (type "KiCad") (uri "${KIPRJMOD}/../Sharebox26_Draft.pretty") (options "") (descr "Review-only footprints; exact ordered parts must be checked")))

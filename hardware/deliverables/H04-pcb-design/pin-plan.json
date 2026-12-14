@@ -1,388 +1,306 @@
 {
-  "version": "H04-pin-v0.1",
+  "version": "H04-pin-v0.2",
   "date": "2026-12-14",
-  "status": "proposed_for_user_and_electrical_review_not_for_manufacturing",
+  "status": "schematic_draft_not_for_manufacturing",
   "mcu_design_input": "STM32G071RBT7",
   "mcu_package_candidate": "LQFP64",
-  "bus_design_input": "RS-485",
-  "driver_assumption": "two four-channel smart drivers with muxed current sense, exact model unselected",
+  "driver_assumption": "2x TPS4H160BQPWPRQ1 provisional",
   "source": "https://www.st.com/resource/en/datasheet/stm32g071rb.pdf",
-  "source_sections": [
-    "Figure 9",
-    "Table 12",
-    "Tables 13-16"
-  ],
-  "signal_count": 45,
+  "signal_count": 42,
   "signals": [
     {
-      "signal": "LOCK_CMD_01",
-      "mcu_pin": "PB0",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_02",
-      "mcu_pin": "PB1",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_03",
-      "mcu_pin": "PB2",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_04",
-      "mcu_pin": "PB3",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_05",
-      "mcu_pin": "PB4",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_06",
-      "mcu_pin": "PB5",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_07",
-      "mcu_pin": "PB6",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "LOCK_CMD_08",
-      "mcu_pin": "PB7",
-      "group": "lock_control",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D09: output gating and reset pulls not designed"
-    },
-    {
-      "signal": "DOOR_01",
-      "mcu_pin": "PC6",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
-    },
-    {
-      "signal": "DOOR_02",
-      "mcu_pin": "PC7",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
-    },
-    {
-      "signal": "DOOR_03",
-      "mcu_pin": "PC8",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
-    },
-    {
-      "signal": "DOOR_04",
-      "mcu_pin": "PC9",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
-    },
-    {
-      "signal": "DOOR_05",
-      "mcu_pin": "PC10",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
-    },
-    {
-      "signal": "DOOR_06",
+      "signal": "DOOR6",
       "mcu_pin": "PC11",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
+      "physical_pin": 1,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "DOOR_07",
+      "signal": "DOOR7",
       "mcu_pin": "PC12",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
+      "physical_pin": 2,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "DOOR_08",
-      "mcu_pin": "PD0",
-      "group": "door_position",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D11/D17: sensor type and input conditioning pending"
+      "signal": "RESET_N",
+      "mcu_pin": "NRST",
+      "physical_pin": 12,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "LATCH_01",
-      "mcu_pin": "PD1",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_02",
-      "mcu_pin": "PD2",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_03",
-      "mcu_pin": "PD3",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_04",
-      "mcu_pin": "PD4",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_05",
-      "mcu_pin": "PD5",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_06",
-      "mcu_pin": "PD6",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_07",
-      "mcu_pin": "PD8",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "LATCH_08",
-      "mcu_pin": "PD9",
-      "group": "latch_reserved",
-      "mode": "protected_digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D12: reserved; no sensor means UNAVAILABLE"
-    },
-    {
-      "signal": "DRV1_SEL0",
-      "mcu_pin": "PB8",
-      "group": "driver_diag_select",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
-    },
-    {
-      "signal": "DRV1_SEL1",
-      "mcu_pin": "PB9",
-      "group": "driver_diag_select",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
-    },
-    {
-      "signal": "DRV2_SEL0",
-      "mcu_pin": "PB10",
-      "group": "driver_diag_select",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
-    },
-    {
-      "signal": "DRV2_SEL1",
-      "mcu_pin": "PB11",
-      "group": "driver_diag_select",
-      "mode": "digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D07: assumes two four-channel drivers with muxed current sense"
-    },
-    {
-      "signal": "DRV1_CURRENT",
-      "mcu_pin": "PA0",
-      "group": "driver_current",
-      "mode": "adc_input",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D08: analog scaling and clamp pending"
-    },
-    {
-      "signal": "DRV2_CURRENT",
-      "mcu_pin": "PA1",
-      "group": "driver_current",
-      "mode": "adc_input",
-      "status": "proposed_not_approved",
-      "dependency": "D07/D08: analog scaling and clamp pending"
-    },
-    {
-      "signal": "DRV1_FAULT",
-      "mcu_pin": "PA3",
-      "group": "driver_fault",
-      "mode": "digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D07: polarity/pull-up pending"
-    },
-    {
-      "signal": "DRV2_FAULT",
-      "mcu_pin": "PA4",
-      "group": "driver_fault",
-      "mode": "digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D07: polarity/pull-up pending"
-    },
-    {
-      "signal": "RS485_TX",
-      "mcu_pin": "PA9",
-      "group": "rs485",
-      "mode": "usart1_or_gpio",
-      "status": "proposed_not_approved",
-      "dependency": "D05: transceiver, isolation and direction circuit pending"
-    },
-    {
-      "signal": "RS485_RX",
-      "mcu_pin": "PA10",
-      "group": "rs485",
-      "mode": "usart1_or_gpio",
-      "status": "proposed_not_approved",
-      "dependency": "D05: transceiver, isolation and direction circuit pending"
-    },
-    {
-      "signal": "RS485_DIRECTION",
-      "mcu_pin": "PA8",
-      "group": "rs485",
-      "mode": "usart1_or_gpio",
-      "status": "proposed_not_approved",
-      "dependency": "D05: transceiver, isolation and direction circuit pending"
-    },
-    {
-      "signal": "PULSE_TRIGGER",
-      "mcu_pin": "PA5",
-      "group": "hardware_permission",
-      "mode": "to_be_defined",
-      "status": "proposed_not_approved",
-      "dependency": "D09/D10: independent protection topology not approved"
-    },
-    {
-      "signal": "PERMIT_STATUS",
-      "mcu_pin": "PA6",
-      "group": "hardware_permission",
-      "mode": "to_be_defined",
-      "status": "proposed_not_approved",
-      "dependency": "D09/D10: independent protection topology not approved"
-    },
-    {
-      "signal": "CUTOFF_FEEDBACK",
-      "mcu_pin": "PA7",
-      "group": "hardware_permission",
-      "mode": "to_be_defined",
-      "status": "proposed_not_approved",
-      "dependency": "D09/D10: independent protection topology not approved"
-    },
-    {
-      "signal": "NODE_ID0",
+      "signal": "ID0",
       "mcu_pin": "PC0",
-      "group": "node_id",
-      "mode": "digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D19: ID method pending"
+      "physical_pin": 13,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "NODE_ID1",
+      "signal": "ID1",
       "mcu_pin": "PC1",
-      "group": "node_id",
-      "mode": "digital_input",
-      "status": "proposed_not_approved",
-      "dependency": "D19: ID method pending"
+      "physical_pin": 14,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "SUPPLY_SENSE",
+      "signal": "HEARTBEAT",
+      "mcu_pin": "PC2",
+      "physical_pin": 15,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "CURRENT1",
+      "mcu_pin": "PA0",
+      "physical_pin": 17,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "CURRENT2",
+      "mcu_pin": "PA1",
+      "physical_pin": 18,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "VIN_ADC",
       "mcu_pin": "PA2",
-      "group": "supply_voltage",
-      "mode": "adc_input",
-      "status": "proposed_not_approved",
-      "dependency": "D13/D14: divider and input protection required"
+      "physical_pin": 19,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "FAULT1_N",
+      "mcu_pin": "PA3",
+      "physical_pin": 20,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "FAULT2_N",
+      "mcu_pin": "PA4",
+      "physical_pin": 21,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "PULSE_TRIG",
+      "mcu_pin": "PA5",
+      "physical_pin": 22,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "SAFE_GRANT",
+      "mcu_pin": "PA6",
+      "physical_pin": 23,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "ACTUATE",
+      "mcu_pin": "PA7",
+      "physical_pin": 24,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "VS_ADC",
+      "mcu_pin": "PC4",
+      "physical_pin": 25,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "SEL0",
+      "mcu_pin": "PB0",
+      "physical_pin": 27,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "SEL1",
+      "mcu_pin": "PB1",
+      "physical_pin": 28,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "SEL2",
+      "mcu_pin": "PB2",
+      "physical_pin": 29,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DIAG2_L",
+      "mcu_pin": "PB10",
+      "physical_pin": 30,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DIAG2_H",
+      "mcu_pin": "PB11",
+      "physical_pin": 31,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "RS_DIR",
+      "mcu_pin": "PA8",
+      "physical_pin": 36,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "UART_TX",
+      "mcu_pin": "PA9",
+      "physical_pin": 37,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DOOR1",
+      "mcu_pin": "PC6",
+      "physical_pin": 38,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DOOR2",
+      "mcu_pin": "PC7",
+      "physical_pin": 39,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH7",
+      "mcu_pin": "PD8",
+      "physical_pin": 40,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH8",
+      "mcu_pin": "PD9",
+      "physical_pin": 41,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "UART_RX",
+      "mcu_pin": "PA10",
+      "physical_pin": 42,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
       "signal": "SWDIO",
       "mcu_pin": "PA13",
-      "group": "debug",
-      "mode": "debug",
-      "status": "proposed_not_approved",
-      "dependency": "D19: SWD/BOOT0 and programming safety pending"
+      "physical_pin": 45,
+      "mode": "bidirectional",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
       "signal": "SWCLK",
       "mcu_pin": "PA14",
-      "group": "debug",
-      "mode": "debug",
-      "status": "proposed_not_approved",
-      "dependency": "D19: SWD/BOOT0 and programming safety pending"
+      "physical_pin": 46,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "MAINT_LED1",
-      "mcu_pin": "PC2",
-      "group": "maintenance_indicator",
-      "mode": "optional_digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D16/D19: optional board indicators not confirmed"
+      "signal": "DOOR3",
+      "mcu_pin": "PC8",
+      "physical_pin": 48,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     },
     {
-      "signal": "MAINT_LED2",
-      "mcu_pin": "PC3",
-      "group": "maintenance_indicator",
-      "mode": "optional_digital_output",
-      "status": "proposed_not_approved",
-      "dependency": "D16/D19: optional board indicators not confirmed"
+      "signal": "DOOR4",
+      "mcu_pin": "PC9",
+      "physical_pin": 49,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DOOR8",
+      "mcu_pin": "PD0",
+      "physical_pin": 50,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH1",
+      "mcu_pin": "PD1",
+      "physical_pin": 51,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH2",
+      "mcu_pin": "PD2",
+      "physical_pin": 52,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH3",
+      "mcu_pin": "PD3",
+      "physical_pin": 53,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH4",
+      "mcu_pin": "PD4",
+      "physical_pin": 54,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH5",
+      "mcu_pin": "PD5",
+      "physical_pin": 55,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "LATCH6",
+      "mcu_pin": "PD6",
+      "physical_pin": 56,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "REQUEST_HOLD",
+      "mcu_pin": "PB3",
+      "physical_pin": 57,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DIAG1_L",
+      "mcu_pin": "PB8",
+      "physical_pin": 62,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DIAG1_H",
+      "mcu_pin": "PB9",
+      "physical_pin": 63,
+      "mode": "output",
+      "status": "eda_v0.1_draft_not_final_approved"
+    },
+    {
+      "signal": "DOOR5",
+      "mcu_pin": "PC10",
+      "physical_pin": 64,
+      "mode": "input",
+      "status": "eda_v0.1_draft_not_final_approved"
     }
-  ],
-  "reserved_pins": [
-    "PF0",
-    "PF1",
-    "PF2-NRST",
-    "PC14",
-    "PC15"
-  ],
-  "reserved_reason": "clock/reset kept separate; power/reference/ground pins must be included in final schematic",
-  "physical_pin_numbers_status": "not_published_pending_final_symbol_and_pinout_review",
-  "activation_allowed": false
+  ]
 }

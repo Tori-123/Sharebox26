@@ -1,0 +1,4 @@
+Shapely==2.2.0
+Pillow==13.0.0
+reportlab==4.4.9
+kiutils==1.4.8

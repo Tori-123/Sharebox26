@@ -84,9 +84,9 @@ GitHub：[H04 / #8](https://github.com/Tori-123/Sharebox26/issues/8)。
 
 归档位置：[H04 PCB架构与选型确认](deliverables/H04-pcb-design/README.md)。
 
-当前状态：**H04-v0.3主控/RS-485/节点及智能诊断驱动路线已确认，节点接口草案已推进**。主控按ESP32-S3-DevKitC-1U-N16R8、每板STM32G071RBT7细化，新增[节点需求](deliverables/H04-pcb-design/NODE_REQUIREMENTS.md)、[45信号引脚预分配](deliverables/H04-pcb-design/PIN_PLAN.md)和[诊断字段](deliverables/H04-pcb-design/DIAGNOSTIC_FIELDS.md)，已核对数量/端口无重复。采购清单汇总39项需求，区分样机和整柜用量。准确驱动/隔离/收发器、传感器、电源保护及原理图/BOM/PCB待确认和审核；没有投板或实物验证。
+当前状态：**H04-v0.4已形成[EDA-v0.1原理图、PCB真实布线与整柜接线](deliverables/H04-pcb-design/eda-v0.1/README.md)，待选型确认、电气/结构评审及原生ERC/DRC**。四块板共用204个位号的8路节点设计，另有22个位号的主控转接板；已交付可编辑KiCad格式工程、PDF/预览、相对封装库、BOM、逐针网表与26门线束。独立网表/铜几何/连通性检查及第三方文件解析通过；没有原生KiCad加载/ERC/DRC、SPICE、热/实物验证或制造文件。新器件、约1秒截止、限流、电源与板框参数仍为草案，未当作用户最终确认；H04保持进行中。
 
-前置方案已随H03归档：[PCB与布线](deliverables/H03-lock-control/PCB_WIRING.md)。目前只有候选架构、逻辑接口与布线规则，尚无生产原理图、最终针位、Gerber、ERC/DRC或电气评审结果；不认定H04完成。
+前置架构见[H03 PCB与布线](deliverables/H03-lock-control/PCB_WIRING.md)，当前实际电路/针位以EDA-v0.1及[当前引脚表](deliverables/H04-pcb-design/PIN_PLAN.md)为准。用户冻结的产品与工厂加工说明未修改。
 
 验收条件：
 

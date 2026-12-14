@@ -1,0 +1,18 @@
+# FreeRouting CLI 2.6.0 routing evidence
+Date: 2026-12-14 Asia/Shanghai
+Both outputs saved successfully before SES import. Post-processing checks are separate.
+
+## node
+2026-12-14 21:43:51.384 INFO   [8D02C4\3CA79F] Job '8D02C4\3CA79F' started at 2026-12-14T13:43:51.384543Z.
+2026-12-14 21:43:59.956 INFO   [8D02C4\3CA79F] Auto-routing stage completed: started with 467 unrouted nets, completed in 8.52 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 77.3 MB peak heap usage.
+2026-12-14 21:44:33.983 INFO   [8D02C4\3CA79F] Step slide: 6 of 202 tried moves kept in 2 passes, trace length 6615.21 -> 6613.17 mm, bends 736 -> 724, vias 305 -> 305, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.36 seconds using 0.36 CPU seconds.
+2026-12-14 21:44:34.053 INFO   [8D02C4\3CA79F] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 513.08, final router score: 1000.00, final optimizer score: 516.10, completed in 34.02 seconds, using 59.71 total CPU seconds, 59.84 GB total allocated, and 182.1 MB peak heap usage.
+2026-12-14 21:44:34.065 INFO   [8D02C4\3CA79F] Job '8D02C4\3CA79F' finished with state: COMPLETED (elapsed: 42.68 seconds, finished at UTC: 2026-12-14T13:44:34.065763Z).
+2026-12-14 21:44:34.086 INFO   Successfully saved output file '/Users/tori/Desktop/项目/数学建模/HiMCM project/Sharebox26/hardware/deliverables/H04-pcb-design/eda-v0.1/node8/SB26_NODE8_DRAFT.ses' (177007 bytes).
+## master
+2026-12-14 21:44:34.435 INFO   [580CB2\55F102] Job '580CB2\55F102' started at 2026-12-14T13:44:34.435398Z.
+2026-12-14 21:44:34.702 INFO   [580CB2\55F102] Auto-routing stage completed: started with 50 unrouted nets, completed in 0.26 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 0.0 MB peak heap usage.
+2026-12-14 21:44:35.697 INFO   [580CB2\55F102] Step slide: 1 of 28 tried moves kept in 2 passes, trace length 892.10 -> 891.97 mm, bends 93 -> 93, vias 27 -> 27, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.01 seconds using 0.01 CPU seconds.
+2026-12-14 21:44:35.700 INFO   [580CB2\55F102] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 530.30, final router score: 1000.00, final optimizer score: 567.48, completed in 0.99 seconds, using 1.71 total CPU seconds, 2.48 GB total allocated, and 53.6 MB peak heap usage.
+2026-12-14 21:44:35.701 INFO   [580CB2\55F102] Job '580CB2\55F102' finished with state: COMPLETED (elapsed: 1.27 seconds, finished at UTC: 2026-12-14T13:44:35.701533Z).
+2026-12-14 21:44:35.708 INFO   Successfully saved output file '/Users/tori/Desktop/项目/数学建模/HiMCM project/Sharebox26/hardware/deliverables/H04-pcb-design/eda-v0.1/master-interface/SB26_MASTER_IF_DRAFT.ses' (20979 bytes).

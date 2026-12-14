@@ -170,3 +170,10 @@ Q-003的2.40美元为此前检索到的100把起FOB目录参考价，不是26把
 已明确确认：主控ESP32-S3-DevKitC-1U-N16R8、柜内RS-485、每块节点板1颗STM32G0并按STM32G071RBT7细化、带电流及故障诊断的智能驱动方向。具体驱动、RS-485隔离/收发器、门位置传感器、电源/保护/接头、板框/层数和完整BOM仍须提出后由用户确认。
 
 [H04节点需求](../deliverables/H04-pcb-design/NODE_REQUIREMENTS.md)、[待审引脚草案](../deliverables/H04-pcb-design/PIN_PLAN.md)和[确认表](../deliverables/H04-pcb-design/DECISION_REGISTER.md)记录技术状态；本清单记录需求/渠道/订单。技术草案不构成已投板或已购买。当前网页价格币种、数量档及运税条件不同，**不能据此给出整柜到手总价**。
+
+
+## H04 EDA-v0.1 草案器件明细（2026-12-14）
+
+已生成[节点位号BOM](../deliverables/H04-pcb-design/eda-v0.1/node8/BOM.csv)、[主控转接板BOM](../deliverables/H04-pcb-design/eda-v0.1/master-interface/BOM.csv)和[4节点＋1转接全柜草案汇总](../deliverables/H04-pcb-design/eda-v0.1/review/DRAFT_BOM_SUMMARY.csv)。这是MAT-017等整板需求的子级明细，不能把整板报价与内部元件再重复累加。测试点不列入全柜采购汇总；保险与座、接头等仍有占位/组合项，需拆成准确采购料号后才可下单。
+
+候选包括节点每板2颗TPS4H160BQPWPRQ1（整柜8颗）、每板1颗LTC6993-1及SN74LVC1G74、R-78E3.3-0.5、5端THVD1410D（主控转接＋4节点）及保护/阻容等。用户本轮授权先设计一版，不等于这些准确料号、截止/限流、非隔离选择、板框或全部BOM已获最终确认。新参考见[设计说明](../deliverables/H04-pcb-design/eda-v0.1/DESIGN_NOTES.md)，没有新增成交报价、PO或收货验收。

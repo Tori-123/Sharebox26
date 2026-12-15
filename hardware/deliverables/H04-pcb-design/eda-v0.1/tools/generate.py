@@ -38,6 +38,29 @@ FPS={
 }
 # LQFP64: pin1 top-left side; counter-clockwise numbering viewed from above.
 FPS['LQFP64']=[p(i+1,-5.8,(i-7.5)*.5,1.5,.3) for i in range(16)]+[p(i+17,(i-7.5)*.5,5.8,.3,1.5) for i in range(16)]+[p(i+33,5.8,(7.5-i)*.5,1.5,.3) for i in range(16)]+[p(i+49,(7.5-i)*.5,-5.8,.3,1.5) for i in range(16)]
+# Names used by the JLC SMT uploader. Geometry stays in FPS; these strings are only for the BOM.
+JLC_FP={'R0805':'0805','C0805':'0805','C1210':'1210','SMA':'SMA','SMB':'SMB','SOD123':'SOD-123','SOT23':'SOT-23','SOT23_6':'SOT-23-6','SOIC8':'SOP-8','VSSOP8':'VSSOP-8','TSSOP14':'TSSOP-14','TSSOP16':'TSSOP-16','HTSSOP28_EP':'HTSSOP-28','LQFP64':'LQFP-64','TP_SMD':'测试点','C_RADIAL8_P3.5':'直插电解','SIP3':'SIP-3','FUSE_5x20':'保险丝座','HDR2':'HDR-1x2','HDR3':'HDR-1x3','HDR4':'HDR-1x4','HDR8':'HDR-1x8','SWD5':'HDR-1x5','TERM2_5.08':'端子-2P','TERM3_5.08':'端子-3P','SW2':'直插按键'}
+def jlc_place(fp):
+ if fp=='TP_SMD':return '不贴'
+ return '插件不贴' if any(z['drill'] for z in FPS[fp]) else 'SMT贴片'
+def jlc_comment(value):
+ v=value.strip()
+ if v.startswith('GREEN'):return '绿色LED'
+ if v.startswith('CBI '):return v.split()[1].split('(')[0]
+ m=re.match(r'^(\d+\.?\d*)([kKmMnNuUpR])(?:\s+(\d+(?:\.\d+)?)V)?(?:\s+(1%))?(?:\s+\S.*)?$',v)
+ if m:
+  num,u,volt,tol=m.groups()
+  if u in 'kK':s=f'{num}kΩ'
+  elif u=='R':s=f'{num}Ω'
+  elif u=='M':s=f'{num}MΩ'
+  else:
+   s=f'{num}{"nF" if u=="n" else "uF" if u in "uU" else "pF" if u=="p" else "mF"}'
+   if volt:s+=f' {volt}V'
+  if tol:s+=' ±1%'
+  return s
+ for tail in (' flyback',' ADC clamp',' input clamp'):
+  if v.endswith(tail):return v[:-len(tail)]
+ return v
 
 class Design:
  def __init__(self,name,w,h): self.name=name;self.w=w;self.h=h;self.parts=[];self.counters=collections.Counter();self.notes=[]
@@ -177,12 +200,14 @@ def master():
  return d
 
 # Deterministic output helpers.
+COPPER=['F.Cu','B.Cu']
+
 def make_dsn(d,folder):
  nm=d.netmap();lines=[f'(pcb {d.name}', '(parser (string_quote ") (space_in_quoted_tokens on) (host_cad "Sharebox26 generator") (host_version "0.1"))','(resolution mm 1000)','(unit mm)','(structure']
- for i,L in enumerate(['F.Cu','In1.Cu','In2.Cu','B.Cu']):lines.append(f'(layer {q(L)} (type signal) (property (index {i})))')
+ for i,L in enumerate(COPPER):lines.append(f'(layer {q(L)} (type signal) (property (index {i})))')
 
  for x,y in [(4,4),(d.w-4,4),(4,d.h-4),(d.w-4,d.h-4)]:
-  for L in ['F.Cu','In1.Cu','In2.Cu','B.Cu']:lines.append(f'(keepout (circle {q(L)} 6 {x} {-y}))')
+  for L in COPPER:lines.append(f'(keepout (circle {q(L)} 6 {x} {-y}))')
  lines += [f'(boundary (rect pcb 0 {-d.h} {d.w} 0))','(via VIA)','(rule (width 0.20) (clearance 0.15))',')','(placement']
  for c in d.parts:lines.append(f'(component {q(c["ref"])} (place {q(c["ref"])} {c["x"]} {-c["y"]} front 0))')
  lines+=[')','(library'];padstacks={}
@@ -197,10 +222,10 @@ def make_dsn(d,folder):
   lines.append(')')
  for key,(w,h,drill) in padstacks.items():
   lines.append(f'(padstack {q(key)}')
-  for L in (['F.Cu','In1.Cu','In2.Cu','B.Cu'] if drill else ['F.Cu']):lines.append(f'(shape (rect {q(L)} {-w/2:.4f} {-h/2:.4f} {w/2:.4f} {h/2:.4f}))')
+  for L in (COPPER if drill else ['F.Cu']):lines.append(f'(shape (rect {q(L)} {-w/2:.4f} {-h/2:.4f} {w/2:.4f} {h/2:.4f}))')
   lines.append('(attach off))')
  lines.append('(padstack VIA')
- for L in ['F.Cu','In1.Cu','In2.Cu','B.Cu']:lines.append(f'(shape (circle {q(L)} 0.6))')
+ for L in COPPER:lines.append(f'(shape (circle {q(L)} 0.6))')
  lines+=['(attach off))',')','(network']
  for net,pins in nm.items(): lines.append(f'(net {q(net)} (pins '+ ' '.join(f'{r}-{n}' for r,n in pins)+'))')
  power=[n for n in nm if n.startswith(('LOCK','CTRL')) and not n.endswith('_ADC')]
@@ -264,7 +289,7 @@ def write_schematic(d,folder):
      pinsym.append(f'(pin {typ} line (at {px} {-py:.4f} {rot}) (length 2.54) (name {q(name)} (effects (font (size 0.85 0.85)))) (number {q(pin)} (effects (font (size 0.85 0.85)))))')
      pincoords.append((pin,px,py,side))
    libs.append(f'(symbol {q(libid)} (pin_names (offset 0.5)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" {q(c["value"])} (at 0 -3 0) (effects (font (size 1 1)))) (symbol {q(libname+"_0_1")} (rectangle (start -11.46 {h/2:.4f}) (end 11.46 {-h/2:.4f}) (stroke (width .254) (type default)) (fill (type background)))) (symbol {q(libname+"_1_1")} '+''.join(pinsym)+'))')
-   symboluuid=uid(d.name+'/'+c['ref']);items.append(f'(symbol (lib_id {q(libid)}) (at {x} {y:.4f} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {q(symboluuid)}) (property "Reference" {q(c["ref"])} (at {x} {y-h/2-2:.4f} 0) (effects (font (size 1 1)))) (property "Value" {q(c["value"])} (at {x} {y+h/2+2:.4f} 0) (effects (font (size 1 1)))) (property "Footprint" {q("Sharebox26_Draft:"+c["fp"])} (at {x} {y} 0) (effects (font (size 1 1)) hide)) '+''.join(f'(pin {q(z["n"])} (uuid {q(uid(symboluuid+"/"+z["n"]))}))' for z in pads)+f' (instances (project {q(d.name)} (path {q("/"+rootid+"/"+sheetuuid)} (reference {q(c["ref"])}) (unit 1)))))')
+   symboluuid=uid(d.name+'/'+c['ref']);items.append(f'(symbol (lib_id {q(libid)}) (at {x} {y:.4f} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {q(symboluuid)}) (property "Reference" {q(c["ref"])} (at {x} {y-h/2-2:.4f} 0) (effects (font (size 1 1)))) (property "Value" {q(c["value"])} (at {x} {y+h/2+2:.4f} 0) (effects (font (size 1 1)))) (property "Footprint" {q("Sharebox26_Draft:"+c["fp"])} (at {x} {y} 0) (effects (font (size 1 1)) hide)) (property "Comment" {q(jlc_comment(c["value"]))} (at {x} {y:.4f} 0) (effects (font (size 1 1)) hide)) (property "JLC_Footprint" {q(JLC_FP[c["fp"]])} (at {x} {y:.4f} 0) (effects (font (size 1 1)) hide)) (property "JLC_Place" {q(jlc_place(c["fp"]))} (at {x} {y:.4f} 0) (effects (font (size 1 1)) hide)) '+''.join(f'(pin {q(z["n"])} (uuid {q(uid(symboluuid+"/"+z["n"]))}))' for z in pads)+f' (instances (project {q(d.name)} (path {q("/"+rootid+"/"+sheetuuid)} (reference {q(c["ref"])}) (unit 1)))))')
    for pin,px,py,side in pincoords:
     xx=x+px;yy=y+py;net=c['pins'].get(pin)
     if net:
@@ -285,7 +310,7 @@ def make_board(d,folder,routes=None):
  nm=d.netmap();ni={n:i+1 for i,n in enumerate(nm)}
  lines=['(kicad_pcb (version 20240108) (generator "sharebox26-draft") (general (thickness 1.6)) (paper "A4")',
  '(title_block (title "Sharebox26 DRAFT - NOT FOR FABRICATION") (date "2026-12-14") (rev "0.1"))',
- '(layers (0 "F.Cu" signal) (1 "In1.Cu" signal) (2 "In2.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user))',
+ '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user))',
  '(setup (pad_to_mask_clearance 0.05) (solder_mask_min_width 0.1))','(net 0 "")']
  lines += [f'(net {i} {q(n)})' for n,i in ni.items()]
  for c in d.parts:
@@ -295,6 +320,8 @@ def make_board(d,folder,routes=None):
   lines.append(f'(path {q("/"+uid(d.name)+"/"+uid(d.name+"/sheet/"+c["group"])+"/"+uid(d.name+"/"+c["ref"]))})')
   lines.append(f'(fp_text reference {q(c["ref"])} (at 0 {bb[1]-.8}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness .12))))')
   lines.append(f'(fp_text value {q(c["value"])} (at 0 3.8) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))')
+  for field,text in (('Comment',jlc_comment(c['value'])),('JLC_Footprint',JLC_FP[c['fp']]),('JLC_Place',jlc_place(c['fp']))):
+   lines.append(f'(property {q(field)} {q(text)} (at 0 0 0) (layer "F.Fab") (hide yes) (uuid {q(uid(d.name+"/"+c["ref"]+"/"+field))}) (effects (font (size 0.8 0.8) (thickness 0.1))))')
   # All actual footprints embedded, pad1 square PTH. Body/courtyard review not certified.
   for z in d.pads(c):
    net=z['net'];pn=f'(net {ni[net]} {q(net)})' if net else '';pth=bool(z['drill']);w,h=z['w'],z['h']
@@ -310,9 +337,10 @@ def make_board(d,folder,routes=None):
    for a,b in zip(pts,pts[1:]):lines.append(f'(segment (start {a[0]:.4f} {a[1]:.4f}) (end {b[0]:.4f} {b[1]:.4f}) (width {w:.4f}) (layer {q(L)}) (net {ni[net]}))')
   for net,x,y,sz in routes['vias']:lines.append(f'(via (at {x:.4f} {y:.4f}) (size {sz}) (drill .3) (layers "F.Cu" "B.Cu") (net {ni[net]}))')
  if routes and routes.get('ground_triangles'):
-  lines.append(f'(zone (net {ni["GND"]}) (net_name "GND") (layer "In1.Cu") (tstamp {q(uid(d.name+"GND_ZONE"))}) (hatch edge .5) (connect_pads yes (clearance .16)) (min_thickness .2) (fill yes (thermal_gap .3) (thermal_bridge_width .3)) (polygon (pts (xy .5 .5) (xy {d.w-.5} .5) (xy {d.w-.5} {d.h-.5}) (xy .5 {d.h-.5})))')
-  for tri in routes['ground_triangles']:lines.append('(filled_polygon (layer "In1.Cu") (pts '+''.join(f'(xy {x:.6f} {y:.6f})' for x,y in tri)+'))')
-  lines.append(')')
+  # Graphic polygons, not a KiCad zone: KiCad 8 refills a zone and pulls this pour inside the 0.15 mm gap.
+  for i,tri in enumerate(routes['ground_triangles']):
+   pts=''.join(f'(xy {x:.6f} {y:.6f}) ' for x,y in tri)
+   lines.append(f'(gr_poly (pts {pts}) (stroke (width 0) (type solid)) (fill solid) (layer "B.Cu") (tstamp {q(uid(d.name+"/gnd/"+str(i)))}))')
  lines.append(')');content='\n'.join(lines);sexpr(content);(folder/(d.name+'.kicad_pcb')).write_text(content)
  # Minimal project settings. Numerical rule checking still done independently, no native KiCad claim.
  (folder/(d.name+'.kicad_pro')).write_text(json.dumps({'meta':{'filename':d.name+'.kicad_pro','version':1},'net_settings':{'classes':[{'name':'Default','clearance':.15,'track_width':.2,'via_diameter':.6,'via_drill':.3}],'version':3}},indent=2))
@@ -320,8 +348,8 @@ def make_board(d,folder,routes=None):
 def write_data(d,folder):
  (folder/'design.json').write_text(json.dumps(dict(name=d.name,width_mm=d.w,height_mm=d.h,parts=d.parts,nets=d.netmap()),ensure_ascii=False,indent=2))
  with (folder/'BOM.csv').open('w') as f:
-  w=csv.writer(f,lineterminator="\n");w.writerow(['Reference','Value / draft MPN','Footprint','Quantity per board','Status','Sheet'])
-  for c in d.parts:w.writerow([c['ref'],c['mpn'],c['fp'],1,'DRAFT_REQUIRES_REVIEW',c['group']])
+  w=csv.writer(f,lineterminator="\n");w.writerow(['Reference','Value / draft MPN','Footprint','Quantity per board','Status','Sheet','Comment','JLC_Footprint','JLC_Place'])
+  for c in d.parts:w.writerow([c['ref'],c['mpn'],c['fp'],1,'DRAFT_REQUIRES_REVIEW',c['group'],jlc_comment(c['value']),JLC_FP[c['fp']],jlc_place(c['fp'])])
  with (folder/'NETLIST.csv').open('w') as f:
   w=csv.writer(f,lineterminator="\n");w.writerow(['Net','Reference','Physical pin'])
   for net,ps in d.netmap().items():

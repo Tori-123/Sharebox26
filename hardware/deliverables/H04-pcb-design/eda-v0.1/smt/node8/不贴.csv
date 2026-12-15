@@ -1,0 +1,44 @@
+﻿Designator,Comment,Footprint,Place,Design value
+C4,47uF 35V,直插电解,插件不贴,47u 35V
+F1,T500mA provisional,保险丝座,插件不贴,T500mA provisional
+F2,T3.15A provisional,保险丝座,插件不贴,T3.15A provisional
+J1,12V CTRL / GND / 12V LOCK,端子-3P,插件不贴,12V CTRL / GND / 12V LOCK
+J2,BUS IN A B GND,HDR-1x3,插件不贴,BUS IN A B GND
+J3,BUS OUT A B GND,HDR-1x3,插件不贴,BUS OUT A B GND
+J4,SWD 3V3 IO CLK GND RESET,HDR-1x5,插件不贴,SWD 3V3 IO CLK GND RESET
+J5,GRANT / GND,HDR-1x2,插件不贴,GRANT / GND
+JD01,DOOR1 dry contact,HDR-1x2,插件不贴,DOOR1 dry contact
+JD02,DOOR2 dry contact,HDR-1x2,插件不贴,DOOR2 dry contact
+JD03,DOOR3 dry contact,HDR-1x2,插件不贴,DOOR3 dry contact
+JD04,DOOR4 dry contact,HDR-1x2,插件不贴,DOOR4 dry contact
+JD05,DOOR5 dry contact,HDR-1x2,插件不贴,DOOR5 dry contact
+JD06,DOOR6 dry contact,HDR-1x2,插件不贴,DOOR6 dry contact
+JD07,DOOR7 dry contact,HDR-1x2,插件不贴,DOOR7 dry contact
+JD08,DOOR8 dry contact,HDR-1x2,插件不贴,DOOR8 dry contact
+JL01,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL02,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL03,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL04,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL05,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL06,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL07,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JL08,LOCK + / GND,端子-2P,插件不贴,LOCK + / GND
+JP1,TERM bridge: ends only,HDR-1x2,插件不贴,TERM bridge: ends only
+JS01,LATCH1 dry contact,HDR-1x2,插件不贴,LATCH1 dry contact
+JS02,LATCH2 dry contact,HDR-1x2,插件不贴,LATCH2 dry contact
+JS03,LATCH3 dry contact,HDR-1x2,插件不贴,LATCH3 dry contact
+JS04,LATCH4 dry contact,HDR-1x2,插件不贴,LATCH4 dry contact
+JS05,LATCH5 dry contact,HDR-1x2,插件不贴,LATCH5 dry contact
+JS06,LATCH6 dry contact,HDR-1x2,插件不贴,LATCH6 dry contact
+JS07,LATCH7 dry contact,HDR-1x2,插件不贴,LATCH7 dry contact
+JS08,LATCH8 dry contact,HDR-1x2,插件不贴,LATCH8 dry contact
+SW1,RESET momentary,直插按键,插件不贴,RESET momentary
+SW2,ID0 strap,HDR-1x2,插件不贴,ID0 strap
+SW3,ID1 strap,HDR-1x2,插件不贴,ID1 strap
+TP1,GND,测试点,不贴,GND
+TP2,+3V3,测试点,不贴,+3V3
+TP3,CTRL_12,测试点,不贴,CTRL_12
+TP4,LOCK_VS,测试点,不贴,LOCK_VS
+TP5,ACTUATE,测试点,不贴,ACTUATE
+TP6,SAFE_GRANT,测试点,不贴,SAFE_GRANT
+U2,R-78E3.3-0.5,SIP-3,插件不贴,R-78E3.3-0.5

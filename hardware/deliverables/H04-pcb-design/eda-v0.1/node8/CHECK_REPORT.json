@@ -1,18 +1,18 @@
 {
   "copper_improvement": {
-    "widened_segments": 141,
+    "widened_segments": 342,
     "thermal_vias_added": {
-      "U4": 0,
-      "U5": 2
+      "U4": 4,
+      "U5": 3
     },
-    "ground_fill_area_mm2": 20689.89,
-    "ground_fill_triangles": 7917
+    "ground_fill_area_mm2": 20324.37,
+    "ground_fill_triangles": 5496
   },
   "components": 204,
   "nets": 113,
-  "wire_paths": 1189,
-  "track_segments": 1867,
-  "vias": 307,
+  "wire_paths": 1323,
+  "track_segments": 2011,
+  "vias": 247,
   "schematic_components_checked": 204,
   "pin_label_netlist_match": true,
   "sexpression_parse": true,
@@ -25,5 +25,5 @@
   "unconnected_nets": {},
   "edge_violations": [],
   "mounting_hole_violations": [],
-  "copper_objects": 3950
+  "copper_objects": 3198
 }

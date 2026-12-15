@@ -25,8 +25,11 @@ for d,sub in [(g.node(),'node8'),(g.master(),'master-interface')]:
   # All packages also exist in the relative project library.
   lib=Footprint().from_file(str(g.BASE/'Sharebox26_Draft.pretty'/(c['fp']+'.kicad_mod')));assert len(lib.pads)==len(pads)
  nets={n.number for n in b.nets};assert all(t.net in nets for t in b.traceItems)
- assert len(b.zones)==1 and b.zones[0].netName=='GND'
+ graphics=getattr(b,'graphicalItems',None)
+ if graphics is None:graphics=getattr(b,'graphicItems',[])
+ gnd_poly=sum(1 for i in graphics if getattr(i,'layer',None)=='B.Cu')
+ assert gnd_poly>0 and len(b.zones)==0
  schematics=[]
  for sf in folder.glob('*.kicad_sch'):Schematic().from_file(str(sf));schematics.append(sf.name)
- out[sub]={'kiutils_parse':True,'native_kicad_load':'NOT_RUN','board_component_pad_net_geometry_match':True,'schematic_board_uuid_path_match':True,'components_checked':len(actual),'pads_checked':padcount,'trace_and_via_items':traces,'ground_zones':len(b.zones),'schematic_files':sorted(schematics)}
+ out[sub]={'kiutils_parse':True,'native_kicad_load':'NOT_RUN','board_component_pad_net_geometry_match':True,'schematic_board_uuid_path_match':True,'components_checked':len(actual),'pads_checked':padcount,'trace_and_via_items':traces,'ground_zones':len(b.zones),'bottom_ground_polygons':gnd_poly,'schematic_files':sorted(schematics)}
 (g.BASE/'review'/'KIUTILS_PARSE.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))

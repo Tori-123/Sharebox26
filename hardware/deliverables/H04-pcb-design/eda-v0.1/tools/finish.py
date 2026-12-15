@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 import generate as g
 BASE=g.BASE
-LAYERS=['F.Cu','In1.Cu','In2.Cu','B.Cu']
+LAYERS=['F.Cu','B.Cu']
 
 def children(t,k):return [a for a in t[1:] if isinstance(a,list) and a and a[0]==k]
 def one(t,k):return children(t,k)[0]
@@ -42,7 +42,7 @@ def geom_check(d,r):
   for L in LAYERS:objs.append((L,net,Point(x,y).buffer(sz/2,quad_segs=16),'via',str(j)))
  if r.get('ground_fill'):
   from shapely.geometry import shape
-  objs.append(('In1.Cu','GND',shape(r['ground_fill']),'zone','GND'))
+  objs.append(('B.Cu','GND',shape(r['ground_fill']),'zone','GND'))
  parent=list(range(len(objs)))
  def find(i):
   while parent[i]!=i:parent[i]=parent[parent[i]];i=parent[i]
@@ -103,13 +103,13 @@ def render_board(d,r,folder):
   dr.text(xy(c['x'],bb[1]-.3),c['ref'],font=small,fill='#f5f4d8',anchor='mb')
  for x,y in [(4,4),(d.w-4,4),(4,d.h-4),(d.w-4,d.h-4)]:
   xx,yy=xy(x,y);rr=1.6*S;dr.ellipse((xx-rr,yy-rr,xx+rr,yy+rr),fill='#081d29',outline='#efede0',width=2)
- dr.text((pad,im.height-48),f'{d.name} | {d.w} x {d.h} mm | 4 layers | v0.1 DRAFT',fill='#f0f1eb',font=font)
+ dr.text((pad,im.height-48),f'{d.name} | {d.w} x {d.h} mm | 2 layers | v0.1 DRAFT',fill='#f0f1eb',font=font)
  dr.text((pad,im.height-27),'Copper preview generated from exact board model and imported SES. NOT a fabrication release.',fill='#a7c4c7',font=small)
  im.save(folder/'PCB_PREVIEW.png')
  # Layer SVGs preserve metric dimensions and distinct pads; directly shareable without KiCad installed.
  for L in LAYERS:
   s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{d.w}mm" height="{d.h}mm" viewBox="0 0 {d.w} {d.h}"><rect width="100%" height="100%" fill="white"/><rect x="0" y="0" width="{d.w}" height="{d.h}" fill="none" stroke="black" stroke-width=".1"/>']
-  if L=='In1.Cu' and r.get('ground_fill'):
+  if L=='B.Cu' and r.get('ground_fill'):
    from shapely.geometry import shape
    pp=shape(r['ground_fill']);polys=list(pp.geoms) if hasattr(pp,'geoms') else [pp]
    for poly in polys:

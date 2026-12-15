@@ -4,24 +4,14 @@
 (unit mm)
 (structure
 (layer "F.Cu" (type signal) (property (index 0)))
-(layer "In1.Cu" (type signal) (property (index 1)))
-(layer "In2.Cu" (type signal) (property (index 2)))
-(layer "B.Cu" (type signal) (property (index 3)))
+(layer "B.Cu" (type signal) (property (index 1)))
 (keepout (circle "F.Cu" 6 4 -4))
-(keepout (circle "In1.Cu" 6 4 -4))
-(keepout (circle "In2.Cu" 6 4 -4))
 (keepout (circle "B.Cu" 6 4 -4))
 (keepout (circle "F.Cu" 6 176 -4))
-(keepout (circle "In1.Cu" 6 176 -4))
-(keepout (circle "In2.Cu" 6 176 -4))
 (keepout (circle "B.Cu" 6 176 -4))
 (keepout (circle "F.Cu" 6 4 -126))
-(keepout (circle "In1.Cu" 6 4 -126))
-(keepout (circle "In2.Cu" 6 4 -126))
 (keepout (circle "B.Cu" 6 4 -126))
 (keepout (circle "F.Cu" 6 176 -126))
-(keepout (circle "In1.Cu" 6 176 -126))
-(keepout (circle "In2.Cu" 6 176 -126))
 (keepout (circle "B.Cu" 6 176 -126))
 (boundary (rect pcb 0 -130 180 0))
 (via VIA)
@@ -1255,14 +1245,10 @@
 )
 (padstack "P_3.2_3.2_1.3"
 (shape (rect "F.Cu" -1.6000 -1.6000 1.6000 1.6000))
-(shape (rect "In1.Cu" -1.6000 -1.6000 1.6000 1.6000))
-(shape (rect "In2.Cu" -1.6000 -1.6000 1.6000 1.6000))
 (shape (rect "B.Cu" -1.6000 -1.6000 1.6000 1.6000))
 (attach off))
 (padstack "P_4_4_1.4"
 (shape (rect "F.Cu" -2.0000 -2.0000 2.0000 2.0000))
-(shape (rect "In1.Cu" -2.0000 -2.0000 2.0000 2.0000))
-(shape (rect "In2.Cu" -2.0000 -2.0000 2.0000 2.0000))
 (shape (rect "B.Cu" -2.0000 -2.0000 2.0000 2.0000))
 (attach off))
 (padstack "P_2.5_2.3_0"
@@ -1273,8 +1259,6 @@
 (attach off))
 (padstack "P_1.8_1.8_1"
 (shape (rect "F.Cu" -0.9000 -0.9000 0.9000 0.9000))
-(shape (rect "In1.Cu" -0.9000 -0.9000 0.9000 0.9000))
-(shape (rect "In2.Cu" -0.9000 -0.9000 0.9000 0.9000))
 (shape (rect "B.Cu" -0.9000 -0.9000 0.9000 0.9000))
 (attach off))
 (padstack "P_1.4_2.8_0"
@@ -1285,8 +1269,6 @@
 (attach off))
 (padstack "P_1.8_1.8_0.8"
 (shape (rect "F.Cu" -0.9000 -0.9000 0.9000 0.9000))
-(shape (rect "In1.Cu" -0.9000 -0.9000 0.9000 0.9000))
-(shape (rect "In2.Cu" -0.9000 -0.9000 0.9000 0.9000))
 (shape (rect "B.Cu" -0.9000 -0.9000 0.9000 0.9000))
 (attach off))
 (padstack "P_1.5_0.6_0"
@@ -1306,8 +1288,6 @@
 (attach off))
 (padstack "P_2_2_1"
 (shape (rect "F.Cu" -1.0000 -1.0000 1.0000 1.0000))
-(shape (rect "In1.Cu" -1.0000 -1.0000 1.0000 1.0000))
-(shape (rect "In2.Cu" -1.0000 -1.0000 1.0000 1.0000))
 (shape (rect "B.Cu" -1.0000 -1.0000 1.0000 1.0000))
 (attach off))
 (padstack "P_1.5_0.4_0"
@@ -1327,8 +1307,6 @@
 (attach off))
 (padstack VIA
 (shape (circle "F.Cu" 0.6))
-(shape (circle "In1.Cu" 0.6))
-(shape (circle "In2.Cu" 0.6))
 (shape (circle "B.Cu" 0.6))
 (attach off))
 )

@@ -1,0 +1,20 @@
+两块板分开下单。节点用 SB26_NODE8_DRAFT.zip，转接板用 SB26_MASTER_IF_DRAFT.zip。压缩包里的 Gerber 在根目录，直接上传即可。
+
+这是 2 层文件。不要用以前的 4 层压缩包，也不要在厂里把层数改成 4 层。
+
+层文件是 KiCad 扩展名，和文件内的层号一致，不要改名：
+- F_Cu.gtl 顶层铜（Copper,L1,Top）
+- B_Cu.gbl 底层铜（Copper,L2,Bot），含信号和地铜
+- F_Mask.gts / B_Mask.gbs 阻焊
+- F_Paste.gtp 顶层钢网。器件都在顶层，没有底层钢网
+- f_silkscreen.gto / b_silkscreen.gbo 丝印
+- Edge_Cuts.gm1 外形
+- PTH.drl 金属化孔，NPTH.drl 四个 3.2 mm 安装孔（不金属化）
+
+没有内层文件，不要补 .g2 / .g3。
+
+节点板：180 × 130 mm。转接板：80 × 65 mm。
+都是 2 层 FR-4，板厚 1.6 mm，铜厚 1 oz。过孔盖油。不要选阻抗控制。
+表面工艺选沉金。节点上有 0.5 mm 间距的 LQFP。
+
+丝印上有 “v0.1 REVIEW ONLY”。这是当前草案导出的打板文件。

@@ -1,0 +1,13 @@
+{
+  "layout": "H01-v0.5",
+  "cells": 26,
+  "rows": 7,
+  "net_width_sum_mm": 5080,
+  "end_allowance_each_mm_assumed": 20,
+  "candidate_installed_strip_total_mm": 4040,
+  "strip_voltage": "unselected",
+  "switching": "all strips together",
+  "procurement_rows_read": 42,
+  "lighting_control_assembly_extra_row": 1,
+  "purchase_length": "pending profile, cut pitch, connectors and spares"
+}

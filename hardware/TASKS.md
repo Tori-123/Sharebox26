@@ -84,7 +84,7 @@ GitHub：[H04 / #8](https://github.com/Tori-123/Sharebox26/issues/8)。
 
 归档位置：[H04 PCB架构与选型确认](deliverables/H04-pcb-design/README.md)。
 
-当前状态：**H04-v0.4已形成[EDA-v0.1原理图、PCB真实布线与整柜接线](deliverables/H04-pcb-design/eda-v0.1/README.md)，待选型确认、电气/结构评审及原生ERC/DRC**。四块板共用204个位号的8路节点设计，另有22个位号的主控转接板；已交付可编辑KiCad格式工程、PDF/预览、相对封装库、BOM、逐针网表与26门线束。独立网表/铜几何/连通性检查及第三方文件解析通过；没有原生KiCad加载/ERC/DRC、SPICE、热/实物验证或制造文件。新器件、约1秒截止、限流、电源与板框参数仍为草案，未当作用户最终确认；H04保持进行中。
+当前状态：**用户已确认以现有 [EDA-v0.1 电路板方案](deliverables/H04-pcb-design/eda-v0.1/README.md) 推进**。四块节点板共用同一 8 路设计，另有主控转接板。可编辑 KiCad 工程、PCB 布线、BOM、26 门线束及 2 层 Gerber 和钻孔评审文件已交付；独立网表、铜几何和连通性检查通过。原生 ERC/DRC、电气与热设计评审、结构安装复核及锁样品参数验证仍待完成，H04 保持进行中。
 
 前置架构见[H03 PCB与布线](deliverables/H03-lock-control/PCB_WIRING.md)，当前实际电路/针位以EDA-v0.1及[当前引脚表](deliverables/H04-pcb-design/PIN_PLAN.md)为准。用户冻结的产品与工厂加工说明未修改。
 
@@ -104,7 +104,7 @@ GitHub：[H05 / #6](https://github.com/Tori-123/Sharebox26/issues/6)。
 
 交付物：功耗预算、供电框图、动作并发限制、保护与热验证计划。
 
-归档位置：本工作区 `deliverables/H05-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[H05 整柜供电、保护与散热计划](deliverables/H05-power/PLAN.md)。首轮已交付[负载预算](deliverables/H05-power/LOAD_BUDGET.md)与[供电框图及压降样例](deliverables/H05-power/POWER_DISTRIBUTION.md)。现场线长、灯带与锁样品数据、保护定值和热验证待完成。
 
 前置估算已随H03归档：[电源与功耗](deliverables/H03-lock-control/POWER.md)。示例按12V单锁脉冲、控制/灯光/网络占位负载核算，真实参数、现场电源位置、保护及热验证待确认；不认定H05完成。
 
@@ -116,20 +116,21 @@ GitHub：[H05 / #6](https://github.com/Tori-123/Sharebox26/issues/6)。
 
 ## H06
 
-**确定灯光、状态提示与开门交互**
+**确定 LED 柜内照明与开门交互**
 
 GitHub：[H06 / #5](https://github.com/Tori-123/Sharebox26/issues/5)。
 
 前置依赖：[H01 / #2](https://github.com/Tori-123/Sharebox26/issues/2)。
 
-交付物：灯光位置及触发规则、状态提示表、功耗和主控接口需求。
+交付物：LED 灯带灯位、分区、定时规则、功耗和接口需求。用户已确认柜内采用固定白光 LED 灯带，每格内顶前部横向安装，用于照明和展示物品，营业时段常亮，时段外关灯。[H07 安装方案](deliverables/H07-assembly/README.md)已列26段候选长度。营业时间表、具体色温、亮度及灯带电压待定，已确认的 12 V 为开锁电压。
 
 归档位置：本工作区 `deliverables/H06-<产物名称>`；待实际执行时创建，不预填结果。
 
 验收条件：
 
-- [ ] 区分外部运行指示、格口定位提示与格内照明，确定哪些属于首期。
-- [ ] 定义开门、关门、超时、故障和维护时的灯光行为。
+- [x] 确定柜内照明形式和运行方式：固定白光 LED 灯带，营业时段常亮。
+- [ ] 根据格口深度、透明门板反光及物品展示效果，确定灯带分区、安装位置、亮度和白光色温。
+- [ ] 确定营业时间表并评审[全柜照明统一开关](deliverables/H05-power/LIGHTING_CONTROL.md)，草案采用独立周定时器与自动／关／常亮三档选择开关。开门与故障状态由业务或诊断界面处理。
 - [ ] 评估眩光、可辨识性、维护与功耗；与结构、电源和 PCB 方案一致。
 
 ## H07
@@ -142,7 +143,7 @@ GitHub：[H07 / #9](https://github.com/Tori-123/Sharebox26/issues/9)。
 
 交付物：新设计交付清单、BOM 草案、成本区间、供货周期、装配和维护方案。
 
-归档位置：本工作区 `deliverables/H07-<产物名称>`；待实际执行时创建，不预填结果。
+归档位置：[H07 整柜汇总包](deliverables/H07-assembly/README.md)。每格内顶前部横向灯带位置已获用户确认。已汇总设计、系统BOM、26段灯带候选长度、装配维护路径和成本口径。候选安装总长4.04 m依据两端各20 mm的留量假设，灯槽、裁剪节距及采购用量待核；供电、电流、报价和检修空间评审继续回传H02/H05/H06与R07。
 
 验收条件：
 

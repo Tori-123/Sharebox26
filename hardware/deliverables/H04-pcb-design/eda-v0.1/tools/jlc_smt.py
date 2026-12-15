@@ -11,6 +11,13 @@ import generate as g
 BASE = Path(__file__).resolve().parents[1]
 BOM_HEADER = ['Comment', 'Designator', 'Footprint', 'Quantity']
 POS_HEADER = ['Designator', 'Footprint', 'Mid X', 'Mid Y', 'Ref X', 'Ref Y', 'Pad X', 'Pad Y', 'Layer', 'Rotation', 'Comment']
+# JLC draws these libraries horizontal at 0°, pin 1 at the lower left. Our pads follow
+# KiCad: pin 1 at the upper left, pins down the left side. 270° CCW lands their part on our pads.
+# Two-terminal parts stay at 0°: both sides already put pin 1 on the left.
+JLC_ROT = {
+    'SOIC8': 270, 'VSSOP8': 270, 'TSSOP14': 270, 'TSSOP16': 270, 'HTSSOP28_EP': 270,
+    'SOT23': 270, 'SOT23_6': 270, 'LQFP64': 270,
+}
 
 
 def refkey(ref):
@@ -74,7 +81,9 @@ def rows_for(design, pcb):
         ref = gerber_xy(fp['x'], fp['y'])
         pad1 = next(p for p in pads if p[0] == '1')
         rec = dict(ref=c['ref'], comment=comment, footprint=jfp, place=place, value=c['value'],
-                   mid=mid, refxy=ref, pad1=(pad1[1], pad1[2]), rot=fp['rot'], group=c['group'], lib=c['fp'])
+                   mid=mid, refxy=ref, pad1=(pad1[1], pad1[2]),
+                   rot=(fp['rot'] + JLC_ROT.get(c['fp'], 0)) % 360,
+                   group=c['group'], lib=c['fp'])
         (smt if place == 'SMT贴片' else skip).append(rec)
     return smt, skip
 

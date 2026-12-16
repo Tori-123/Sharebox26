@@ -1,21 +1,22 @@
 {
-  "version": "H01-v0.5",
+  "version": "H01-v0.6",
   "units": "mm",
-  "status": "26 cells rearranged into horizontal upper A / middle T / lower B+C bands; cell dimensions unchanged; manufacturing review pending",
+  "status": "Umbrella cells B01-B04: 500 mm usable clear depth; other 22 cells: 320 mm target. Exterior depth 600 mm provisional pending factory review.",
   "cabinet": {
     "width": 1000,
-    "depth": 450,
+    "depth": 600,
     "height": 2000,
     "base_height": 400,
     "lower_height": 420,
     "trade_height": 400,
     "upper_height": 420,
-    "header_height": 320
+    "header_height": 320,
+    "depth_status": "Provisional: 20 + 30 + 500 + 40 + 10 mm; factory section review pending"
   },
   "depth_budget": {
     "door_envelope": 20,
     "front_fittings": 30,
-    "max_clear_depth": 350,
+    "max_clear_depth": 500,
     "rear_cable_zone": 40,
     "back_allowance": 10
   },
@@ -32,7 +33,7 @@
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -53,7 +54,7 @@
       "clear": [
         150,
         160,
-        350
+        500
       ],
       "item_limit": [
         110,
@@ -74,7 +75,7 @@
       "clear": [
         200,
         160,
-        300
+        320
       ],
       "item_limit": [
         185,
@@ -106,7 +107,7 @@
           "clear": [
             420,
             150,
-            350
+            320
           ],
           "item_limit": [
             400,
@@ -131,7 +132,7 @@
           "clear": [
             185,
             150,
-            350
+            320
           ],
           "item_limit": [
             165,
@@ -216,11 +217,11 @@
       "x": 50,
       "z": 1260,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -235,11 +236,11 @@
       "x": 275,
       "z": 1260,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -254,11 +255,11 @@
       "x": 500,
       "z": 1260,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -273,11 +274,11 @@
       "x": 725,
       "z": 1260,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -292,11 +293,11 @@
       "x": 50,
       "z": 1400,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -311,11 +312,11 @@
       "x": 275,
       "z": 1400,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -330,11 +331,11 @@
       "x": 500,
       "z": 1400,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -349,11 +350,11 @@
       "x": 725,
       "z": 1400,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -368,11 +369,11 @@
       "x": 50,
       "z": 1540,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -387,11 +388,11 @@
       "x": 275,
       "z": 1540,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -406,11 +407,11 @@
       "x": 500,
       "z": 1540,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -425,11 +426,11 @@
       "x": 725,
       "z": 1540,
       "module_width": 225,
-      "module_height": 140.0,
+      "module_height": 140,
       "clear": [
         175,
         100,
-        300
+        320
       ],
       "item_limit": [
         155,
@@ -443,12 +444,12 @@
       "zone": "B",
       "x": 30,
       "z": 400,
-      "module_width": 200.0,
-      "module_height": 210.0,
+      "module_width": 200,
+      "module_height": 210,
       "clear": [
         150,
         160,
-        350
+        500
       ],
       "item_limit": [
         110,
@@ -462,12 +463,12 @@
       "zone": "B",
       "x": 230,
       "z": 400,
-      "module_width": 200.0,
-      "module_height": 210.0,
+      "module_width": 200,
+      "module_height": 210,
       "clear": [
         150,
         160,
-        350
+        500
       ],
       "item_limit": [
         110,
@@ -481,12 +482,12 @@
       "zone": "B",
       "x": 30,
       "z": 610,
-      "module_width": 200.0,
-      "module_height": 210.0,
+      "module_width": 200,
+      "module_height": 210,
       "clear": [
         150,
         160,
-        350
+        500
       ],
       "item_limit": [
         110,
@@ -500,12 +501,12 @@
       "zone": "B",
       "x": 230,
       "z": 610,
-      "module_width": 200.0,
-      "module_height": 210.0,
+      "module_width": 200,
+      "module_height": 210,
       "clear": [
         150,
         160,
-        350
+        500
       ],
       "item_limit": [
         110,
@@ -520,11 +521,11 @@
       "x": 450,
       "z": 400,
       "module_width": 250,
-      "module_height": 210.0,
+      "module_height": 210,
       "clear": [
         200,
         160,
-        300
+        320
       ],
       "item_limit": [
         185,
@@ -539,11 +540,11 @@
       "x": 700,
       "z": 400,
       "module_width": 250,
-      "module_height": 210.0,
+      "module_height": 210,
       "clear": [
         200,
         160,
-        300
+        320
       ],
       "item_limit": [
         185,
@@ -558,11 +559,11 @@
       "x": 450,
       "z": 610,
       "module_width": 250,
-      "module_height": 210.0,
+      "module_height": 210,
       "clear": [
         200,
         160,
-        300
+        320
       ],
       "item_limit": [
         185,
@@ -577,11 +578,11 @@
       "x": 700,
       "z": 610,
       "module_width": 250,
-      "module_height": 210.0,
+      "module_height": 210,
       "clear": [
         200,
         160,
-        300
+        320
       ],
       "item_limit": [
         185,
@@ -600,7 +601,7 @@
       "clear": [
         420,
         150,
-        350
+        320
       ],
       "item_limit": [
         400,
@@ -620,7 +621,7 @@
       "clear": [
         420,
         150,
-        350
+        320
       ],
       "item_limit": [
         400,
@@ -640,7 +641,7 @@
       "clear": [
         185,
         150,
-        350
+        320
       ],
       "item_limit": [
         165,
@@ -660,7 +661,7 @@
       "clear": [
         185,
         150,
-        350
+        320
       ],
       "item_limit": [
         165,
@@ -680,7 +681,7 @@
       "clear": [
         185,
         150,
-        350
+        320
       ],
       "item_limit": [
         165,
@@ -700,7 +701,7 @@
       "clear": [
         185,
         150,
-        350
+        320
       ],
       "item_limit": [
         165,
@@ -711,9 +712,9 @@
       "size_class": "small"
     }
   ],
-  "clear_volume_litres": 217.95,
-  "revision_date": "2026-12-09",
-  "revision_note": "按用户要求改成横向上中下布局：A上层4列3行，T中层上4小下2大，B/C下层各2列2行；26门、单格模数/净空间/包装上限与主体外形不变。",
+  "clear_volume_litres": 232,
+  "revision_date": "2026-12-16",
+  "revision_note": "用户最新更正：仅B01～B04雨伞区净深500 mm；其余A/C/T区22格约320 mm，本版按320建模。保留正面宽高、门号和分区。外深按雨伞区需求暂估600 mm，平齐外壳为草图假设，待工厂复核。",
   "decisions": [
     {
       "id": "H01-C01",
@@ -732,6 +733,19 @@
       "date": "2026-12-09",
       "decision": "User requested horizontal bands: miscellaneous goods above, user goods in prominent middle, umbrellas and notebooks below; retain relative cell sizes.",
       "implementation": "4x3 A;2-row T;side-by-side2x2 B/C;all original module andclear dimensions andcabinet envelope retained."
+    },
+    {
+      "id": "H01-C04",
+      "date": "2026-12-16",
+      "decision": "User corrected depth: only B01-B04 umbrella cells have 500 mm usable depth. Other 22 cells remain approximately 320 mm, modeled as 320 mm.",
+      "implementation": "Preserve front widths, heights, coordinates and IDs. A common 600 mm exterior depth is a provisional concept based on the longest cells, not an approved manufacturing dimension.",
+      "source": "Latest explicit user correction in current chat."
+    },
+    {
+      "id": "H01-C05",
+      "date": "2026-12-16",
+      "decision": "User approved 26 individually prewired cell modules bolted to the previously welded and surface-finished overall frame.",
+      "boundary": "Cell count, front coordinates, clear width/height and B500/other320 depth targets preserved. Mounting hardware, flanges, connectors and seals remain pending review."
     }
   ],
   "height_budget": {

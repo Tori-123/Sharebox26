@@ -6,6 +6,7 @@
 
 ## 入口
 
+- [工厂交付文件：一份加工资料PDF及机械三维模型](../factory-package)
 - [统一产品需求](../PRD.md)
 - [全局任务与依赖](../TASKS.md)
 - [本工作区任务及验收](TASKS.md)
@@ -16,7 +17,7 @@
 
 ## 如何开始
 
-当前 [H01-v0.5](deliverables/H01-layout/README.md)按用户最新要求改为横向分层：上A12（4×3）、中T6（上四下二）、下层B4/C4各2×2并列。用户商品移到中层突出，26门及单格尺寸、柜体外形不变；B5和便携伞能力保留。已同步 [逐格表](deliverables/H01-layout/CELL_SCHEDULE.md)、[样品/场地评审](deliverables/H01-layout/FIT_AND_SITE_REVIEW.md)与H02图示，用户尚未选定实物。后续核对R05/R06、门框与锁位、湿区隔离及安装，不按布局图直接加工。
+当前 [H01-v0.6](deliverables/H01-layout/README.md)按用户最新要求改为横向分层：上A12（4×3）、中T6（上四下二）、下层B4/C4各2×2并列。用户商品移到中层突出，26门及单格宽高保持；B区净深500 mm，其余约320 mm，外形暂估1000×600×2000 mm；B5和便携伞能力保留。已同步 [逐格表](deliverables/H01-layout/CELL_SCHEDULE.md)、[样品/场地评审](deliverables/H01-layout/FIT_AND_SITE_REVIEW.md)与H02图示，用户尚未选定实物。后续核对R05/R06、门框与锁位、湿区隔离及安装，不按布局图直接加工。
 
 ## 协作边界
 
@@ -39,3 +40,9 @@ H02已确认室外直接淋雨、钣金外包、M1镀锌钢板＋户外涂层、
 本文件夹保存此方向的任务和产物，不另建一份产品需求。调研或设计没有结论时应记录待确认，不能用文件夹创建代替任务完成。
 
 H02用途配色已确认：A其他物品12门蓝、T用户商品6门紫、B折叠伞4门绿、C纸本4门黄，门板四周同用途同色，中间透明；实际色样/色号与加工工艺仍待确认。
+
+## 2026-12-16 H01～H07统一接口
+
+2026-12-16统一尺寸接口：H01-v0.6中仅B01～B04雨伞格可用净深500 mm，其余A/C/T区22格约320 mm，本版按320 mm建模；外深按最深B区暂估600 mm，平齐外壳为草图假设，待工厂复核。正面宽高、门号、26通道及原逻辑映射保持。
+
+[三维建模源文件](deliverables/H07-assembly/3d-layout/cabinet-layout.scad) · [离线交互查看器](deliverables/H07-assembly/3d-layout/cabinet-3d.html) · [安装图与占位说明](deliverables/H07-assembly/3d-layout/README.md) · [H06照明](deliverables/H06-lighting/README.md)

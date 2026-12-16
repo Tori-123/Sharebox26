@@ -740,6 +740,12 @@
       "decision": "User corrected depth: only B01-B04 umbrella cells have 500 mm usable depth. Other 22 cells remain approximately 320 mm, modeled as 320 mm.",
       "implementation": "Preserve front widths, heights, coordinates and IDs. A common 600 mm exterior depth is a provisional concept based on the longest cells, not an approved manufacturing dimension.",
       "source": "Latest explicit user correction in current chat."
+    },
+    {
+      "id": "H01-C05",
+      "date": "2026-12-16",
+      "decision": "User approved 26 individually prewired cell modules bolted to the previously welded and surface-finished overall frame.",
+      "boundary": "Cell count, front coordinates, clear width/height and B500/other320 depth targets preserved. Mounting hardware, flanges, connectors and seals remain pending review."
     }
   ],
   "height_budget": {

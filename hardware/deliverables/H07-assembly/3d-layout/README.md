@@ -1,12 +1,16 @@
 # Sharebox26 三维安装布置草图
 
-> SB26-3D-v0.1 · 2026-12-16 · 对应H01-v0.6。安装评审用，不是制造工程图。
+> SB26-3D-v0.2 · 2026-12-16 · 对应H01-v0.6。安装评审用，不是制造工程图。
 
 **建模源文件：[cabinet-layout.scad](cabinet-layout.scad)**，可用OpenSCAD打开、旋转及编辑。直接查看交互三维图用 [cabinet-3d.html](cabinet-3d.html)：下载后用浏览器打开，无需联网或安装依赖。GitHub文件页只显示源码。
 
 ![正面三维布置](01-overall.png)
 
 ![检修侧与电路走线](02-electronics-routing.png)
+
+![26格模块拆分](03-modular-exploded.png)
+
+点击HTML查看器的“模块分解”可切换组合/拆分；OpenSCAD中将 `explode_modules=true` 可查看拆分。位移只表示装配关系，不是实际拔出距离；分解时隐藏线束表示须先断开模块接口。
 
 ## 尺寸与图层
 
@@ -46,6 +50,6 @@ T格深度目标320mm与原包装深度上限320mm相等，无深向余量，必
 
 复现：用安装了Pillow的Python运行 `python3 hardware/deliverables/H07-assembly/3d-layout/build_model.py`。模型使用mm，X向右、Y从正面向后、Z向上。
 
-## 2026-12-16分格预装接口（待确认）
+## 2026-12-16分格预装接口（方向已确认）
 
-当前模型采用共享隔板的占位表达。用户提出每格先预装接线再组合；[模块方案](../MODULAR_ASSEMBLY_REVIEW.md)列为待确认评审，尚未改变本模型的连接结构。当前SCAD/HTML不含可直接加工的模块内胆、安装耳、螺栓或接缝密封。
+用户已确认[26格柜外预装后螺接入整体外框](../MODULAR_ASSEMBLY_REVIEW.md)。模型已改为各格独立底/顶/左右壁和后挡面，增加整体外框、安装耳/螺接位置及LOCK/DOOR/LED接口区占位；既有深度、门宽高和净空间保持。安装耳数量/尺寸、螺栓规格/孔位、框架后支承及密封仍未定案，当前模型不能直接用于加工。功能接口小块不表示实际接头数量或针位，线束中心线也不是裁线尺寸。

@@ -169,3 +169,5 @@ H02用途配色已确认：A其他物品12门蓝、T用户商品6门紫、B折�
 | H07 | 三维源模型/交互查看器、元件占位、路线表、系统BOM和维护接口 |
 
 [三维包](deliverables/H07-assembly/3d-layout/README.md)仅供安装评审，包含已确认部件及明确标注的暂定占位；不将几何草图认定为H01～H07验收完成。
+
+2026-12-16装配方向新增确认：26个格口柜外预装后螺接入已焊接、完成表面处理的整体外框；[H01～H07模块接口](deliverables/H07-assembly/MODULAR_ASSEMBLY_REVIEW.md)已同步，新增[3D-v0.2分解视图](deliverables/H07-assembly/3d-layout/README.md)。连接件、接头与密封规格待确认，相关任务不据此直接勾为验收完成。

@@ -4,30 +4,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#1a3b51;font:15px system-ui,sans-serif}header{padding:18px 24px;background:white;border-bottom:1px solid #d7e2e8}h1{font-size:23px;margin:0 0 8px}p{margin:6px 0;color:#526b7b}main{display:grid;grid-template-columns:290px 1fr;height:calc(100vh - 108px)}aside{background:#fff;padding:20px;overflow:auto}button{padding:8px 10px;background:#edf4f8;border:1px solid #b9cdd9;border-radius:6px;color:#1a3b51;margin:3px;cursor:pointer}label{display:block;margin:13px 0}input{accent-color:#427daf}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#stage{position:relative;min-height:550px}#tip{position:absolute;bottom:16px;left:20px;background:#ffffffde;padding:12px;border-radius:8px;max-width:70%;pointer-events:none}.small{font-size:13px;line-height:1.7}@media(max-width:800px){main{grid-template-columns:1fr;height:auto}aside{max-height:230px}#stage{height:75vh}}
 </style>
-<header><h1>Sharebox26 · 3D 安装布置草图 v0.1</h1><p>雨伞4格净深500 mm · 其余22格约320 mm · 外形1000×600×2000 mm暂估待复核</p></header>
-<main><aside><button id="front">正面三维</button><button id="rear">检修侧</button><button id="top">俯视设备舱</button><button id="reset">复位</button><div id="layers"></div>
+<header><h1>Sharebox26 · 3D 安装布置草图 v0.2</h1><p>雨伞4格净深500 mm · 其余22格约320 mm · 外形1000×600×2000 mm暂估待复核</p></header>
+<main><aside><button id="front">正面三维</button><button id="rear">检修侧</button><button id="top">俯视设备舱</button><button id="explode">模块分解</button><button id="reset">复位</button><div id="layers"></div>
 <p class="small">拖动旋转，滚轮缩放。点击元件可查看占位说明。图层可单独隐藏。</p>
 <p class="small">绿色板：4块STM32节点；底座内另有ESP32主控＋转接板。红色表示供电/锁线，蓝色表示RS-485/门反馈，紫色表示许可，金色表示照明，青色表示排水方向。颜色为图纸图例，不规定实物线色。</p>
 <p class="small">底座为400 mm高干燥设备舱，检修面板隐藏。外置电源安装于受保护干燥位置；12V是开锁电压，灯带电压未选。PC门为整片，中部透明、用途色在四周。</p>
-<p class="small">当前采用平齐外壳作为草图假设。仅节点/转接板沿用H04板框尺寸，其余板厚、锁、电源、端子、线槽及配件为占位。真实坡面、接缝、孔位、密封和防雨结构需后续工程图。</p>
+<p class="small">已确认每格在柜外预装后螺接入整体外框；点“模块分解”查看拆分关系。安装耳、螺接点和支承是占位，数量、孔位、规格及密封仍待确认。分解时隐藏线束以表示插头应先断开，位移不是维修净距。</p><p class="small">当前采用平齐外壳作为草图假设。仅节点/转接板沿用H04板框尺寸，其余板厚、锁、电源、端子、线槽及配件为占位。真实坡面、接缝、孔位、密封和防雨结构需后续工程图。</p>
 </aside><div id="stage"><canvas id="canvas"></canvas><div id="tip">安装关系示意，可旋转查看。不是加工图、布线长度表或通过验证的电路设计。</div></div></main>
 <script>
 const scene=__SCENE_JSON__;
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),tip=document.querySelector('#tip');
-const groups={shell:'外壳／顶部占位',structure:'隔板／后挡面／干湿隔离',doors:'整片PC门与分区边色',clear:'目标可用净空间',electronics:'主控与四块节点板',locks:'26把锁／门位置传感器',lighting:'灯槽与照明支路',power:'12V配电／锁线',signal:'RS-485／反馈／许可',wet:'湿伞托盘／排水方向',external:'外置成品电源'};
+const groups={shell:'外壳／顶部占位',frame:'整体承力框架占位',mounts:'模块安装耳／螺接位置占位',structure:'独立模块壁板／干湿隔离',doors:'整片PC门与分区边色',clear:'目标可用净空间',electronics:'主控与四块节点板',locks:'26把锁／门位置传感器',lighting:'灯槽与照明支路',power:'12V配电／锁线',signal:'RS-485／反馈／许可',wet:'湿伞托盘／排水方向',external:'外置成品电源'};
 const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,!['shell','clear'].includes(k)]));
-let yaw=25,pitch=15,zoom=1,hits=[];
+let yaw=25,pitch=15,zoom=1,hits=[],exploded=false;
 for(const [k,n]of Object.entries(groups)){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=visible[k];c.onchange=()=>{visible[k]=c.checked;draw()};label.append(c,' '+n);document.querySelector('#layers').append(label)}
 function project(p){const a=yaw*Math.PI/180,b=pitch*Math.PI/180,x=p[0]-500,y=p[1]-300,z=p[2]-1000,u=Math.cos(a)*x-Math.sin(a)*y,v=Math.sin(a)*x+Math.cos(a)*y,s=Math.min(canvas.width/1850,canvas.height/2400)*zoom;return [canvas.width*.46+s*u,canvas.height*.51-s*(Math.cos(b)*z-Math.sin(b)*v),Math.cos(b)*v+Math.sin(b)*z]}
 const inds=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
 function path(pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath()}
 function draw(){const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.clearRect(0,0,canvas.width,canvas.height);let faces=[];hits=[];
- for(const o of scene.boxes){if(!visible[o.group])continue;const[x,y,z]=o.origin,[w,l,h]=o.size;const v=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(p=>project([x+p[0]*w,y+p[1]*l,z+p[2]*h]));for(const f of inds)faces.push({pts:f.map(i=>v[i]),depth:f.reduce((s,i)=>s+v[i][2],0)/4,o})}
+ for(const o of scene.boxes){if(!visible[o.group])continue;let[x,y,z]=o.origin;const[w,l,h]=o.size;if(exploded&&o.module_id)y+=scene.module_explode_y[o.module_id];const v=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(p=>project([x+p[0]*w,y+p[1]*l,z+p[2]*h]));for(const f of inds)faces.push({pts:f.map(i=>v[i]),depth:f.reduce((s,i)=>s+v[i][2],0)/4,o})}
  faces.sort((a,b)=>b.depth-a.depth);for(const f of faces){path(f.pts);ctx.globalAlpha=f.o.opacity;ctx.fillStyle=f.o.color;ctx.fill();ctx.globalAlpha=Math.min(.7,f.o.opacity+.13);ctx.strokeStyle=f.o.color;ctx.lineWidth=d*.7;ctx.stroke();hits.push(f)}ctx.globalAlpha=1;
- for(const l of scene.routes){if(!visible[l.group])continue;ctx.strokeStyle=l.color;ctx.lineWidth=d*1.2;ctx.globalAlpha=.8;ctx.beginPath();l.points.map(project).forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}ctx.globalAlpha=1;
- ctx.fillStyle='#193f55';ctx.textAlign='center';ctx.font=`${Math.max(9,12*zoom)*d}px system-ui`;for(const l of scene.labels){if(l.kind==='cell'&&!visible.doors)continue;const p=project(l.point);ctx.fillText(l.text,p[0],p[1])}
+ for(const l of scene.routes){if(exploded||!visible[l.group])continue;ctx.strokeStyle=l.color;ctx.lineWidth=d*1.2;ctx.globalAlpha=.8;ctx.beginPath();l.points.map(project).forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}ctx.globalAlpha=1;
+ ctx.fillStyle='#193f55';ctx.textAlign='center';ctx.font=`${Math.max(9,12*zoom)*d}px system-ui`;for(const l of scene.labels){if(l.kind==='cell'&&!visible.doors)continue;const point=[...l.point];if(exploded&&l.module_id)point[1]+=scene.module_explode_y[l.module_id];const p=project(point);ctx.fillText(l.text,p[0],p[1])}
 }
-function view(a,b){yaw=a;pitch=b;draw()}
+function view(a,b){exploded=false;document.querySelector('#explode').textContent='模块分解';yaw=a;pitch=b;draw()}
+document.querySelector('#explode').onclick=()=>{exploded=!exploded;visible.shell=false;visible.structure=true;visible.frame=true;visible.mounts=true;visible.doors=true;sync();yaw=25;pitch=15;document.querySelector('#explode').textContent=exploded?'返回组合':'模块分解';tip.textContent=exploded?'26格预装后独立螺接到外框；位移仅表示拆分，隐藏的线束须先在接口处断开。':'已返回组合状态。安装耳、螺接点、支承和密封规格待工厂及用户确认。';draw()};
 document.querySelector('#front').onclick=()=>view(25,15);document.querySelector('#rear').onclick=()=>{visible.shell=false;visible.doors=false;sync();view(205,15)};document.querySelector('#top').onclick=()=>{visible.shell=false;visible.doors=false;visible.structure=false;visible.lighting=false;visible.locks=false;sync();view(0,85)};
 document.querySelector('#reset').onclick=()=>{zoom=1;Object.keys(groups).forEach(k=>visible[k]=!['shell','clear'].includes(k));sync();view(25,15)};
 function sync(){[...document.querySelectorAll('#layers input')].forEach((c,i)=>c.checked=visible[Object.keys(groups)[i]])}

@@ -21,11 +21,12 @@ assert len(CELLS) == 26
 assert Counter(c["clear"][2] for c in CELLS) == {320: 22, 500: 4}
 COLORS = {"A": "#4387bf", "T": "#9560bf", "B": "#32956c", "C": "#d4a23b"}
 boxes, routes, labels, clear_boxes = [], [], [], []
+MODULE_ID = None
 
 
 def box(name, group, origin, size, color, opacity=1, note="示意占位，尺寸与固定待复核"):
     item = dict(name=name, group=group, origin=origin, size=size, color=color,
-                opacity=opacity, note=note)
+                opacity=opacity, note=note, module_id=MODULE_ID)
     boxes.append(item)
     return item
 
@@ -44,8 +45,16 @@ box("标识区", "shell", [0, 8, 1680], [1000, 12, 310], "#dbe5eb", .8)
 box("底板", "shell", [0, 0, 0], [1000, 600, 6], "#91a6b6", .8)
 box("干舱上方连续隔水层", "structure", [4, 20, 390], [992, 572, 10], "#688b9a", .9,
     "湿区与设备舱须实体隔离；本图不是防水剖面或IP等级证明")
+for x in [10, 976]:
+    for y in [14, 572]:
+        box("整体承力外框立柱占位", "frame", [x,y,400], [14,14,1280], "#667f91", .85,
+            "金属外框先完成焊接及表面处理；型材、厚度与承载待工厂核对")
+for z in sorted({c["z"] for c in CELLS}):
+    box("模块前安装横梁占位", "frame", [24,15,z-3], [952,12,6], "#667f91", .85,
+        "每排连接位置示意；连接截面、后支承和安装跨度待设计")
 
 for c in CELLS:
+    MODULE_ID = c["id"]
     x, z, w, h = c["x"], c["z"], c["module_width"], c["module_height"]
     cw, ch, depth = c["clear"]
     color = COLORS[c["zone"]]
@@ -53,6 +62,11 @@ for c in CELLS:
     box(c["id"] + "底层/隔板", "structure", [x + 3, 30, z + 5], [w - 6, depth + 25, 3], "#b5c6d0", .5)
     box(c["id"] + "净深后挡面", "structure", [x + 3, rear, z + 8], [w - 6, 3, h - 16], color, .22)
     box(c["id"] + "侧隔板", "structure", [x, 30, z + 5], [3, depth + 25, h - 10], "#b5c6d0", .35)
+    box(c["id"] + "独立模块右壁", "structure", [x+w-3,30,z+5], [3,depth+25,h-10], "#b5c6d0", .35)
+    box(c["id"] + "独立模块顶板", "structure", [x+3,30,z+h-5], [w-6,depth+25,3], "#b5c6d0", .35)
+    for px, pz in [(x+6,z+8),(x+w-22,z+8),(x+6,z+h-16),(x+w-22,z+h-16)]:
+        box(c["id"] + "安装耳及螺接位置", "mounts", [px,14,pz], [16,12,8], "#cc9566", .95,
+            "模块可拆螺接已确认；位置、形状、数量、规格均为待工厂校核的示意，不是孔位图")
     # An intact PC door, with color on the perimeter and a clear center.
     box(c["id"] + "整片透明PC门", "doors", [x + 4, 8, z + 4], [w - 8, 4, h - 8], color, .10)
     for sx, sz, sw, sh in [(x + 4, z + 4, w - 8, 9), (x + 4, z + h - 13, w - 8, 9),
@@ -69,13 +83,19 @@ for c in CELLS:
         "XG07B金属12V；图形为占位符，非厂家真实外形/孔位")
     box("SENSOR-" + c["id"], "locks", [x + 12, 24, z + h - 24], [7, 8, 10], "#749e91", .95,
         "独立门位置传感器占位，准确型号与安装间隙待定；扣合反馈仅预留")
-    labels.append(dict(text=c["id"], point=[x + w / 2, 0, z + h / 2], kind="cell"))
+    for name, px, pz, color in [("LOCK",x+w-20,z+h-33,"#cc6350"),
+                                ("DOOR",x+9,z+h-25,"#3975c6"),
+                                ("LED",x+w-24,z+h-13,"#de9d2c")]:
+        box(c["id"]+"模块接口区-"+name, "mounts", [px,rear+5,pz], [12,12,8], color, 1,
+            "功能接口占位；不规定实际壳体、针位或数量。需干燥、可触及、防误插和应力释放；规格待确认")
+    labels.append(dict(text=c["id"], point=[x + w / 2, 0, z + h / 2], kind="cell", module_id=c["id"]))
     if c["zone"] == "B":
         box("TRAY-" + c["id"], "wet", [x + 6, 45, z + 8], [w - 12, 505, 4], "#62ad9d", .9,
             "可拆湿伞托盘示意，在目标净空间下方；边缘、坡度、出水口待复核")
         wire("DRAIN-" + c["id"], "wet", [[x + 20, 60, z + 10], [-25, 60, z + 10], [-25, 60, 405]], "#398e93",
              "独立湿区向柜外侧排水方向占位，不进入底部设备舱；真实水路需工厂剖面")
 
+MODULE_ID = None
 # Dry base, rear vertical board rail; front lower area reserved for servicing.
 box("节点安装背板占位", "structure", [35, 475, 155], [930, 4, 160], "#96aab7", .55,
     "竖装背板示意；厚度、刚度、紧固及防腐待工厂校核")
@@ -122,14 +142,15 @@ for m in MAP["cells"]:
                                            [end[0], 580, end[2]], end], "#cc6350")
     wire("FEEDBACK-" + c["id"], "signal", [[nx, 470, 285], [18, 565, 345], [18, 565, z + h - 19],
                                                 [x + 15, 565, z + h - 19], [x + 15, 32, z + h - 19]], "#3975c6")
-    wire("LED-FEED-" + c["id"], "lighting", [[145, 170, 115], [955, 550, 350], [955, 550, z + h - 9],
-                                                [x + w - 18, 550, z + h - 9], [x + w - 18, 35, z + h - 9]], "#de9d2c",
+    wire("LED-FEED-" + c["id"], "lighting", [[145, 170, 115], [955, 580, 350], [955, 580, z + h - 9],
+                                                [x + w - 18, 580, z + h - 9], [x + w - 18, 35, z + h - 9]], "#de9d2c",
          "灯带逐格并联、统一开关；额定电压及功率未定，路由仅示意")
 
-scene = dict(version="SB26-3D-v0.1", date="2026-12-16", units="mm", layout=MODEL["version"],
+offsets = {c["id"]: -260-c["x"]*.16-c["z"]*.05 for c in CELLS}
+scene = dict(version="SB26-3D-v0.2", date="2026-12-16", units="mm", layout=MODEL["version"],
              status="concept review only; not fabrication geometry or electrical routing release",
              axes="X left-right; Y front-back; Z up", cabinet=[1000, 600, 2000],
-             depth={"B01-B04": 500, "A/C/T remaining 22": 320}, boxes=boxes, routes=routes, labels=labels,
+             depth={"B01-B04": 500, "A/C/T remaining 22": 320}, boxes=boxes, routes=routes, labels=labels, module_explode_y=offsets,
              assumptions=["600mm common exterior depth is provisional, driven by B cells", "Only node/master board outlines reflect current H04 dimensions",
                           "Other component, sheet, channel, lock and sensor geometry is placeholder", "PSU outside in protected dry location; LED voltage unselected"])
 (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, indent=2) + "\n")
@@ -162,17 +183,19 @@ def project(p, yaw, pitch, scale, center):
     return (center[0]+scale*u, center[1]-scale*(math.cos(b)*z-math.sin(b)*v), math.cos(b)*v+math.sin(b)*z)
 
 
-def render(name, yaw, service=False):
+def render(name, yaw, service=False, exploded=False):
     img = Image.new("RGB", (1800, 1800), "#f5f8fb")
     draw = ImageDraw.Draw(img)
-    draw.text((65, 40), "Sharebox26 · " + ("检修侧／电路与线槽" if service else "正面三维布置草图"), font=font(42), fill="#173b51")
+    draw.text((65, 40), "Sharebox26 · " + ("分格预装／模块分解" if exploded else "检修侧／电路与线槽" if service else "正面三维布置草图"), font=font(42), fill="#173b51")
     draw.text((68, 106), "B区4格净深500 mm · 其余22格约320 mm · 外形暂估1000×600×2000 mm", font=font(25), fill="#526f82")
     center = (760, 890); scale = .63; pitch = 15
     def proj(p): return project(p, yaw, pitch, scale, center)
     faces = []
     for b in boxes:
         if b["group"] == "clear" or (service and b["group"] in ["shell", "doors"]): continue
-        v = [proj(p) for p in vertices(b)]
+        origin = list(b["origin"])
+        if exploded and b.get("module_id"): origin[1] += offsets[b["module_id"]]
+        v = [proj(p) for p in vertices(dict(b, origin=origin))]
         for idx, face in enumerate(FACES):
             pts = [(v[i][0], v[i][1]) for i in face]
             faces.append((sum(v[i][2] for i in face)/4, pts, b, idx))
@@ -186,12 +209,15 @@ def render(name, yaw, service=False):
     draw = ImageDraw.Draw(img)
     # All routes visible in service view; only common bus/power and light strips in overall.
     for r in routes:
+        if exploded: continue
         if not service and r["name"].startswith(("LOCK-", "FEEDBACK-", "LED-FEED-")): continue
         points = [(proj(p)[0], proj(p)[1]) for p in r["points"]]
         draw.line(points, fill=r["color"], width=2 if service else 3)
     for l in labels:
         if service and l["kind"] == "cell": continue
-        px, py, _ = proj(l["point"])
+        point = list(l["point"])
+        if exploded and l.get("module_id"): point[1] += offsets[l["module_id"]]
+        px, py, _ = proj(point)
         draw.text((px, py), l["text"], font=font(14 if l["kind"] == "cell" else 16), fill="#183d52", anchor="mm")
     if service:
         legend = [("#cc6350", "红：12V供电／独立锁线"), ("#3975c6", "蓝：RS-485／门反馈，分槽"),
@@ -205,7 +231,7 @@ def render(name, yaw, service=False):
         y = 300 + i*76
         draw.rectangle((1230,y,1250,y+20), fill=color)
         draw.text((1265,y-3),text,font=font(20),fill="#25495e")
-    draw.text((65,1630), "底座前检修板及部分外壳隐藏以显示内部；外置电源须位于受保护干燥位置，型号/功率待定。",font=font(23),fill="#526f82")
+    draw.text((65,1630), "分解视图将26格向前移出，仅表达装配关系；柜外预装后螺接入框，固定件/密封规格待确认。" if exploded else "底座前检修板及部分外壳隐藏以显示内部；外置电源须位于受保护干燥位置，型号/功率待定。",font=font(23),fill="#526f82")
     draw.text((65,1675), "草图仅用于评审安装关系：锁、传感器、电源、端子、板厚与线槽均非最终加工尺寸。",font=font(23),fill="#795b40")
     draw.text((65,1720), "完整旋转／隐藏图层请打开 cabinet-3d.html；原生几何见 cabinet-layout.scad。",font=font(23),fill="#526f82")
     img.save(OUT / name)
@@ -213,20 +239,22 @@ def render(name, yaw, service=False):
 
 render("01-overall.png", 25)
 render("02-electronics-routing.png", 205, True)
+render("03-modular-exploded.png", 25, exploded=True)
 
 # Portable parametric CSG model; visible cable radii are symbolic, not wire sizes.
 scad = ["// SB26 concept review only. mm. X horizontal, Y front-back, Z up.",
         "// B clear depth 500; other cells 320. Common exterior 600 is provisional.",
-        "$fn=10; show_shell=false; show_doors=true; show_wires=true; show_clear=false;",
+        "$fn=10; show_shell=false; show_doors=true; show_wires=true; show_clear=false; explode_modules=false;",
         "module cable(a,b,r=2){ v=b-a; translate(a) rotate([0,acos(v[2]/norm(v)),atan2(v[1],v[0])]) cylinder(h=norm(v),r=r); }"]
 for b in boxes:
     color = [int(b["color"][i:i+2],16)/255 for i in (1,3,5)] + [b["opacity"]]
     cond = {"shell":"show_shell", "doors":"show_doors", "clear":"show_clear"}.get(b["group"], "true")
-    scad.append(f'// {b["name"]}: {b["note"]}\nif({cond}) color({color}) translate({b["origin"]}) cube({b["size"]});')
+    offset = offsets.get(b.get("module_id"),0)
+    scad.append(f'// {b["name"]}: {b["note"]}\nif({cond}) translate([0,explode_modules ? {offset} : 0,0]) color({color}) translate({b["origin"]}) cube({b["size"]});')
 for r in routes:
     color = [int(r["color"][i:i+2],16)/255 for i in (1,3,5)]
     for a,b in zip(r["points"],r["points"][1:]):
-        if a != b: scad.append(f'if(show_wires) color({color}) cable({a},{b});')
+        if a != b: scad.append(f'if(show_wires && !explode_modules) color({color}) cable({a},{b});')
 (OUT / "cabinet-layout.scad").write_text("\n".join(scad)+"\n")
 
 template = (OUT / "viewer-template.html").read_text()
@@ -234,6 +262,7 @@ template = (OUT / "viewer-template.html").read_text()
 checks = dict(cells=len(CELLS), depths=dict(Counter(c["clear"][2] for c in CELLS)),
               net_volume_litres=MODEL["clear_volume_litres"], node_boards=4, master_interfaces=1,
               lights=26, assigned_locks=26, route_count=len(routes),
+              prewired_cell_modules=len(offsets), module_connection="bolted to prefinished frame; exact hardware pending",
               note="Concept geometry checks only; no collision/thermal/structural/electrical certification")
 # Verify all clear envelopes fit the outer budget, and solids stay out of usable space.
 conflicts = []

@@ -1,0 +1,6186 @@
+{
+  "name": "SB26_NODE8_DRAFT",
+  "width_mm": 180,
+  "height_mm": 130,
+  "parts": [
+    {
+      "ref": "J1",
+      "value": "12V CTRL / GND / 12V LOCK",
+      "fp": "TERM3_5.08",
+      "x": 17,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_RAW",
+        "2": "GND",
+        "3": "LOCK_RAW"
+      },
+      "names": {
+        "1": "CTRL_RAW",
+        "2": "GND",
+        "3": "LOCK_RAW"
+      },
+      "group": "01_POWER",
+      "mpn": "12V CTRL / GND / 12V LOCK"
+    },
+    {
+      "ref": "F1",
+      "value": "T500mA provisional",
+      "fp": "FUSE_5x20",
+      "x": 19,
+      "y": 100,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_RAW",
+        "2": "CTRL_FUSED"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "T500mA provisional"
+    },
+    {
+      "ref": "F2",
+      "value": "T3.15A provisional",
+      "fp": "FUSE_5x20",
+      "x": 19,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_RAW",
+        "2": "LOCK_FUSED"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "T3.15A provisional"
+    },
+    {
+      "ref": "D2",
+      "value": "STPS1L40A",
+      "fp": "SMA",
+      "x": 37,
+      "y": 102,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_12",
+        "2": "CTRL_FUSED"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "01_POWER",
+      "mpn": "STPS1L40A"
+    },
+    {
+      "ref": "D3",
+      "value": "CBI SS54(SMB)",
+      "fp": "SMB",
+      "x": 37,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "LOCK_FUSED"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "01_POWER",
+      "mpn": "CBI SS54(SMB)"
+    },
+    {
+      "ref": "D4",
+      "value": "SMBJ15A",
+      "fp": "SMB",
+      "x": 43,
+      "y": 96,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "01_POWER",
+      "mpn": "SMBJ15A"
+    },
+    {
+      "ref": "U2",
+      "value": "R-78E3.3-0.5",
+      "fp": "SIP3",
+      "x": 19,
+      "y": 72,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_12",
+        "2": "GND",
+        "3": "+3V3"
+      },
+      "names": {
+        "1": "VIN",
+        "2": "GND",
+        "3": "VOUT"
+      },
+      "group": "01_POWER",
+      "mpn": "R-78E3.3-0.5"
+    },
+    {
+      "ref": "C1",
+      "value": "10u 35V",
+      "fp": "C1210",
+      "x": 14,
+      "y": 64,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_12",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "10u 35V"
+    },
+    {
+      "ref": "C2",
+      "value": "10u 10V",
+      "fp": "C0805",
+      "x": 24,
+      "y": 65,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "10u 10V"
+    },
+    {
+      "ref": "C3",
+      "value": "100n 16V",
+      "fp": "C0805",
+      "x": 24,
+      "y": 61,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100n 16V"
+    },
+    {
+      "ref": "C4",
+      "value": "47u 35V",
+      "fp": "C_RADIAL8_P3.5",
+      "x": 46,
+      "y": 88,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "47u 35V"
+    },
+    {
+      "ref": "C5",
+      "value": "100n 50V",
+      "fp": "C0805",
+      "x": 44,
+      "y": 82,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100n 50V"
+    },
+    {
+      "ref": "Q1",
+      "value": "AO4407A",
+      "fp": "SOIC8",
+      "x": 55,
+      "y": 88,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "LOCK_12",
+        "3": "LOCK_12",
+        "4": "POWER_GATE",
+        "5": "LOCK_VS",
+        "6": "LOCK_VS",
+        "7": "LOCK_VS",
+        "8": "LOCK_VS"
+      },
+      "names": {
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "4": "G",
+        "5": "D",
+        "6": "D",
+        "7": "D",
+        "8": "D"
+      },
+      "group": "01_POWER",
+      "mpn": "AO4407A"
+    },
+    {
+      "ref": "R1",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 55,
+      "y": 96,
+      "rotation": 0,
+      "pins": {
+        "1": "POWER_GATE",
+        "2": "LOCK_12"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100k"
+    },
+    {
+      "ref": "R2",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 55,
+      "y": 100,
+      "rotation": 0,
+      "pins": {
+        "1": "POWER_GATE",
+        "2": "GATE_SINK"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "10k"
+    },
+    {
+      "ref": "Q2",
+      "value": "2N7002",
+      "fp": "SOT23",
+      "x": 63,
+      "y": 98,
+      "rotation": 0,
+      "pins": {
+        "1": "ACTUATE",
+        "2": "GND",
+        "3": "GATE_SINK"
+      },
+      "names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "group": "01_POWER",
+      "mpn": "2N7002"
+    },
+    {
+      "ref": "R3",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 64,
+      "y": 104,
+      "rotation": 0,
+      "pins": {
+        "1": "ACTUATE",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100k"
+    },
+    {
+      "ref": "D5",
+      "value": "BZT52C10",
+      "fp": "SOD123",
+      "x": 62,
+      "y": 88,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "POWER_GATE"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "01_POWER",
+      "mpn": "BZT52C10"
+    },
+    {
+      "ref": "R4",
+      "value": "100k 1%",
+      "fp": "R0805",
+      "x": 39,
+      "y": 70,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_12",
+        "2": "VIN_ADC"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100k 1%"
+    },
+    {
+      "ref": "R5",
+      "value": "22k 1%",
+      "fp": "R0805",
+      "x": 39,
+      "y": 74,
+      "rotation": 0,
+      "pins": {
+        "1": "VIN_ADC",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "22k 1%"
+    },
+    {
+      "ref": "C6",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 39,
+      "y": 78,
+      "rotation": 0,
+      "pins": {
+        "1": "VIN_ADC",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D50",
+      "value": "BAT54S ADC clamp",
+      "fp": "SOT23",
+      "x": 44,
+      "y": 60,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "VIN_ADC"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "BAT54S ADC clamp"
+    },
+    {
+      "ref": "D51",
+      "value": "BAT54S ADC clamp",
+      "fp": "SOT23",
+      "x": 49,
+      "y": 60,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "VS_ADC"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "BAT54S ADC clamp"
+    },
+    {
+      "ref": "R6",
+      "value": "100k 1%",
+      "fp": "R0805",
+      "x": 49,
+      "y": 70,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS",
+        "2": "VS_ADC"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100k 1%"
+    },
+    {
+      "ref": "R7",
+      "value": "22k 1%",
+      "fp": "R0805",
+      "x": 49,
+      "y": 74,
+      "rotation": 0,
+      "pins": {
+        "1": "VS_ADC",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "22k 1%"
+    },
+    {
+      "ref": "C7",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 49,
+      "y": 78,
+      "rotation": 0,
+      "pins": {
+        "1": "VS_ADC",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "100n"
+    },
+    {
+      "ref": "U1",
+      "value": "STM32G071RBT7",
+      "fp": "LQFP64",
+      "x": 97,
+      "y": 65,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR6",
+        "2": "DOOR7",
+        "3": null,
+        "4": null,
+        "5": null,
+        "6": "+3V3",
+        "7": "+3V3",
+        "8": "+3V3",
+        "9": "GND",
+        "10": null,
+        "11": null,
+        "12": "RESET_N",
+        "13": "ID0",
+        "14": "ID1",
+        "15": "HEARTBEAT",
+        "16": null,
+        "17": "CURRENT1",
+        "18": "CURRENT2",
+        "19": "VIN_ADC",
+        "20": "FAULT1_N",
+        "21": "FAULT2_N",
+        "22": "PULSE_TRIG",
+        "23": "SAFE_GRANT",
+        "24": "ACTUATE",
+        "25": "VS_ADC",
+        "26": null,
+        "27": "SEL0",
+        "28": "SEL1",
+        "29": "SEL2",
+        "30": "DIAG2_L",
+        "31": "DIAG2_H",
+        "32": null,
+        "33": null,
+        "34": null,
+        "35": null,
+        "36": "RS_DIR",
+        "37": "UART_TX",
+        "38": "DOOR1",
+        "39": "DOOR2",
+        "40": "LATCH7",
+        "41": "LATCH8",
+        "42": "UART_RX",
+        "43": null,
+        "44": null,
+        "45": "SWDIO",
+        "46": "SWCLK",
+        "47": null,
+        "48": "DOOR3",
+        "49": "DOOR4",
+        "50": "DOOR8",
+        "51": "LATCH1",
+        "52": "LATCH2",
+        "53": "LATCH3",
+        "54": "LATCH4",
+        "55": "LATCH5",
+        "56": "LATCH6",
+        "57": "REQUEST_HOLD",
+        "58": null,
+        "59": null,
+        "60": null,
+        "61": null,
+        "62": "DIAG1_L",
+        "63": "DIAG1_H",
+        "64": "DOOR5"
+      },
+      "names": {
+        "1": "PC11",
+        "2": "PC12",
+        "3": "PC13",
+        "4": "PC14",
+        "5": "PC15",
+        "6": "VBAT",
+        "7": "VREF",
+        "8": "VDD",
+        "9": "VSS",
+        "10": "PF0",
+        "11": "PF1",
+        "12": "NRST",
+        "13": "PC0",
+        "14": "PC1",
+        "15": "PC2",
+        "16": "PC3",
+        "17": "PA0",
+        "18": "PA1",
+        "19": "PA2",
+        "20": "PA3",
+        "21": "PA4",
+        "22": "PA5",
+        "23": "PA6",
+        "24": "PA7",
+        "25": "PC4",
+        "26": "PC5",
+        "27": "PB0",
+        "28": "PB1",
+        "29": "PB2",
+        "30": "PB10",
+        "31": "PB11",
+        "32": "PB12",
+        "33": "PB13",
+        "34": "PB14",
+        "35": "PB15",
+        "36": "PA8",
+        "37": "PA9",
+        "38": "PC6",
+        "39": "PC7",
+        "40": "PD8",
+        "41": "PD9",
+        "42": "PA10",
+        "43": "PA11",
+        "44": "PA12",
+        "45": "PA13",
+        "46": "PA14",
+        "47": "PA15",
+        "48": "PC8",
+        "49": "PC9",
+        "50": "PD0",
+        "51": "PD1",
+        "52": "PD2",
+        "53": "PD3",
+        "54": "PD4",
+        "55": "PD5",
+        "56": "PD6",
+        "57": "PB3",
+        "58": "PB4",
+        "59": "PB5",
+        "60": "PB6",
+        "61": "PB7",
+        "62": "PB8",
+        "63": "PB9",
+        "64": "PC10"
+      },
+      "group": "02_MCU",
+      "mpn": "STM32G071RBT7"
+    },
+    {
+      "ref": "C8",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 88,
+      "y": 59,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "100n"
+    },
+    {
+      "ref": "C9",
+      "value": "4.7u 10V",
+      "fp": "C0805",
+      "x": 87,
+      "y": 55,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "4.7u 10V"
+    },
+    {
+      "ref": "C10",
+      "value": "100n VREF",
+      "fp": "C0805",
+      "x": 87,
+      "y": 63,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "100n VREF"
+    },
+    {
+      "ref": "R8",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 82,
+      "y": 59,
+      "rotation": 0,
+      "pins": {
+        "1": "RESET_N",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "10k"
+    },
+    {
+      "ref": "C11",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 82,
+      "y": 63,
+      "rotation": 0,
+      "pins": {
+        "1": "RESET_N",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "100n"
+    },
+    {
+      "ref": "SW1",
+      "value": "RESET momentary",
+      "fp": "SW2",
+      "x": 79,
+      "y": 52,
+      "rotation": 0,
+      "pins": {
+        "1": "RESET_N",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "RESET momentary"
+    },
+    {
+      "ref": "J4",
+      "value": "SWD 3V3 IO CLK GND RESET",
+      "fp": "SWD5",
+      "x": 100,
+      "y": 46,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "SWDIO",
+        "3": "SWCLK",
+        "4": "GND",
+        "5": "RESET_N"
+      },
+      "names": {
+        "1": "+3V3",
+        "2": "SWDIO",
+        "3": "SWCLK",
+        "4": "GND",
+        "5": "RESET_N"
+      },
+      "group": "02_MCU",
+      "mpn": "SWD 3V3 IO CLK GND RESET"
+    },
+    {
+      "ref": "SW2",
+      "value": "ID0 strap",
+      "fp": "HDR2",
+      "x": 113,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "ID0",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "ID0 strap"
+    },
+    {
+      "ref": "R9",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 113,
+      "y": 52,
+      "rotation": 0,
+      "pins": {
+        "1": "ID0",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "10k"
+    },
+    {
+      "ref": "SW3",
+      "value": "ID1 strap",
+      "fp": "HDR2",
+      "x": 121,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "ID1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "ID1 strap"
+    },
+    {
+      "ref": "R10",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 121,
+      "y": 52,
+      "rotation": 0,
+      "pins": {
+        "1": "ID1",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "10k"
+    },
+    {
+      "ref": "D6",
+      "value": "GREEN internal",
+      "fp": "C0805",
+      "x": 103,
+      "y": 53,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "LED_A"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "02_MCU",
+      "mpn": "GREEN internal"
+    },
+    {
+      "ref": "R11",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 102,
+      "y": 56,
+      "rotation": 0,
+      "pins": {
+        "1": "HEARTBEAT",
+        "2": "LED_A"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "1k"
+    },
+    {
+      "ref": "R12",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 107,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "SWCLK",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "02_MCU",
+      "mpn": "100k"
+    },
+    {
+      "ref": "U3",
+      "value": "THVD1410D",
+      "fp": "SOIC8",
+      "x": 23,
+      "y": 48,
+      "rotation": 0,
+      "pins": {
+        "1": "UART_RX",
+        "2": "RS_DIR",
+        "3": "RS_DIR",
+        "4": "UART_TX",
+        "5": "GND",
+        "6": "BUS_A",
+        "7": "BUS_B",
+        "8": "+3V3"
+      },
+      "names": {
+        "1": "R",
+        "2": "RE_N",
+        "3": "DE",
+        "4": "D",
+        "5": "GND",
+        "6": "A",
+        "7": "B",
+        "8": "VCC"
+      },
+      "group": "BUS",
+      "mpn": "THVD1410D"
+    },
+    {
+      "ref": "C12",
+      "value": "100n 16V",
+      "fp": "C0805",
+      "x": 29,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "BUS",
+      "mpn": "100n 16V"
+    },
+    {
+      "ref": "R13",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 17,
+      "y": 40,
+      "rotation": 0,
+      "pins": {
+        "1": "RS_DIR",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "BUS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "J2",
+      "value": "BUS IN A B GND",
+      "fp": "HDR3",
+      "x": 20,
+      "y": 35,
+      "rotation": 0,
+      "pins": {
+        "1": "BUS_A",
+        "2": "BUS_B",
+        "3": "GND"
+      },
+      "names": {
+        "1": "BUS_A",
+        "2": "BUS_B",
+        "3": "GND"
+      },
+      "group": "BUS",
+      "mpn": "BUS IN A B GND"
+    },
+    {
+      "ref": "J3",
+      "value": "BUS OUT A B GND",
+      "fp": "HDR3",
+      "x": 33,
+      "y": 35,
+      "rotation": 0,
+      "pins": {
+        "1": "BUS_A",
+        "2": "BUS_B",
+        "3": "GND"
+      },
+      "names": {
+        "1": "BUS_A",
+        "2": "BUS_B",
+        "3": "GND"
+      },
+      "group": "BUS",
+      "mpn": "BUS OUT A B GND"
+    },
+    {
+      "ref": "R14",
+      "value": "120R 1%",
+      "fp": "R0805",
+      "x": 32,
+      "y": 54,
+      "rotation": 0,
+      "pins": {
+        "1": "BUS_A",
+        "2": "TERM_B"
+      },
+      "names": {},
+      "group": "BUS",
+      "mpn": "120R 1%"
+    },
+    {
+      "ref": "JP1",
+      "value": "TERM bridge: ends only",
+      "fp": "HDR2",
+      "x": 32,
+      "y": 59,
+      "rotation": 0,
+      "pins": {
+        "1": "TERM_B",
+        "2": "BUS_B"
+      },
+      "names": {
+        "1": "TERM_B",
+        "2": "BUS_B"
+      },
+      "group": "BUS",
+      "mpn": "TERM bridge: ends only"
+    },
+    {
+      "ref": "D1",
+      "value": "SM712",
+      "fp": "SOT23",
+      "x": 16,
+      "y": 56,
+      "rotation": 0,
+      "pins": {
+        "1": "BUS_A",
+        "2": "BUS_B",
+        "3": "GND"
+      },
+      "names": {
+        "1": "LINE1",
+        "2": "LINE2",
+        "3": "GND"
+      },
+      "group": "BUS",
+      "mpn": "SM712"
+    },
+    {
+      "ref": "J5",
+      "value": "GRANT / GND",
+      "fp": "HDR2",
+      "x": 154,
+      "y": 88,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT_EXT",
+        "2": "GND"
+      },
+      "names": {
+        "1": "GRANT_EXT",
+        "2": "GND"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "GRANT / GND"
+    },
+    {
+      "ref": "R15",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 148,
+      "y": 82,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT_EXT",
+        "2": "GRANT_FILTER"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "1k"
+    },
+    {
+      "ref": "R16",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 148,
+      "y": 78,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT_FILTER",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "10k"
+    },
+    {
+      "ref": "C13",
+      "value": "10n",
+      "fp": "C0805",
+      "x": 148,
+      "y": 74,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT_FILTER",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "10n"
+    },
+    {
+      "ref": "U10",
+      "value": "SN74HC14PW",
+      "fp": "TSSOP14",
+      "x": 156,
+      "y": 63,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT_FILTER",
+        "2": "GRANT_INV",
+        "3": "GRANT_INV",
+        "4": "GRANT",
+        "5": "GND",
+        "6": null,
+        "7": "GND",
+        "8": null,
+        "9": "GND",
+        "10": null,
+        "11": "GND",
+        "12": null,
+        "13": "GND",
+        "14": "+3V3"
+      },
+      "names": {
+        "1": "A1",
+        "2": "Y1",
+        "3": "A2",
+        "4": "Y2",
+        "5": "A3",
+        "6": "Y3",
+        "7": "GND",
+        "8": "Y4",
+        "9": "A4",
+        "10": "Y5",
+        "11": "A5",
+        "12": "Y6",
+        "13": "A6",
+        "14": "VCC"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "SN74HC14PW"
+    },
+    {
+      "ref": "C14",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 160,
+      "y": 56,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "U9",
+      "value": "TPS3808G33DBVR",
+      "fp": "SOT23_6",
+      "x": 136,
+      "y": 49,
+      "rotation": 0,
+      "pins": {
+        "1": "RESET_N",
+        "2": "GND",
+        "3": "MR_N",
+        "4": null,
+        "5": "+3V3",
+        "6": "+3V3"
+      },
+      "names": {
+        "1": "RESET_N",
+        "2": "GND",
+        "3": "MR_N",
+        "4": "CT_NC",
+        "5": "SENSE",
+        "6": "VDD"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "TPS3808G33DBVR"
+    },
+    {
+      "ref": "R17",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 136,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "MR_N",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "10k"
+    },
+    {
+      "ref": "C15",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 142,
+      "y": 49,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "U8",
+      "value": "SN74HC08PW",
+      "fp": "TSSOP14",
+      "x": 138,
+      "y": 62,
+      "rotation": 0,
+      "pins": {
+        "1": "GRANT",
+        "2": "RESET_N",
+        "3": "SAFE_GRANT",
+        "4": "SAFE_GRANT",
+        "5": "TIMEOUT_Q",
+        "6": "WINDOW",
+        "7": "GND",
+        "8": "ACTUATE",
+        "9": "WINDOW",
+        "10": "REQUEST_HOLD",
+        "11": null,
+        "12": "GND",
+        "13": "GND",
+        "14": "+3V3"
+      },
+      "names": {
+        "1": "A1",
+        "2": "B1",
+        "3": "Y1",
+        "4": "A2",
+        "5": "B2",
+        "6": "Y2",
+        "7": "GND",
+        "8": "Y3",
+        "9": "A3",
+        "10": "B3",
+        "11": "Y4",
+        "12": "A4",
+        "13": "B4",
+        "14": "VCC"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "SN74HC08PW"
+    },
+    {
+      "ref": "U7",
+      "value": "SN74LVC1G74DCUR",
+      "fp": "VSSOP8",
+      "x": 125,
+      "y": 62,
+      "rotation": 0,
+      "pins": {
+        "1": "PULSE_TRIG",
+        "2": "+3V3",
+        "3": null,
+        "4": "GND",
+        "5": "ONCE_Q",
+        "6": "SAFE_GRANT",
+        "7": "+3V3",
+        "8": "+3V3"
+      },
+      "names": {
+        "1": "CLK",
+        "2": "D",
+        "3": "Q_N",
+        "4": "GND",
+        "5": "Q",
+        "6": "CLR_N",
+        "7": "PRE_N",
+        "8": "VCC"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "SN74LVC1G74DCUR"
+    },
+    {
+      "ref": "U6",
+      "value": "LTC6993IS6-1#TRMPBF",
+      "fp": "SOT23_6",
+      "x": 125,
+      "y": 75,
+      "rotation": 0,
+      "pins": {
+        "1": "ONCE_Q",
+        "2": "GND",
+        "3": "TIMER_SET",
+        "4": "TIMER_DIV",
+        "5": "+3V3",
+        "6": "TIMEOUT_Q"
+      },
+      "names": {
+        "1": "TRIG",
+        "2": "GND",
+        "3": "SET",
+        "4": "DIV",
+        "5": "VCC",
+        "6": "OUT"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "LTC6993IS6-1#TRMPBF"
+    },
+    {
+      "ref": "R18",
+      "value": "191k 1%",
+      "fp": "R0805",
+      "x": 120,
+      "y": 82,
+      "rotation": 0,
+      "pins": {
+        "1": "TIMER_SET",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "191k 1%"
+    },
+    {
+      "ref": "R19",
+      "value": "90.9k 1%",
+      "fp": "R0805",
+      "x": 128,
+      "y": 82,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "TIMER_DIV"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "90.9k 1%"
+    },
+    {
+      "ref": "R20",
+      "value": "62k 1%",
+      "fp": "R0805",
+      "x": 128,
+      "y": 86,
+      "rotation": 0,
+      "pins": {
+        "1": "TIMER_DIV",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "62k 1%"
+    },
+    {
+      "ref": "R21",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 119,
+      "y": 67,
+      "rotation": 0,
+      "pins": {
+        "1": "PULSE_TRIG",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100k"
+    },
+    {
+      "ref": "R22",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 120,
+      "y": 57,
+      "rotation": 0,
+      "pins": {
+        "1": "REQUEST_HOLD",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100k"
+    },
+    {
+      "ref": "C16",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 130,
+      "y": 57,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "C17",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 132,
+      "y": 68,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "C18",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 119,
+      "y": 74,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "U11",
+      "value": "CD74HC238PW",
+      "fp": "TSSOP16",
+      "x": 94,
+      "y": 83,
+      "rotation": 0,
+      "pins": {
+        "1": "SEL0",
+        "2": "SEL1",
+        "3": "SEL2",
+        "4": "GND",
+        "5": "GND",
+        "6": "ACTUATE",
+        "7": "DEC8",
+        "8": "GND",
+        "9": "DEC7",
+        "10": "DEC6",
+        "11": "DEC5",
+        "12": "DEC4",
+        "13": "DEC3",
+        "14": "DEC2",
+        "15": "DEC1",
+        "16": "+3V3"
+      },
+      "names": {
+        "1": "A0",
+        "2": "A1",
+        "3": "A2",
+        "4": "G0_N",
+        "5": "G1_N",
+        "6": "G2",
+        "7": "Y7",
+        "8": "GND",
+        "9": "Y6",
+        "10": "Y5",
+        "11": "Y4",
+        "12": "Y3",
+        "13": "Y2",
+        "14": "Y1",
+        "15": "Y0",
+        "16": "VCC"
+      },
+      "group": "03_INTERLOCK",
+      "mpn": "CD74HC238PW"
+    },
+    {
+      "ref": "C19",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 94,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100n"
+    },
+    {
+      "ref": "R23",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 87,
+      "y": 95,
+      "rotation": 0,
+      "pins": {
+        "1": "SEL0",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100k"
+    },
+    {
+      "ref": "R24",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 92,
+      "y": 95,
+      "rotation": 0,
+      "pins": {
+        "1": "SEL1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100k"
+    },
+    {
+      "ref": "R25",
+      "value": "100k",
+      "fp": "R0805",
+      "x": 97,
+      "y": 95,
+      "rotation": 0,
+      "pins": {
+        "1": "SEL2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "100k"
+    },
+    {
+      "ref": "U4",
+      "value": "TPS4H160BQPWPRQ1",
+      "fp": "HTSSOP28_EP",
+      "x": 76,
+      "y": 105,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": null,
+        "3": "IN1",
+        "4": "IN2",
+        "5": "IN3",
+        "6": "IN4",
+        "7": "DIAG1_H",
+        "8": "DIAG1_L",
+        "9": "FAULT1_N",
+        "10": "CS1",
+        "11": "CL1",
+        "12": "GND",
+        "13": "DIAG_HIGH1",
+        "14": "DIAG_HIGH1",
+        "15": "LOCK4",
+        "16": "LOCK4",
+        "17": "LOCK3",
+        "18": "LOCK3",
+        "19": null,
+        "20": "LOCK_VS",
+        "21": "LOCK_VS",
+        "22": "LOCK_VS",
+        "23": "LOCK_VS",
+        "24": null,
+        "25": "LOCK2",
+        "26": "LOCK2",
+        "27": "LOCK1",
+        "28": "LOCK1",
+        "29": "GND"
+      },
+      "names": {
+        "1": "GND",
+        "2": "NC",
+        "3": "IN1",
+        "4": "IN2",
+        "5": "IN3",
+        "6": "IN4",
+        "7": "SEH",
+        "8": "SEL",
+        "9": "FAULT_N",
+        "10": "CS",
+        "11": "CL",
+        "12": "GND",
+        "13": "THER",
+        "14": "DIAG_EN",
+        "15": "OUT4",
+        "16": "OUT4",
+        "17": "OUT3",
+        "18": "OUT3",
+        "19": "NC",
+        "20": "VS",
+        "21": "VS",
+        "22": "VS",
+        "23": "VS",
+        "24": "NC",
+        "25": "OUT2",
+        "26": "OUT2",
+        "27": "OUT1",
+        "28": "OUT1",
+        "29": "EP_GND"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "TPS4H160BQPWPRQ1"
+    },
+    {
+      "ref": "R26",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 83,
+      "y": 97,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "DIAG_HIGH1"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "1k"
+    },
+    {
+      "ref": "C20",
+      "value": "100n 50V",
+      "fp": "C0805",
+      "x": 83,
+      "y": 102,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "100n 50V"
+    },
+    {
+      "ref": "C21",
+      "value": "10u 35V",
+      "fp": "C1210",
+      "x": 83,
+      "y": 106,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "10u 35V"
+    },
+    {
+      "ref": "R27",
+      "value": "787R 1% 2.54A",
+      "fp": "R0805",
+      "x": 69,
+      "y": 109,
+      "rotation": 0,
+      "pins": {
+        "1": "CL1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "787R 1% 2.54A"
+    },
+    {
+      "ref": "R28",
+      "value": "300R 1%",
+      "fp": "R0805",
+      "x": 69,
+      "y": 113,
+      "rotation": 0,
+      "pins": {
+        "1": "CS1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "300R 1%"
+    },
+    {
+      "ref": "R29",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 69,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "CS1",
+        "2": "CURRENT1"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "10k"
+    },
+    {
+      "ref": "C22",
+      "value": "10n",
+      "fp": "C0805",
+      "x": 75,
+      "y": 121,
+      "rotation": 0,
+      "pins": {
+        "1": "CURRENT1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "10n"
+    },
+    {
+      "ref": "D7",
+      "value": "BAT54S ADC clamp",
+      "fp": "SOT23",
+      "x": 83,
+      "y": 115,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "CURRENT1"
+      },
+      "names": {
+        "1": "A1",
+        "2": "K2",
+        "3": "K1_A2"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "BAT54S ADC clamp"
+    },
+    {
+      "ref": "R30",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 79,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "FAULT1_N",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R31",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 67,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC1",
+        "2": "IN1"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL01",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 52,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK1",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK1",
+        "2": "GND"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D11",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 52,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK1",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R32",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 73,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC2",
+        "2": "IN2"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL02",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 68,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK2",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK2",
+        "2": "GND"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D12",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 63,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK2",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R33",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 67,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC3",
+        "2": "IN3"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL03",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 84,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK3",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK3",
+        "2": "GND"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D13",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 84,
+      "y": 111,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK3",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R34",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 73,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC4",
+        "2": "IN4"
+      },
+      "names": {},
+      "group": "04_DRIVER1",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL04",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 100,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK4",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK4",
+        "2": "GND"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D14",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 100,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK4",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "04_DRIVER1",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "U5",
+      "value": "TPS4H160BQPWPRQ1",
+      "fp": "HTSSOP28_EP",
+      "x": 118,
+      "y": 105,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": null,
+        "3": "IN5",
+        "4": "IN6",
+        "5": "IN7",
+        "6": "IN8",
+        "7": "DIAG2_H",
+        "8": "DIAG2_L",
+        "9": "FAULT2_N",
+        "10": "CS2",
+        "11": "CL2",
+        "12": "GND",
+        "13": "DIAG_HIGH2",
+        "14": "DIAG_HIGH2",
+        "15": "LOCK8",
+        "16": "LOCK8",
+        "17": "LOCK7",
+        "18": "LOCK7",
+        "19": null,
+        "20": "LOCK_VS",
+        "21": "LOCK_VS",
+        "22": "LOCK_VS",
+        "23": "LOCK_VS",
+        "24": null,
+        "25": "LOCK6",
+        "26": "LOCK6",
+        "27": "LOCK5",
+        "28": "LOCK5",
+        "29": "GND"
+      },
+      "names": {
+        "1": "GND",
+        "2": "NC",
+        "3": "IN1",
+        "4": "IN2",
+        "5": "IN3",
+        "6": "IN4",
+        "7": "SEH",
+        "8": "SEL",
+        "9": "FAULT_N",
+        "10": "CS",
+        "11": "CL",
+        "12": "GND",
+        "13": "THER",
+        "14": "DIAG_EN",
+        "15": "OUT4",
+        "16": "OUT4",
+        "17": "OUT3",
+        "18": "OUT3",
+        "19": "NC",
+        "20": "VS",
+        "21": "VS",
+        "22": "VS",
+        "23": "VS",
+        "24": "NC",
+        "25": "OUT2",
+        "26": "OUT2",
+        "27": "OUT1",
+        "28": "OUT1",
+        "29": "EP_GND"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "TPS4H160BQPWPRQ1"
+    },
+    {
+      "ref": "R35",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 125,
+      "y": 97,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3",
+        "2": "DIAG_HIGH2"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "1k"
+    },
+    {
+      "ref": "C23",
+      "value": "100n 50V",
+      "fp": "C0805",
+      "x": 125,
+      "y": 102,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "100n 50V"
+    },
+    {
+      "ref": "C24",
+      "value": "10u 35V",
+      "fp": "C1210",
+      "x": 125,
+      "y": 106,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "10u 35V"
+    },
+    {
+      "ref": "R36",
+      "value": "787R 1% 2.54A",
+      "fp": "R0805",
+      "x": 111,
+      "y": 109,
+      "rotation": 0,
+      "pins": {
+        "1": "CL2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "787R 1% 2.54A"
+    },
+    {
+      "ref": "R37",
+      "value": "300R 1%",
+      "fp": "R0805",
+      "x": 111,
+      "y": 113,
+      "rotation": 0,
+      "pins": {
+        "1": "CS2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "300R 1%"
+    },
+    {
+      "ref": "R38",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 111,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "CS2",
+        "2": "CURRENT2"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "10k"
+    },
+    {
+      "ref": "C25",
+      "value": "10n",
+      "fp": "C0805",
+      "x": 109,
+      "y": 121,
+      "rotation": 0,
+      "pins": {
+        "1": "CURRENT2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "10n"
+    },
+    {
+      "ref": "D8",
+      "value": "BAT54S ADC clamp",
+      "fp": "SOT23",
+      "x": 125,
+      "y": 115,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "CURRENT2"
+      },
+      "names": {
+        "1": "A1",
+        "2": "K2",
+        "3": "K1_A2"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "BAT54S ADC clamp"
+    },
+    {
+      "ref": "R39",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 125,
+      "y": 120,
+      "rotation": 0,
+      "pins": {
+        "1": "FAULT2_N",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R40",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 109,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC5",
+        "2": "IN5"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL05",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 116,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK5",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK5",
+        "2": "GND"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D15",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 117,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK5",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R41",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 115,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC6",
+        "2": "IN6"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL06",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 132,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK6",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK6",
+        "2": "GND"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D16",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 132,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK6",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R42",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 109,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC7",
+        "2": "IN7"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL07",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 148,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK7",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK7",
+        "2": "GND"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D17",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 148,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK7",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "R43",
+      "value": "1k",
+      "fp": "R0805",
+      "x": 115,
+      "y": 87,
+      "rotation": 0,
+      "pins": {
+        "1": "DEC8",
+        "2": "IN8"
+      },
+      "names": {},
+      "group": "05_DRIVER2",
+      "mpn": "1k"
+    },
+    {
+      "ref": "JL08",
+      "value": "LOCK + / GND",
+      "fp": "TERM2_5.08",
+      "x": 164,
+      "y": 122,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK8",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LOCK8",
+        "2": "GND"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "LOCK + / GND"
+    },
+    {
+      "ref": "D18",
+      "value": "SS34 flyback",
+      "fp": "SMA",
+      "x": 164,
+      "y": 116,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK8",
+        "2": "GND"
+      },
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "group": "05_DRIVER2",
+      "mpn": "SS34 flyback"
+    },
+    {
+      "ref": "JD01",
+      "value": "DOOR1 dry contact",
+      "fp": "HDR2",
+      "x": 12,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR1_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR1_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR1 dry contact"
+    },
+    {
+      "ref": "R44",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 12,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR1_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R45",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 12,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR1_RAW",
+        "2": "DOOR1"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C26",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 12,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D30",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 17,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR1"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD02",
+      "value": "DOOR2 dry contact",
+      "fp": "HDR2",
+      "x": 33,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR2_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR2_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR2 dry contact"
+    },
+    {
+      "ref": "R46",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 33,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR2_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R47",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 33,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR2_RAW",
+        "2": "DOOR2"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C27",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 33,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D31",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 38,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR2"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD03",
+      "value": "DOOR3 dry contact",
+      "fp": "HDR2",
+      "x": 54,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR3_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR3_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR3 dry contact"
+    },
+    {
+      "ref": "R48",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 54,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR3_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R49",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 54,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR3_RAW",
+        "2": "DOOR3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C28",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 54,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D32",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 59,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD04",
+      "value": "DOOR4 dry contact",
+      "fp": "HDR2",
+      "x": 75,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR4_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR4_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR4 dry contact"
+    },
+    {
+      "ref": "R50",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 75,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR4_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R51",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 75,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR4_RAW",
+        "2": "DOOR4"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C29",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 75,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR4",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D33",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 80,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR4"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD05",
+      "value": "DOOR5 dry contact",
+      "fp": "HDR2",
+      "x": 96,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR5_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR5_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR5 dry contact"
+    },
+    {
+      "ref": "R52",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 96,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR5_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R53",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 96,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR5_RAW",
+        "2": "DOOR5"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C30",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 96,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR5",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D34",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 101,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR5"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD06",
+      "value": "DOOR6 dry contact",
+      "fp": "HDR2",
+      "x": 117,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR6_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR6_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR6 dry contact"
+    },
+    {
+      "ref": "R54",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 117,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR6_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R55",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 117,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR6_RAW",
+        "2": "DOOR6"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C31",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 117,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR6",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D35",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 122,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR6"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD07",
+      "value": "DOOR7 dry contact",
+      "fp": "HDR2",
+      "x": 138,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR7_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR7_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR7 dry contact"
+    },
+    {
+      "ref": "R56",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 138,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR7_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R57",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 138,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR7_RAW",
+        "2": "DOOR7"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C32",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 138,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR7",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D36",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 143,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR7"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JD08",
+      "value": "DOOR8 dry contact",
+      "fp": "HDR2",
+      "x": 159,
+      "y": 10,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR8_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "DOOR8_RAW",
+        "2": "GND"
+      },
+      "group": "06_DOORS",
+      "mpn": "DOOR8 dry contact"
+    },
+    {
+      "ref": "R58",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 159,
+      "y": 15,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR8_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R59",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 159,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR8_RAW",
+        "2": "DOOR8"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C33",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 159,
+      "y": 23,
+      "rotation": 0,
+      "pins": {
+        "1": "DOOR8",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D37",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 164,
+      "y": 19,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "DOOR8"
+      },
+      "names": {},
+      "group": "06_DOORS",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS01",
+      "value": "LATCH1 dry contact",
+      "fp": "HDR2",
+      "x": 12,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH1_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH1_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH1 dry contact"
+    },
+    {
+      "ref": "R60",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 12,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH1_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R61",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 12,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH1_RAW",
+        "2": "LATCH1"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C34",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 12,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH1",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D38",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 17,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH1"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS02",
+      "value": "LATCH2 dry contact",
+      "fp": "HDR2",
+      "x": 33,
+      "y": 31,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH2_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH2_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH2 dry contact"
+    },
+    {
+      "ref": "R62",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 33,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH2_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R63",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 33,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH2_RAW",
+        "2": "LATCH2"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C35",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 33,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH2",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D39",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 38,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH2"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS03",
+      "value": "LATCH3 dry contact",
+      "fp": "HDR2",
+      "x": 54,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH3_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH3_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH3 dry contact"
+    },
+    {
+      "ref": "R64",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 54,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH3_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R65",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 54,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH3_RAW",
+        "2": "LATCH3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C36",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 54,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH3",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D40",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 59,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS04",
+      "value": "LATCH4 dry contact",
+      "fp": "HDR2",
+      "x": 75,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH4_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH4_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH4 dry contact"
+    },
+    {
+      "ref": "R66",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 75,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH4_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R67",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 75,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH4_RAW",
+        "2": "LATCH4"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C37",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 75,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH4",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D41",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 80,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH4"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS05",
+      "value": "LATCH5 dry contact",
+      "fp": "HDR2",
+      "x": 96,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH5_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH5_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH5 dry contact"
+    },
+    {
+      "ref": "R68",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 96,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH5_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R69",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 96,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH5_RAW",
+        "2": "LATCH5"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C38",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 96,
+      "y": 49,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH5",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D42",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 101,
+      "y": 42,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH5"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS06",
+      "value": "LATCH6 dry contact",
+      "fp": "HDR2",
+      "x": 117,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH6_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH6_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH6 dry contact"
+    },
+    {
+      "ref": "R70",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 117,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH6_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R71",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 117,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH6_RAW",
+        "2": "LATCH6"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C39",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 117,
+      "y": 50,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH6",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D43",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 122,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH6"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS07",
+      "value": "LATCH7 dry contact",
+      "fp": "HDR2",
+      "x": 138,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH7_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH7_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH7 dry contact"
+    },
+    {
+      "ref": "R72",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 138,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH7_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R73",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 138,
+      "y": 46,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH7_RAW",
+        "2": "LATCH7"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C40",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 134,
+      "y": 46,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH7",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D44",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 143,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH7"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "JS08",
+      "value": "LATCH8 dry contact",
+      "fp": "HDR2",
+      "x": 159,
+      "y": 34,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH8_RAW",
+        "2": "GND"
+      },
+      "names": {
+        "1": "LATCH8_RAW",
+        "2": "GND"
+      },
+      "group": "07_LATCHES",
+      "mpn": "LATCH8 dry contact"
+    },
+    {
+      "ref": "R74",
+      "value": "10k",
+      "fp": "R0805",
+      "x": 159,
+      "y": 39,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH8_RAW",
+        "2": "+3V3"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "10k"
+    },
+    {
+      "ref": "R75",
+      "value": "4.7k",
+      "fp": "R0805",
+      "x": 159,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH8_RAW",
+        "2": "LATCH8"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "4.7k"
+    },
+    {
+      "ref": "C41",
+      "value": "100n",
+      "fp": "C0805",
+      "x": 159,
+      "y": 47,
+      "rotation": 0,
+      "pins": {
+        "1": "LATCH8",
+        "2": "GND"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "100n"
+    },
+    {
+      "ref": "D45",
+      "value": "BAT54S input clamp",
+      "fp": "SOT23",
+      "x": 164,
+      "y": 43,
+      "rotation": 0,
+      "pins": {
+        "1": "GND",
+        "2": "+3V3",
+        "3": "LATCH8"
+      },
+      "names": {},
+      "group": "07_LATCHES",
+      "mpn": "BAT54S input clamp"
+    },
+    {
+      "ref": "TP1",
+      "value": "GND",
+      "fp": "TP_SMD",
+      "x": 6,
+      "y": 69,
+      "rotation": 0,
+      "pins": {
+        "1": "GND"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "GND"
+    },
+    {
+      "ref": "TP2",
+      "value": "+3V3",
+      "fp": "TP_SMD",
+      "x": 30,
+      "y": 69,
+      "rotation": 0,
+      "pins": {
+        "1": "+3V3"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "+3V3"
+    },
+    {
+      "ref": "TP3",
+      "value": "CTRL_12",
+      "fp": "TP_SMD",
+      "x": 6,
+      "y": 75,
+      "rotation": 0,
+      "pins": {
+        "1": "CTRL_12"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "CTRL_12"
+    },
+    {
+      "ref": "TP4",
+      "value": "LOCK_VS",
+      "fp": "TP_SMD",
+      "x": 65,
+      "y": 80,
+      "rotation": 0,
+      "pins": {
+        "1": "LOCK_VS"
+      },
+      "names": {},
+      "group": "01_POWER",
+      "mpn": "LOCK_VS"
+    },
+    {
+      "ref": "TP5",
+      "value": "ACTUATE",
+      "fp": "TP_SMD",
+      "x": 143,
+      "y": 91,
+      "rotation": 0,
+      "pins": {
+        "1": "ACTUATE"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "ACTUATE"
+    },
+    {
+      "ref": "TP6",
+      "value": "SAFE_GRANT",
+      "fp": "TP_SMD",
+      "x": 143,
+      "y": 95,
+      "rotation": 0,
+      "pins": {
+        "1": "SAFE_GRANT"
+      },
+      "names": {},
+      "group": "03_INTERLOCK",
+      "mpn": "SAFE_GRANT"
+    }
+  ],
+  "nets": {
+    "+3V3": [
+      [
+        "U2",
+        "3"
+      ],
+      [
+        "C2",
+        "1"
+      ],
+      [
+        "C3",
+        "1"
+      ],
+      [
+        "D50",
+        "2"
+      ],
+      [
+        "D51",
+        "2"
+      ],
+      [
+        "U1",
+        "6"
+      ],
+      [
+        "U1",
+        "7"
+      ],
+      [
+        "U1",
+        "8"
+      ],
+      [
+        "C8",
+        "1"
+      ],
+      [
+        "C9",
+        "1"
+      ],
+      [
+        "C10",
+        "1"
+      ],
+      [
+        "R8",
+        "2"
+      ],
+      [
+        "J4",
+        "1"
+      ],
+      [
+        "R9",
+        "2"
+      ],
+      [
+        "R10",
+        "2"
+      ],
+      [
+        "U3",
+        "8"
+      ],
+      [
+        "C12",
+        "1"
+      ],
+      [
+        "U10",
+        "14"
+      ],
+      [
+        "C14",
+        "1"
+      ],
+      [
+        "U9",
+        "5"
+      ],
+      [
+        "U9",
+        "6"
+      ],
+      [
+        "R17",
+        "2"
+      ],
+      [
+        "C15",
+        "1"
+      ],
+      [
+        "U8",
+        "14"
+      ],
+      [
+        "U7",
+        "2"
+      ],
+      [
+        "U7",
+        "7"
+      ],
+      [
+        "U7",
+        "8"
+      ],
+      [
+        "U6",
+        "5"
+      ],
+      [
+        "R19",
+        "1"
+      ],
+      [
+        "C16",
+        "1"
+      ],
+      [
+        "C17",
+        "1"
+      ],
+      [
+        "C18",
+        "1"
+      ],
+      [
+        "U11",
+        "16"
+      ],
+      [
+        "C19",
+        "1"
+      ],
+      [
+        "R26",
+        "1"
+      ],
+      [
+        "D7",
+        "2"
+      ],
+      [
+        "R30",
+        "2"
+      ],
+      [
+        "R35",
+        "1"
+      ],
+      [
+        "D8",
+        "2"
+      ],
+      [
+        "R39",
+        "2"
+      ],
+      [
+        "R44",
+        "2"
+      ],
+      [
+        "D30",
+        "2"
+      ],
+      [
+        "R46",
+        "2"
+      ],
+      [
+        "D31",
+        "2"
+      ],
+      [
+        "R48",
+        "2"
+      ],
+      [
+        "D32",
+        "2"
+      ],
+      [
+        "R50",
+        "2"
+      ],
+      [
+        "D33",
+        "2"
+      ],
+      [
+        "R52",
+        "2"
+      ],
+      [
+        "D34",
+        "2"
+      ],
+      [
+        "R54",
+        "2"
+      ],
+      [
+        "D35",
+        "2"
+      ],
+      [
+        "R56",
+        "2"
+      ],
+      [
+        "D36",
+        "2"
+      ],
+      [
+        "R58",
+        "2"
+      ],
+      [
+        "D37",
+        "2"
+      ],
+      [
+        "R60",
+        "2"
+      ],
+      [
+        "D38",
+        "2"
+      ],
+      [
+        "R62",
+        "2"
+      ],
+      [
+        "D39",
+        "2"
+      ],
+      [
+        "R64",
+        "2"
+      ],
+      [
+        "D40",
+        "2"
+      ],
+      [
+        "R66",
+        "2"
+      ],
+      [
+        "D41",
+        "2"
+      ],
+      [
+        "R68",
+        "2"
+      ],
+      [
+        "D42",
+        "2"
+      ],
+      [
+        "R70",
+        "2"
+      ],
+      [
+        "D43",
+        "2"
+      ],
+      [
+        "R72",
+        "2"
+      ],
+      [
+        "D44",
+        "2"
+      ],
+      [
+        "R74",
+        "2"
+      ],
+      [
+        "D45",
+        "2"
+      ],
+      [
+        "TP2",
+        "1"
+      ]
+    ],
+    "ACTUATE": [
+      [
+        "Q2",
+        "1"
+      ],
+      [
+        "R3",
+        "1"
+      ],
+      [
+        "U1",
+        "24"
+      ],
+      [
+        "U8",
+        "8"
+      ],
+      [
+        "U11",
+        "6"
+      ],
+      [
+        "TP5",
+        "1"
+      ]
+    ],
+    "BUS_A": [
+      [
+        "U3",
+        "6"
+      ],
+      [
+        "J2",
+        "1"
+      ],
+      [
+        "J3",
+        "1"
+      ],
+      [
+        "R14",
+        "1"
+      ],
+      [
+        "D1",
+        "1"
+      ]
+    ],
+    "BUS_B": [
+      [
+        "U3",
+        "7"
+      ],
+      [
+        "J2",
+        "2"
+      ],
+      [
+        "J3",
+        "2"
+      ],
+      [
+        "JP1",
+        "2"
+      ],
+      [
+        "D1",
+        "2"
+      ]
+    ],
+    "CL1": [
+      [
+        "U4",
+        "11"
+      ],
+      [
+        "R27",
+        "1"
+      ]
+    ],
+    "CL2": [
+      [
+        "U5",
+        "11"
+      ],
+      [
+        "R36",
+        "1"
+      ]
+    ],
+    "CS1": [
+      [
+        "U4",
+        "10"
+      ],
+      [
+        "R28",
+        "1"
+      ],
+      [
+        "R29",
+        "1"
+      ]
+    ],
+    "CS2": [
+      [
+        "U5",
+        "10"
+      ],
+      [
+        "R37",
+        "1"
+      ],
+      [
+        "R38",
+        "1"
+      ]
+    ],
+    "CTRL_12": [
+      [
+        "D2",
+        "1"
+      ],
+      [
+        "U2",
+        "1"
+      ],
+      [
+        "C1",
+        "1"
+      ],
+      [
+        "TP3",
+        "1"
+      ]
+    ],
+    "CTRL_FUSED": [
+      [
+        "F1",
+        "2"
+      ],
+      [
+        "D2",
+        "2"
+      ]
+    ],
+    "CTRL_RAW": [
+      [
+        "J1",
+        "1"
+      ],
+      [
+        "F1",
+        "1"
+      ]
+    ],
+    "CURRENT1": [
+      [
+        "U1",
+        "17"
+      ],
+      [
+        "R29",
+        "2"
+      ],
+      [
+        "C22",
+        "1"
+      ],
+      [
+        "D7",
+        "3"
+      ]
+    ],
+    "CURRENT2": [
+      [
+        "U1",
+        "18"
+      ],
+      [
+        "R38",
+        "2"
+      ],
+      [
+        "C25",
+        "1"
+      ],
+      [
+        "D8",
+        "3"
+      ]
+    ],
+    "DEC1": [
+      [
+        "U11",
+        "15"
+      ],
+      [
+        "R31",
+        "1"
+      ]
+    ],
+    "DEC2": [
+      [
+        "U11",
+        "14"
+      ],
+      [
+        "R32",
+        "1"
+      ]
+    ],
+    "DEC3": [
+      [
+        "U11",
+        "13"
+      ],
+      [
+        "R33",
+        "1"
+      ]
+    ],
+    "DEC4": [
+      [
+        "U11",
+        "12"
+      ],
+      [
+        "R34",
+        "1"
+      ]
+    ],
+    "DEC5": [
+      [
+        "U11",
+        "11"
+      ],
+      [
+        "R40",
+        "1"
+      ]
+    ],
+    "DEC6": [
+      [
+        "U11",
+        "10"
+      ],
+      [
+        "R41",
+        "1"
+      ]
+    ],
+    "DEC7": [
+      [
+        "U11",
+        "9"
+      ],
+      [
+        "R42",
+        "1"
+      ]
+    ],
+    "DEC8": [
+      [
+        "U11",
+        "7"
+      ],
+      [
+        "R43",
+        "1"
+      ]
+    ],
+    "DIAG1_H": [
+      [
+        "U1",
+        "63"
+      ],
+      [
+        "U4",
+        "7"
+      ]
+    ],
+    "DIAG1_L": [
+      [
+        "U1",
+        "62"
+      ],
+      [
+        "U4",
+        "8"
+      ]
+    ],
+    "DIAG2_H": [
+      [
+        "U1",
+        "31"
+      ],
+      [
+        "U5",
+        "7"
+      ]
+    ],
+    "DIAG2_L": [
+      [
+        "U1",
+        "30"
+      ],
+      [
+        "U5",
+        "8"
+      ]
+    ],
+    "DIAG_HIGH1": [
+      [
+        "U4",
+        "13"
+      ],
+      [
+        "U4",
+        "14"
+      ],
+      [
+        "R26",
+        "2"
+      ]
+    ],
+    "DIAG_HIGH2": [
+      [
+        "U5",
+        "13"
+      ],
+      [
+        "U5",
+        "14"
+      ],
+      [
+        "R35",
+        "2"
+      ]
+    ],
+    "DOOR1": [
+      [
+        "U1",
+        "38"
+      ],
+      [
+        "R45",
+        "2"
+      ],
+      [
+        "C26",
+        "1"
+      ],
+      [
+        "D30",
+        "3"
+      ]
+    ],
+    "DOOR1_RAW": [
+      [
+        "JD01",
+        "1"
+      ],
+      [
+        "R44",
+        "1"
+      ],
+      [
+        "R45",
+        "1"
+      ]
+    ],
+    "DOOR2": [
+      [
+        "U1",
+        "39"
+      ],
+      [
+        "R47",
+        "2"
+      ],
+      [
+        "C27",
+        "1"
+      ],
+      [
+        "D31",
+        "3"
+      ]
+    ],
+    "DOOR2_RAW": [
+      [
+        "JD02",
+        "1"
+      ],
+      [
+        "R46",
+        "1"
+      ],
+      [
+        "R47",
+        "1"
+      ]
+    ],
+    "DOOR3": [
+      [
+        "U1",
+        "48"
+      ],
+      [
+        "R49",
+        "2"
+      ],
+      [
+        "C28",
+        "1"
+      ],
+      [
+        "D32",
+        "3"
+      ]
+    ],
+    "DOOR3_RAW": [
+      [
+        "JD03",
+        "1"
+      ],
+      [
+        "R48",
+        "1"
+      ],
+      [
+        "R49",
+        "1"
+      ]
+    ],
+    "DOOR4": [
+      [
+        "U1",
+        "49"
+      ],
+      [
+        "R51",
+        "2"
+      ],
+      [
+        "C29",
+        "1"
+      ],
+      [
+        "D33",
+        "3"
+      ]
+    ],
+    "DOOR4_RAW": [
+      [
+        "JD04",
+        "1"
+      ],
+      [
+        "R50",
+        "1"
+      ],
+      [
+        "R51",
+        "1"
+      ]
+    ],
+    "DOOR5": [
+      [
+        "U1",
+        "64"
+      ],
+      [
+        "R53",
+        "2"
+      ],
+      [
+        "C30",
+        "1"
+      ],
+      [
+        "D34",
+        "3"
+      ]
+    ],
+    "DOOR5_RAW": [
+      [
+        "JD05",
+        "1"
+      ],
+      [
+        "R52",
+        "1"
+      ],
+      [
+        "R53",
+        "1"
+      ]
+    ],
+    "DOOR6": [
+      [
+        "U1",
+        "1"
+      ],
+      [
+        "R55",
+        "2"
+      ],
+      [
+        "C31",
+        "1"
+      ],
+      [
+        "D35",
+        "3"
+      ]
+    ],
+    "DOOR6_RAW": [
+      [
+        "JD06",
+        "1"
+      ],
+      [
+        "R54",
+        "1"
+      ],
+      [
+        "R55",
+        "1"
+      ]
+    ],
+    "DOOR7": [
+      [
+        "U1",
+        "2"
+      ],
+      [
+        "R57",
+        "2"
+      ],
+      [
+        "C32",
+        "1"
+      ],
+      [
+        "D36",
+        "3"
+      ]
+    ],
+    "DOOR7_RAW": [
+      [
+        "JD07",
+        "1"
+      ],
+      [
+        "R56",
+        "1"
+      ],
+      [
+        "R57",
+        "1"
+      ]
+    ],
+    "DOOR8": [
+      [
+        "U1",
+        "50"
+      ],
+      [
+        "R59",
+        "2"
+      ],
+      [
+        "C33",
+        "1"
+      ],
+      [
+        "D37",
+        "3"
+      ]
+    ],
+    "DOOR8_RAW": [
+      [
+        "JD08",
+        "1"
+      ],
+      [
+        "R58",
+        "1"
+      ],
+      [
+        "R59",
+        "1"
+      ]
+    ],
+    "FAULT1_N": [
+      [
+        "U1",
+        "20"
+      ],
+      [
+        "U4",
+        "9"
+      ],
+      [
+        "R30",
+        "1"
+      ]
+    ],
+    "FAULT2_N": [
+      [
+        "U1",
+        "21"
+      ],
+      [
+        "U5",
+        "9"
+      ],
+      [
+        "R39",
+        "1"
+      ]
+    ],
+    "GATE_SINK": [
+      [
+        "R2",
+        "2"
+      ],
+      [
+        "Q2",
+        "3"
+      ]
+    ],
+    "GND": [
+      [
+        "J1",
+        "2"
+      ],
+      [
+        "D4",
+        "2"
+      ],
+      [
+        "U2",
+        "2"
+      ],
+      [
+        "C1",
+        "2"
+      ],
+      [
+        "C2",
+        "2"
+      ],
+      [
+        "C3",
+        "2"
+      ],
+      [
+        "C4",
+        "2"
+      ],
+      [
+        "C5",
+        "2"
+      ],
+      [
+        "Q2",
+        "2"
+      ],
+      [
+        "R3",
+        "2"
+      ],
+      [
+        "R5",
+        "2"
+      ],
+      [
+        "C6",
+        "2"
+      ],
+      [
+        "D50",
+        "1"
+      ],
+      [
+        "D51",
+        "1"
+      ],
+      [
+        "R7",
+        "2"
+      ],
+      [
+        "C7",
+        "2"
+      ],
+      [
+        "U1",
+        "9"
+      ],
+      [
+        "C8",
+        "2"
+      ],
+      [
+        "C9",
+        "2"
+      ],
+      [
+        "C10",
+        "2"
+      ],
+      [
+        "C11",
+        "2"
+      ],
+      [
+        "SW1",
+        "2"
+      ],
+      [
+        "J4",
+        "4"
+      ],
+      [
+        "SW2",
+        "2"
+      ],
+      [
+        "SW3",
+        "2"
+      ],
+      [
+        "D6",
+        "1"
+      ],
+      [
+        "R12",
+        "2"
+      ],
+      [
+        "U3",
+        "5"
+      ],
+      [
+        "C12",
+        "2"
+      ],
+      [
+        "R13",
+        "2"
+      ],
+      [
+        "J2",
+        "3"
+      ],
+      [
+        "J3",
+        "3"
+      ],
+      [
+        "D1",
+        "3"
+      ],
+      [
+        "J5",
+        "2"
+      ],
+      [
+        "R16",
+        "2"
+      ],
+      [
+        "C13",
+        "2"
+      ],
+      [
+        "U10",
+        "5"
+      ],
+      [
+        "U10",
+        "7"
+      ],
+      [
+        "U10",
+        "9"
+      ],
+      [
+        "U10",
+        "11"
+      ],
+      [
+        "U10",
+        "13"
+      ],
+      [
+        "C14",
+        "2"
+      ],
+      [
+        "U9",
+        "2"
+      ],
+      [
+        "C15",
+        "2"
+      ],
+      [
+        "U8",
+        "7"
+      ],
+      [
+        "U8",
+        "12"
+      ],
+      [
+        "U8",
+        "13"
+      ],
+      [
+        "U7",
+        "4"
+      ],
+      [
+        "U6",
+        "2"
+      ],
+      [
+        "R18",
+        "2"
+      ],
+      [
+        "R20",
+        "2"
+      ],
+      [
+        "R21",
+        "2"
+      ],
+      [
+        "R22",
+        "2"
+      ],
+      [
+        "C16",
+        "2"
+      ],
+      [
+        "C17",
+        "2"
+      ],
+      [
+        "C18",
+        "2"
+      ],
+      [
+        "U11",
+        "4"
+      ],
+      [
+        "U11",
+        "5"
+      ],
+      [
+        "U11",
+        "8"
+      ],
+      [
+        "C19",
+        "2"
+      ],
+      [
+        "R23",
+        "2"
+      ],
+      [
+        "R24",
+        "2"
+      ],
+      [
+        "R25",
+        "2"
+      ],
+      [
+        "U4",
+        "1"
+      ],
+      [
+        "U4",
+        "12"
+      ],
+      [
+        "U4",
+        "29"
+      ],
+      [
+        "C20",
+        "2"
+      ],
+      [
+        "C21",
+        "2"
+      ],
+      [
+        "R27",
+        "2"
+      ],
+      [
+        "R28",
+        "2"
+      ],
+      [
+        "C22",
+        "2"
+      ],
+      [
+        "D7",
+        "1"
+      ],
+      [
+        "JL01",
+        "2"
+      ],
+      [
+        "D11",
+        "2"
+      ],
+      [
+        "JL02",
+        "2"
+      ],
+      [
+        "D12",
+        "2"
+      ],
+      [
+        "JL03",
+        "2"
+      ],
+      [
+        "D13",
+        "2"
+      ],
+      [
+        "JL04",
+        "2"
+      ],
+      [
+        "D14",
+        "2"
+      ],
+      [
+        "U5",
+        "1"
+      ],
+      [
+        "U5",
+        "12"
+      ],
+      [
+        "U5",
+        "29"
+      ],
+      [
+        "C23",
+        "2"
+      ],
+      [
+        "C24",
+        "2"
+      ],
+      [
+        "R36",
+        "2"
+      ],
+      [
+        "R37",
+        "2"
+      ],
+      [
+        "C25",
+        "2"
+      ],
+      [
+        "D8",
+        "1"
+      ],
+      [
+        "JL05",
+        "2"
+      ],
+      [
+        "D15",
+        "2"
+      ],
+      [
+        "JL06",
+        "2"
+      ],
+      [
+        "D16",
+        "2"
+      ],
+      [
+        "JL07",
+        "2"
+      ],
+      [
+        "D17",
+        "2"
+      ],
+      [
+        "JL08",
+        "2"
+      ],
+      [
+        "D18",
+        "2"
+      ],
+      [
+        "JD01",
+        "2"
+      ],
+      [
+        "C26",
+        "2"
+      ],
+      [
+        "D30",
+        "1"
+      ],
+      [
+        "JD02",
+        "2"
+      ],
+      [
+        "C27",
+        "2"
+      ],
+      [
+        "D31",
+        "1"
+      ],
+      [
+        "JD03",
+        "2"
+      ],
+      [
+        "C28",
+        "2"
+      ],
+      [
+        "D32",
+        "1"
+      ],
+      [
+        "JD04",
+        "2"
+      ],
+      [
+        "C29",
+        "2"
+      ],
+      [
+        "D33",
+        "1"
+      ],
+      [
+        "JD05",
+        "2"
+      ],
+      [
+        "C30",
+        "2"
+      ],
+      [
+        "D34",
+        "1"
+      ],
+      [
+        "JD06",
+        "2"
+      ],
+      [
+        "C31",
+        "2"
+      ],
+      [
+        "D35",
+        "1"
+      ],
+      [
+        "JD07",
+        "2"
+      ],
+      [
+        "C32",
+        "2"
+      ],
+      [
+        "D36",
+        "1"
+      ],
+      [
+        "JD08",
+        "2"
+      ],
+      [
+        "C33",
+        "2"
+      ],
+      [
+        "D37",
+        "1"
+      ],
+      [
+        "JS01",
+        "2"
+      ],
+      [
+        "C34",
+        "2"
+      ],
+      [
+        "D38",
+        "1"
+      ],
+      [
+        "JS02",
+        "2"
+      ],
+      [
+        "C35",
+        "2"
+      ],
+      [
+        "D39",
+        "1"
+      ],
+      [
+        "JS03",
+        "2"
+      ],
+      [
+        "C36",
+        "2"
+      ],
+      [
+        "D40",
+        "1"
+      ],
+      [
+        "JS04",
+        "2"
+      ],
+      [
+        "C37",
+        "2"
+      ],
+      [
+        "D41",
+        "1"
+      ],
+      [
+        "JS05",
+        "2"
+      ],
+      [
+        "C38",
+        "2"
+      ],
+      [
+        "D42",
+        "1"
+      ],
+      [
+        "JS06",
+        "2"
+      ],
+      [
+        "C39",
+        "2"
+      ],
+      [
+        "D43",
+        "1"
+      ],
+      [
+        "JS07",
+        "2"
+      ],
+      [
+        "C40",
+        "2"
+      ],
+      [
+        "D44",
+        "1"
+      ],
+      [
+        "JS08",
+        "2"
+      ],
+      [
+        "C41",
+        "2"
+      ],
+      [
+        "D45",
+        "1"
+      ],
+      [
+        "TP1",
+        "1"
+      ]
+    ],
+    "GRANT": [
+      [
+        "U10",
+        "4"
+      ],
+      [
+        "U8",
+        "1"
+      ]
+    ],
+    "GRANT_EXT": [
+      [
+        "J5",
+        "1"
+      ],
+      [
+        "R15",
+        "1"
+      ]
+    ],
+    "GRANT_FILTER": [
+      [
+        "R15",
+        "2"
+      ],
+      [
+        "R16",
+        "1"
+      ],
+      [
+        "C13",
+        "1"
+      ],
+      [
+        "U10",
+        "1"
+      ]
+    ],
+    "GRANT_INV": [
+      [
+        "U10",
+        "2"
+      ],
+      [
+        "U10",
+        "3"
+      ]
+    ],
+    "HEARTBEAT": [
+      [
+        "U1",
+        "15"
+      ],
+      [
+        "R11",
+        "1"
+      ]
+    ],
+    "ID0": [
+      [
+        "U1",
+        "13"
+      ],
+      [
+        "SW2",
+        "1"
+      ],
+      [
+        "R9",
+        "1"
+      ]
+    ],
+    "ID1": [
+      [
+        "U1",
+        "14"
+      ],
+      [
+        "SW3",
+        "1"
+      ],
+      [
+        "R10",
+        "1"
+      ]
+    ],
+    "IN1": [
+      [
+        "U4",
+        "3"
+      ],
+      [
+        "R31",
+        "2"
+      ]
+    ],
+    "IN2": [
+      [
+        "U4",
+        "4"
+      ],
+      [
+        "R32",
+        "2"
+      ]
+    ],
+    "IN3": [
+      [
+        "U4",
+        "5"
+      ],
+      [
+        "R33",
+        "2"
+      ]
+    ],
+    "IN4": [
+      [
+        "U4",
+        "6"
+      ],
+      [
+        "R34",
+        "2"
+      ]
+    ],
+    "IN5": [
+      [
+        "U5",
+        "3"
+      ],
+      [
+        "R40",
+        "2"
+      ]
+    ],
+    "IN6": [
+      [
+        "U5",
+        "4"
+      ],
+      [
+        "R41",
+        "2"
+      ]
+    ],
+    "IN7": [
+      [
+        "U5",
+        "5"
+      ],
+      [
+        "R42",
+        "2"
+      ]
+    ],
+    "IN8": [
+      [
+        "U5",
+        "6"
+      ],
+      [
+        "R43",
+        "2"
+      ]
+    ],
+    "LATCH1": [
+      [
+        "U1",
+        "51"
+      ],
+      [
+        "R61",
+        "2"
+      ],
+      [
+        "C34",
+        "1"
+      ],
+      [
+        "D38",
+        "3"
+      ]
+    ],
+    "LATCH1_RAW": [
+      [
+        "JS01",
+        "1"
+      ],
+      [
+        "R60",
+        "1"
+      ],
+      [
+        "R61",
+        "1"
+      ]
+    ],
+    "LATCH2": [
+      [
+        "U1",
+        "52"
+      ],
+      [
+        "R63",
+        "2"
+      ],
+      [
+        "C35",
+        "1"
+      ],
+      [
+        "D39",
+        "3"
+      ]
+    ],
+    "LATCH2_RAW": [
+      [
+        "JS02",
+        "1"
+      ],
+      [
+        "R62",
+        "1"
+      ],
+      [
+        "R63",
+        "1"
+      ]
+    ],
+    "LATCH3": [
+      [
+        "U1",
+        "53"
+      ],
+      [
+        "R65",
+        "2"
+      ],
+      [
+        "C36",
+        "1"
+      ],
+      [
+        "D40",
+        "3"
+      ]
+    ],
+    "LATCH3_RAW": [
+      [
+        "JS03",
+        "1"
+      ],
+      [
+        "R64",
+        "1"
+      ],
+      [
+        "R65",
+        "1"
+      ]
+    ],
+    "LATCH4": [
+      [
+        "U1",
+        "54"
+      ],
+      [
+        "R67",
+        "2"
+      ],
+      [
+        "C37",
+        "1"
+      ],
+      [
+        "D41",
+        "3"
+      ]
+    ],
+    "LATCH4_RAW": [
+      [
+        "JS04",
+        "1"
+      ],
+      [
+        "R66",
+        "1"
+      ],
+      [
+        "R67",
+        "1"
+      ]
+    ],
+    "LATCH5": [
+      [
+        "U1",
+        "55"
+      ],
+      [
+        "R69",
+        "2"
+      ],
+      [
+        "C38",
+        "1"
+      ],
+      [
+        "D42",
+        "3"
+      ]
+    ],
+    "LATCH5_RAW": [
+      [
+        "JS05",
+        "1"
+      ],
+      [
+        "R68",
+        "1"
+      ],
+      [
+        "R69",
+        "1"
+      ]
+    ],
+    "LATCH6": [
+      [
+        "U1",
+        "56"
+      ],
+      [
+        "R71",
+        "2"
+      ],
+      [
+        "C39",
+        "1"
+      ],
+      [
+        "D43",
+        "3"
+      ]
+    ],
+    "LATCH6_RAW": [
+      [
+        "JS06",
+        "1"
+      ],
+      [
+        "R70",
+        "1"
+      ],
+      [
+        "R71",
+        "1"
+      ]
+    ],
+    "LATCH7": [
+      [
+        "U1",
+        "40"
+      ],
+      [
+        "R73",
+        "2"
+      ],
+      [
+        "C40",
+        "1"
+      ],
+      [
+        "D44",
+        "3"
+      ]
+    ],
+    "LATCH7_RAW": [
+      [
+        "JS07",
+        "1"
+      ],
+      [
+        "R72",
+        "1"
+      ],
+      [
+        "R73",
+        "1"
+      ]
+    ],
+    "LATCH8": [
+      [
+        "U1",
+        "41"
+      ],
+      [
+        "R75",
+        "2"
+      ],
+      [
+        "C41",
+        "1"
+      ],
+      [
+        "D45",
+        "3"
+      ]
+    ],
+    "LATCH8_RAW": [
+      [
+        "JS08",
+        "1"
+      ],
+      [
+        "R74",
+        "1"
+      ],
+      [
+        "R75",
+        "1"
+      ]
+    ],
+    "LED_A": [
+      [
+        "D6",
+        "2"
+      ],
+      [
+        "R11",
+        "2"
+      ]
+    ],
+    "LOCK1": [
+      [
+        "U4",
+        "27"
+      ],
+      [
+        "U4",
+        "28"
+      ],
+      [
+        "JL01",
+        "1"
+      ],
+      [
+        "D11",
+        "1"
+      ]
+    ],
+    "LOCK2": [
+      [
+        "U4",
+        "25"
+      ],
+      [
+        "U4",
+        "26"
+      ],
+      [
+        "JL02",
+        "1"
+      ],
+      [
+        "D12",
+        "1"
+      ]
+    ],
+    "LOCK3": [
+      [
+        "U4",
+        "17"
+      ],
+      [
+        "U4",
+        "18"
+      ],
+      [
+        "JL03",
+        "1"
+      ],
+      [
+        "D13",
+        "1"
+      ]
+    ],
+    "LOCK4": [
+      [
+        "U4",
+        "15"
+      ],
+      [
+        "U4",
+        "16"
+      ],
+      [
+        "JL04",
+        "1"
+      ],
+      [
+        "D14",
+        "1"
+      ]
+    ],
+    "LOCK5": [
+      [
+        "U5",
+        "27"
+      ],
+      [
+        "U5",
+        "28"
+      ],
+      [
+        "JL05",
+        "1"
+      ],
+      [
+        "D15",
+        "1"
+      ]
+    ],
+    "LOCK6": [
+      [
+        "U5",
+        "25"
+      ],
+      [
+        "U5",
+        "26"
+      ],
+      [
+        "JL06",
+        "1"
+      ],
+      [
+        "D16",
+        "1"
+      ]
+    ],
+    "LOCK7": [
+      [
+        "U5",
+        "17"
+      ],
+      [
+        "U5",
+        "18"
+      ],
+      [
+        "JL07",
+        "1"
+      ],
+      [
+        "D17",
+        "1"
+      ]
+    ],
+    "LOCK8": [
+      [
+        "U5",
+        "15"
+      ],
+      [
+        "U5",
+        "16"
+      ],
+      [
+        "JL08",
+        "1"
+      ],
+      [
+        "D18",
+        "1"
+      ]
+    ],
+    "LOCK_12": [
+      [
+        "D3",
+        "1"
+      ],
+      [
+        "D4",
+        "1"
+      ],
+      [
+        "C4",
+        "1"
+      ],
+      [
+        "C5",
+        "1"
+      ],
+      [
+        "Q1",
+        "1"
+      ],
+      [
+        "Q1",
+        "2"
+      ],
+      [
+        "Q1",
+        "3"
+      ],
+      [
+        "R1",
+        "2"
+      ],
+      [
+        "D5",
+        "1"
+      ],
+      [
+        "R4",
+        "1"
+      ]
+    ],
+    "LOCK_FUSED": [
+      [
+        "F2",
+        "2"
+      ],
+      [
+        "D3",
+        "2"
+      ]
+    ],
+    "LOCK_RAW": [
+      [
+        "J1",
+        "3"
+      ],
+      [
+        "F2",
+        "1"
+      ]
+    ],
+    "LOCK_VS": [
+      [
+        "Q1",
+        "5"
+      ],
+      [
+        "Q1",
+        "6"
+      ],
+      [
+        "Q1",
+        "7"
+      ],
+      [
+        "Q1",
+        "8"
+      ],
+      [
+        "R6",
+        "1"
+      ],
+      [
+        "U4",
+        "20"
+      ],
+      [
+        "U4",
+        "21"
+      ],
+      [
+        "U4",
+        "22"
+      ],
+      [
+        "U4",
+        "23"
+      ],
+      [
+        "C20",
+        "1"
+      ],
+      [
+        "C21",
+        "1"
+      ],
+      [
+        "U5",
+        "20"
+      ],
+      [
+        "U5",
+        "21"
+      ],
+      [
+        "U5",
+        "22"
+      ],
+      [
+        "U5",
+        "23"
+      ],
+      [
+        "C23",
+        "1"
+      ],
+      [
+        "C24",
+        "1"
+      ],
+      [
+        "TP4",
+        "1"
+      ]
+    ],
+    "MR_N": [
+      [
+        "U9",
+        "3"
+      ],
+      [
+        "R17",
+        "1"
+      ]
+    ],
+    "ONCE_Q": [
+      [
+        "U7",
+        "5"
+      ],
+      [
+        "U6",
+        "1"
+      ]
+    ],
+    "POWER_GATE": [
+      [
+        "Q1",
+        "4"
+      ],
+      [
+        "R1",
+        "1"
+      ],
+      [
+        "R2",
+        "1"
+      ],
+      [
+        "D5",
+        "2"
+      ]
+    ],
+    "PULSE_TRIG": [
+      [
+        "U1",
+        "22"
+      ],
+      [
+        "U7",
+        "1"
+      ],
+      [
+        "R21",
+        "1"
+      ]
+    ],
+    "REQUEST_HOLD": [
+      [
+        "U1",
+        "57"
+      ],
+      [
+        "U8",
+        "10"
+      ],
+      [
+        "R22",
+        "1"
+      ]
+    ],
+    "RESET_N": [
+      [
+        "U1",
+        "12"
+      ],
+      [
+        "R8",
+        "1"
+      ],
+      [
+        "C11",
+        "1"
+      ],
+      [
+        "SW1",
+        "1"
+      ],
+      [
+        "J4",
+        "5"
+      ],
+      [
+        "U9",
+        "1"
+      ],
+      [
+        "U8",
+        "2"
+      ]
+    ],
+    "RS_DIR": [
+      [
+        "U1",
+        "36"
+      ],
+      [
+        "U3",
+        "2"
+      ],
+      [
+        "U3",
+        "3"
+      ],
+      [
+        "R13",
+        "1"
+      ]
+    ],
+    "SAFE_GRANT": [
+      [
+        "U1",
+        "23"
+      ],
+      [
+        "U8",
+        "3"
+      ],
+      [
+        "U8",
+        "4"
+      ],
+      [
+        "U7",
+        "6"
+      ],
+      [
+        "TP6",
+        "1"
+      ]
+    ],
+    "SEL0": [
+      [
+        "U1",
+        "27"
+      ],
+      [
+        "U11",
+        "1"
+      ],
+      [
+        "R23",
+        "1"
+      ]
+    ],
+    "SEL1": [
+      [
+        "U1",
+        "28"
+      ],
+      [
+        "U11",
+        "2"
+      ],
+      [
+        "R24",
+        "1"
+      ]
+    ],
+    "SEL2": [
+      [
+        "U1",
+        "29"
+      ],
+      [
+        "U11",
+        "3"
+      ],
+      [
+        "R25",
+        "1"
+      ]
+    ],
+    "SWCLK": [
+      [
+        "U1",
+        "46"
+      ],
+      [
+        "J4",
+        "3"
+      ],
+      [
+        "R12",
+        "1"
+      ]
+    ],
+    "SWDIO": [
+      [
+        "U1",
+        "45"
+      ],
+      [
+        "J4",
+        "2"
+      ]
+    ],
+    "TERM_B": [
+      [
+        "R14",
+        "2"
+      ],
+      [
+        "JP1",
+        "1"
+      ]
+    ],
+    "TIMEOUT_Q": [
+      [
+        "U8",
+        "5"
+      ],
+      [
+        "U6",
+        "6"
+      ]
+    ],
+    "TIMER_DIV": [
+      [
+        "U6",
+        "4"
+      ],
+      [
+        "R19",
+        "2"
+      ],
+      [
+        "R20",
+        "1"
+      ]
+    ],
+    "TIMER_SET": [
+      [
+        "U6",
+        "3"
+      ],
+      [
+        "R18",
+        "1"
+      ]
+    ],
+    "UART_RX": [
+      [
+        "U1",
+        "42"
+      ],
+      [
+        "U3",
+        "1"
+      ]
+    ],
+    "UART_TX": [
+      [
+        "U1",
+        "37"
+      ],
+      [
+        "U3",
+        "4"
+      ]
+    ],
+    "VIN_ADC": [
+      [
+        "R4",
+        "2"
+      ],
+      [
+        "R5",
+        "1"
+      ],
+      [
+        "C6",
+        "1"
+      ],
+      [
+        "D50",
+        "3"
+      ],
+      [
+        "U1",
+        "19"
+      ]
+    ],
+    "VS_ADC": [
+      [
+        "D51",
+        "3"
+      ],
+      [
+        "R6",
+        "2"
+      ],
+      [
+        "R7",
+        "1"
+      ],
+      [
+        "C7",
+        "1"
+      ],
+      [
+        "U1",
+        "25"
+      ]
+    ],
+    "WINDOW": [
+      [
+        "U8",
+        "6"
+      ],
+      [
+        "U8",
+        "9"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cells": 26,
+  "depths": {
+    "320": 22,
+    "500": 4
+  },
+  "net_volume_litres": 232,
+  "node_boards": 4,
+  "master_interfaces": 1,
+  "lights": 26,
+  "assigned_locks": 26,
+  "route_count": 95,
+  "prewired_cell_modules": 26,
+  "module_connection": "bolted to prefinished frame; exact hardware pending",
+  "note": "Concept geometry checks only; no collision/thermal/structural/electrical certification",
+  "placeholder_solids_intersecting_target_clear_boxes": []
+}

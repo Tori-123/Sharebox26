@@ -1,0 +1,57 @@
+{
+  "node8": {
+    "copper_improvement": {
+      "widened_segments": 342,
+      "thermal_vias_added": {
+        "U4": 4,
+        "U5": 3
+      },
+      "ground_fill_area_mm2": 20324.37,
+      "ground_fill_triangles": 5496
+    },
+    "components": 204,
+    "nets": 113,
+    "wire_paths": 1323,
+    "track_segments": 2011,
+    "vias": 247,
+    "schematic_components_checked": 204,
+    "pin_label_netlist_match": true,
+    "sexpression_parse": true,
+    "native_kicad_load": "NOT_RUN",
+    "native_erc": "NOT_RUN",
+    "checker": "Independent Shapely copper geometry; NOT KiCad ERC/DRC",
+    "clearance_threshold_mm": 0.15,
+    "comparison_tolerance_mm": 0.002,
+    "copper_objects": 3198,
+    "clearance_violations": 0,
+    "unconnected_nets": {},
+    "edge_violations": 0,
+    "mounting_hole_violations": 0
+  },
+  "master-interface": {
+    "copper_improvement": {
+      "widened_segments": 16,
+      "thermal_vias_added": {},
+      "ground_fill_area_mm2": 4747.09,
+      "ground_fill_triangles": 1209
+    },
+    "components": 22,
+    "nets": 19,
+    "wire_paths": 143,
+    "track_segments": 233,
+    "vias": 20,
+    "schematic_components_checked": 22,
+    "pin_label_netlist_match": true,
+    "sexpression_parse": true,
+    "native_kicad_load": "NOT_RUN",
+    "native_erc": "NOT_RUN",
+    "checker": "Independent Shapely copper geometry; NOT KiCad ERC/DRC",
+    "clearance_threshold_mm": 0.15,
+    "comparison_tolerance_mm": 0.002,
+    "copper_objects": 371,
+    "clearance_violations": 0,
+    "unconnected_nets": {},
+    "edge_violations": 0,
+    "mounting_hole_violations": 0
+  }
+}

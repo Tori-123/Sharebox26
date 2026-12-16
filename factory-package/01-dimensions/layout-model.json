@@ -1,0 +1,823 @@
+{
+  "version": "H01-v0.6",
+  "units": "mm",
+  "status": "Umbrella cells B01-B04: 500 mm usable clear depth; other 22 cells: 320 mm target. Exterior depth 600 mm provisional pending factory review.",
+  "cabinet": {
+    "width": 1000,
+    "depth": 600,
+    "height": 2000,
+    "base_height": 400,
+    "lower_height": 420,
+    "trade_height": 400,
+    "upper_height": 420,
+    "header_height": 320,
+    "depth_status": "Provisional: 20 + 30 + 500 + 40 + 10 mm; factory section review pending"
+  },
+  "depth_budget": {
+    "door_envelope": 20,
+    "front_fittings": 30,
+    "max_clear_depth": 500,
+    "rear_cable_zone": 40,
+    "back_allowance": 10
+  },
+  "zones": [
+    {
+      "id": "A",
+      "name": "其他物品",
+      "x": 50,
+      "z": 1260,
+      "width": 900,
+      "height": 420,
+      "cols": 4,
+      "rows": 3,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "band": "upper"
+    },
+    {
+      "id": "B",
+      "name": "便携伞",
+      "x": 30,
+      "z": 400,
+      "width": 400,
+      "height": 420,
+      "cols": 2,
+      "rows": 2,
+      "clear": [
+        150,
+        160,
+        500
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "band": "lower"
+    },
+    {
+      "id": "C",
+      "name": "纸质笔记本",
+      "x": 450,
+      "z": 400,
+      "width": 500,
+      "height": 420,
+      "cols": 2,
+      "rows": 2,
+      "clear": [
+        200,
+        160,
+        320
+      ],
+      "item_limit": [
+        185,
+        60,
+        270
+      ],
+      "band": "lower"
+    },
+    {
+      "id": "T",
+      "name": "自主交易",
+      "x": 30,
+      "z": 840,
+      "width": 940,
+      "height": 400,
+      "rows": 2,
+      "layout": "mixed rows: lower 2 large cells; upper 4 small cells",
+      "rows_layout": [
+        {
+          "z": 840,
+          "height": 200,
+          "module_widths": [
+            460,
+            460
+          ],
+          "gaps": [
+            20
+          ],
+          "clear": [
+            420,
+            150,
+            320
+          ],
+          "item_limit": [
+            400,
+            130,
+            320
+          ]
+        },
+        {
+          "z": 1040,
+          "height": 200,
+          "module_widths": [
+            225,
+            225,
+            225,
+            225
+          ],
+          "gaps": [
+            10,
+            20,
+            10
+          ],
+          "clear": [
+            185,
+            150,
+            320
+          ],
+          "item_limit": [
+            165,
+            130,
+            320
+          ]
+        }
+      ],
+      "band": "middle"
+    }
+  ],
+  "survey": {
+    "sample_count": 64,
+    "sample_count_status": "64 stated in upstream survey summary reviewed 2026-12-09; original survey export remains unverified",
+    "rows": [
+      [
+        "蓝/黑色笔",
+        22,
+        "34.38"
+      ],
+      [
+        "铅笔/橡皮",
+        22,
+        "34.38"
+      ],
+      [
+        "纸巾/湿巾",
+        21,
+        "32.81"
+      ],
+      [
+        "卫生巾/棉条",
+        13,
+        "20.31"
+      ],
+      [
+        "手机充电器/充电线",
+        34,
+        "53.13"
+      ],
+      [
+        "充电宝",
+        16,
+        "25.00"
+      ],
+      [
+        "计算器",
+        23,
+        "35.94"
+      ],
+      [
+        "雨伞",
+        27,
+        "42.19"
+      ],
+      [
+        "U盘",
+        8,
+        "12.50"
+      ],
+      [
+        "便利贴/小笔记本",
+        13,
+        "20.31"
+      ],
+      [
+        "剪刀/胶带/订书机",
+        20,
+        "31.25"
+      ],
+      [
+        "口罩",
+        14,
+        "21.88"
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "A01",
+      "zone": "A",
+      "x": 50,
+      "z": 1260,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "充电器/线①"
+    },
+    {
+      "id": "A02",
+      "zone": "A",
+      "x": 275,
+      "z": 1260,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "计算器"
+    },
+    {
+      "id": "A03",
+      "zone": "A",
+      "x": 500,
+      "z": 1260,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "充电器/线②"
+    },
+    {
+      "id": "A04",
+      "zone": "A",
+      "x": 725,
+      "z": 1260,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "纸巾/湿巾"
+    },
+    {
+      "id": "A05",
+      "zone": "A",
+      "x": 50,
+      "z": 1400,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "蓝/黑色笔"
+    },
+    {
+      "id": "A06",
+      "zone": "A",
+      "x": 275,
+      "z": 1400,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "铅笔/橡皮"
+    },
+    {
+      "id": "A07",
+      "zone": "A",
+      "x": 500,
+      "z": 1400,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "充电宝"
+    },
+    {
+      "id": "A08",
+      "zone": "A",
+      "x": 725,
+      "z": 1400,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "卫生用品"
+    },
+    {
+      "id": "A09",
+      "zone": "A",
+      "x": 50,
+      "z": 1540,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "口罩"
+    },
+    {
+      "id": "A10",
+      "zone": "A",
+      "x": 275,
+      "z": 1540,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "工具套装"
+    },
+    {
+      "id": "A11",
+      "zone": "A",
+      "x": 500,
+      "z": 1540,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "便利贴"
+    },
+    {
+      "id": "A12",
+      "zone": "A",
+      "x": 725,
+      "z": 1540,
+      "module_width": 225,
+      "module_height": 140,
+      "clear": [
+        175,
+        100,
+        320
+      ],
+      "item_limit": [
+        155,
+        80,
+        260
+      ],
+      "suggested_content": "U盘"
+    },
+    {
+      "id": "B01",
+      "zone": "B",
+      "x": 30,
+      "z": 400,
+      "module_width": 200,
+      "module_height": 210,
+      "clear": [
+        150,
+        160,
+        500
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B02",
+      "zone": "B",
+      "x": 230,
+      "z": 400,
+      "module_width": 200,
+      "module_height": 210,
+      "clear": [
+        150,
+        160,
+        500
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B03",
+      "zone": "B",
+      "x": 30,
+      "z": 610,
+      "module_width": 200,
+      "module_height": 210,
+      "clear": [
+        150,
+        160,
+        500
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "B04",
+      "zone": "B",
+      "x": 230,
+      "z": 610,
+      "module_width": 200,
+      "module_height": 210,
+      "clear": [
+        150,
+        160,
+        500
+      ],
+      "item_limit": [
+        110,
+        110,
+        320
+      ],
+      "suggested_content": "折叠伞"
+    },
+    {
+      "id": "C01",
+      "zone": "C",
+      "x": 450,
+      "z": 400,
+      "module_width": 250,
+      "module_height": 210,
+      "clear": [
+        200,
+        160,
+        320
+      ],
+      "item_limit": [
+        185,
+        60,
+        270
+      ],
+      "suggested_content": "纸质笔记本"
+    },
+    {
+      "id": "C02",
+      "zone": "C",
+      "x": 700,
+      "z": 400,
+      "module_width": 250,
+      "module_height": 210,
+      "clear": [
+        200,
+        160,
+        320
+      ],
+      "item_limit": [
+        185,
+        60,
+        270
+      ],
+      "suggested_content": "纸质笔记本"
+    },
+    {
+      "id": "C03",
+      "zone": "C",
+      "x": 450,
+      "z": 610,
+      "module_width": 250,
+      "module_height": 210,
+      "clear": [
+        200,
+        160,
+        320
+      ],
+      "item_limit": [
+        185,
+        60,
+        270
+      ],
+      "suggested_content": "纸质笔记本"
+    },
+    {
+      "id": "C04",
+      "zone": "C",
+      "x": 700,
+      "z": 610,
+      "module_width": 250,
+      "module_height": 210,
+      "clear": [
+        200,
+        160,
+        320
+      ],
+      "item_limit": [
+        185,
+        60,
+        270
+      ],
+      "suggested_content": "纸质笔记本"
+    },
+    {
+      "id": "T01",
+      "zone": "T",
+      "x": 30,
+      "z": 840,
+      "module_width": 460,
+      "module_height": 200,
+      "clear": [
+        420,
+        150,
+        320
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "large"
+    },
+    {
+      "id": "T02",
+      "zone": "T",
+      "x": 510,
+      "z": 840,
+      "module_width": 460,
+      "module_height": 200,
+      "clear": [
+        420,
+        150,
+        320
+      ],
+      "item_limit": [
+        400,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "large"
+    },
+    {
+      "id": "T03",
+      "zone": "T",
+      "x": 30,
+      "z": 1040,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        320
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    },
+    {
+      "id": "T04",
+      "zone": "T",
+      "x": 265,
+      "z": 1040,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        320
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    },
+    {
+      "id": "T05",
+      "zone": "T",
+      "x": 510,
+      "z": 1040,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        320
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    },
+    {
+      "id": "T06",
+      "zone": "T",
+      "x": 745,
+      "z": 1040,
+      "module_width": 225,
+      "module_height": 200,
+      "clear": [
+        185,
+        150,
+        320
+      ],
+      "item_limit": [
+        165,
+        130,
+        320
+      ],
+      "suggested_content": "用户商品",
+      "size_class": "small"
+    }
+  ],
+  "clear_volume_litres": 232,
+  "revision_date": "2026-12-16",
+  "revision_note": "用户最新更正：仅B01～B04雨伞区净深500 mm；其余A/C/T区22格约320 mm，本版按320建模。保留正面宽高、门号和分区。外深按雨伞区需求暂估600 mm，平齐外壳为草图假设，待工厂复核。",
+  "decisions": [
+    {
+      "id": "H01-C01",
+      "date": "2026-12-09",
+      "decision": "Keep 26 doors and existing A/B/C/T zones, including umbrellas, B5 notebooks and upper 4/lower 2 trading cells.",
+      "source": "User explicit reply in current chat."
+    },
+    {
+      "id": "H01-C02",
+      "date": "2026-12-09",
+      "decision": "No chosen physical products; continue using existing item acceptance envelopes; no procurement SKU selected.",
+      "source": "User explicit reply in current chat."
+    },
+    {
+      "id": "H01-C03",
+      "date": "2026-12-09",
+      "decision": "User requested horizontal bands: miscellaneous goods above, user goods in prominent middle, umbrellas and notebooks below; retain relative cell sizes.",
+      "implementation": "4x3 A;2-row T;side-by-side2x2 B/C;all original module andclear dimensions andcabinet envelope retained."
+    },
+    {
+      "id": "H01-C04",
+      "date": "2026-12-16",
+      "decision": "User corrected depth: only B01-B04 umbrella cells have 500 mm usable depth. Other 22 cells remain approximately 320 mm, modeled as 320 mm.",
+      "implementation": "Preserve front widths, heights, coordinates and IDs. A common 600 mm exterior depth is a provisional concept based on the longest cells, not an approved manufacturing dimension.",
+      "source": "Latest explicit user correction in current chat."
+    },
+    {
+      "id": "H01-C05",
+      "date": "2026-12-16",
+      "decision": "User approved 26 individually prewired cell modules bolted to the previously welded and surface-finished overall frame.",
+      "boundary": "Cell count, front coordinates, clear width/height and B500/other320 depth targets preserved. Mounting hardware, flanges, connectors and seals remain pending review."
+    }
+  ],
+  "height_budget": {
+    "base": 400,
+    "lower_BC": 420,
+    "separator_lower_middle": 20,
+    "middle_T": 400,
+    "separator_middle_upper": 20,
+    "upper_A": 420,
+    "header": 320
+  },
+  "width_budgets": {
+    "upper_A": {
+      "left": 50,
+      "A_columns": 900,
+      "right": 50
+    },
+    "middle_T": {
+      "left": 30,
+      "T_columns_and_gaps": 940,
+      "right": 30
+    },
+    "lower_BC": {
+      "left": 30,
+      "B_columns": 400,
+      "divider_BC": 20,
+      "C_columns": 500,
+      "right": 50
+    }
+  },
+  "bands": [
+    {
+      "id": "base",
+      "name": "设备检修底座",
+      "z": 0,
+      "height": 400
+    },
+    {
+      "id": "lower",
+      "name": "折叠伞与纸质笔记本",
+      "z": 400,
+      "height": 420
+    },
+    {
+      "id": "separator_lower",
+      "name": "横向结构预算",
+      "z": 820,
+      "height": 20
+    },
+    {
+      "id": "middle",
+      "name": "校内用户商品",
+      "z": 840,
+      "height": 400
+    },
+    {
+      "id": "separator_upper",
+      "name": "横向结构预算",
+      "z": 1240,
+      "height": 20
+    },
+    {
+      "id": "upper",
+      "name": "其他物品",
+      "z": 1260,
+      "height": 420
+    },
+    {
+      "id": "header",
+      "name": "标识与排水顶面协调区",
+      "z": 1680,
+      "height": 320
+    }
+  ]
+}

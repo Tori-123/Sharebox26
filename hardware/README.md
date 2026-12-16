@@ -6,7 +6,7 @@
 
 ## 入口
 
-- [工厂加工资料包：尺寸、结构、装配、电气、三维与PCB评审](../factory-package/README.md)
+- [工厂机械加工资料包：外壳、26格柜体、26扇柜门](../factory-package/README.md)
 - [统一产品需求](../PRD.md)
 - [全局任务与依赖](../TASKS.md)
 - [本工作区任务及验收](TASKS.md)

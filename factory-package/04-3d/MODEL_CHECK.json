@@ -1,0 +1,14 @@
+{
+  "scope": "mechanical-only",
+  "cells": 26,
+  "doors": 26,
+  "depths": {
+    "500": 4,
+    "320": 22
+  },
+  "clear_volume_litres": 232,
+  "electronics_included": false,
+  "wire_routes_included": false,
+  "placeholder_solids_intersecting_target_clear_space": [],
+  "status": "Digital checks only; physical parts, mounting, structure and waterproofing remain unverified"
+}

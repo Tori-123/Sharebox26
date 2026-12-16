@@ -195,3 +195,7 @@ Q-003的2.40美元为此前检索到的100把起FOB目录参考价，不是26把
 已生成[节点位号BOM](../deliverables/H04-pcb-design/eda-v0.1/node8/BOM.csv)、[主控转接板BOM](../deliverables/H04-pcb-design/eda-v0.1/master-interface/BOM.csv)和[4节点＋1转接全柜草案汇总](../deliverables/H04-pcb-design/eda-v0.1/review/DRAFT_BOM_SUMMARY.csv)。这是MAT-017等整板需求的子级明细，不能把整板报价与内部元件再重复累加。测试点不列入全柜采购汇总；保险与座、接头等仍有占位/组合项，需拆成准确采购料号后才可下单。
 
 候选包括节点每板2颗TPS4H160BQPWPRQ1（整柜8颗）、每板1颗LTC6993-1及SN74LVC1G74、R-78E3.3-0.5、5端THVD1410D（主控转接＋4节点）及保护/阻容等。用户本轮授权先设计一版，不等于这些准确料号、截止/限流、非隔离选择、板框或全部BOM已获最终确认。新参考见[设计说明](../deliverables/H04-pcb-design/eda-v0.1/DESIGN_NOTES.md)，没有新增成交报价、PO或收货验收。
+
+## 2026-12-16尺寸变更与三维占位
+
+B01～B04净深500 mm，其余22格约320 mm，主体外深600 mm暂估。结构、隔板/托盘、灯槽、线束、密封和安装按新尺寸核价；26锁、4节点、1主控及26段候选灯带4.04 m数量口径保持。原线材长度与参考价留作历史输入，实际路径重新量取，不从三维中心线直接下单。[三维安装图与设备占位](../deliverables/H07-assembly/3d-layout/README.md)不指定电源、传感器、端子及配件采购型号，也不代表已有订单。

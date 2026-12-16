@@ -3,7 +3,7 @@
   "mapping_version": "H03-map-v0.2",
   "date": "2026-12-14",
   "status": "architecture_confirmed_wiring_mapping_review_pending_not_deployment_configuration",
-  "layout_version": "H01-v0.5",
+  "layout_version": "H01-v0.6",
   "cabinet_id": "SB26-001-PROPOSED",
   "cabinet_id_status": "placeholder_assign_on_commissioning",
   "controller_id": "CTRL-01",

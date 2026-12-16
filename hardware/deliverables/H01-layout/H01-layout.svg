@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420">
 <rect width="100%" height="100%" fill="#f5f7fb"/>
 <text x="70" y="85" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="40" fill="#172b42">Sharebox26 · H01 横向分层布局</text>
-<text x="72" y="125" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#526b84">H01-v0.5 · 2026-12-09 · 上其他物品 / 中用户商品 / 下折叠伞与笔记本 · 每格尺寸保持</text>
+<text x="72" y="125" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#526b84">H01-v0.6 · 2026-12-16 · 上A / 中T / 下B+C · B区净深500 / 其余净深320 mm</text>
 <rect x="70" y="150" width="1070" height="1120" rx="18" fill="#ffffff" stroke="#dae2eb" stroke-width="1"/>
 <rect x="1170" y="150" width="560" height="1120" rx="18" fill="#ffffff" stroke="#dae2eb" stroke-width="1"/>
 <rect x="180" y="220" width="480" height="960" rx="8" fill="#e7edf3" stroke="#60758b" stroke-width="2"/>
@@ -166,48 +166,49 @@
 <text x="751" y="304.8" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">320</text>
 <line x1="660" y1="220.0" x2="703" y2="220.0" stroke="#718096" stroke-width="1"/>
 <text x="420" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">中层用户商品上移；下层B/C并列各2×2</text>
-<rect x="860" y="220" width="216.0" height="960" rx="6" fill="#eef2f6" stroke="#60758b" stroke-width="2"/>
-<rect x="860" y="988.0" width="216.0" height="192.0" rx="0" fill="#dce4ec" stroke="#8ba0b2" stroke-width="1"/>
-<rect x="860" y="220" width="216.0" height="153.6" rx="0" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
-<rect x="860.0" y="373.6" width="9.6" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
-<rect x="869.6" y="373.6" width="14.399999999999999" height="614.4" rx="0" fill="#bdd0e1" stroke="#bdd0e1" stroke-width="1"/>
-<rect x="884.0" y="373.6" width="168.0" height="614.4" rx="0" fill="#e7f2ff" stroke="#e7f2ff" stroke-width="1"/>
-<rect x="1052.0" y="373.6" width="19.2" height="614.4" rx="0" fill="#d5e5d5" stroke="#d5e5d5" stroke-width="1"/>
-<rect x="1071.2" y="373.6" width="4.8" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
-<text x="968.0" y="604.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#405b78">净深</text>
-<text x="968.0" y="643.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" fill="#405b78">≤350</text>
-<line x1="860" y1="185" x2="1076.0" y2="185" stroke="#53677f" stroke-width="2"/>
-<line x1="860" y1="185" x2="869.0044710235268" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
-<line x1="860" y1="185" x2="869.0044710235268" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
-<line x1="1076.0" y1="185" x2="1066.9955289764732" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
-<line x1="1076.0" y1="185" x2="1066.9955289764732" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
-<text x="968.0" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">450</text>
-<text x="968.0" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">侧面深度预算</text>
-<text x="1205" y="212" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#172b42">26格尺寸保持，仅重排位置</text>
-<text x="1205" y="264" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="29" fill="#264e74">1000 × 450 × 2000 mm</text>
-<text x="1205" y="298" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">外形、门数、净空间与包装上限均不变</text>
+<rect x="815" y="220" width="288.0" height="960" rx="6" fill="#eef2f6" stroke="#60758b" stroke-width="2"/>
+<rect x="815" y="988.0" width="288.0" height="192.0" rx="0" fill="#dce4ec" stroke="#8ba0b2" stroke-width="1"/>
+<rect x="815" y="220" width="288.0" height="153.6" rx="0" fill="#e9f0f7" stroke="#a2b4c5" stroke-width="1"/>
+<rect x="815" y="373.6" width="9.6" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
+<rect x="824.6" y="373.6" width="14.399999999999999" height="614.4" rx="0" fill="#bdd0e1" stroke="#bdd0e1" stroke-width="1"/>
+<rect x="839" y="373.6" width="240.0" height="614.4" rx="0" fill="#e7f2ff" stroke="#e7f2ff" stroke-width="1"/>
+<rect x="1079" y="373.6" width="19.2" height="614.4" rx="0" fill="#d5e5d5" stroke="#d5e5d5" stroke-width="1"/>
+<rect x="1098.2" y="373.6" width="4.8" height="614.4" rx="0" fill="#8da2b7" stroke="#8da2b7" stroke-width="1"/>
+<line x1="992.6" y1="373.6" x2="992.6" y2="988" stroke="#7592ad" stroke-width="2"/>
+<text x="959" y="604.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#405b78">可用净深</text>
+<text x="959" y="643.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#405b78">B 500 / 其余320</text>
+<line x1="815" y1="185" x2="1103" y2="185" stroke="#53677f" stroke-width="2"/>
+<line x1="815" y1="185" x2="824.00447" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
+<line x1="815" y1="185" x2="824.00447" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
+<line x1="1103" y1="185" x2="1093.99553" y2="189.3496553411123" stroke="#53677f" stroke-width="2"/>
+<line x1="1103" y1="185" x2="1093.99553" y2="180.6503446588877" stroke="#53677f" stroke-width="2"/>
+<text x="959" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">600 暂估</text>
+<text x="959" y="1218" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#526b84">侧面深度预算 · mm</text>
+<text x="1205" y="212" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" fill="#172b42">雨伞500，其余约320</text>
+<text x="1205" y="264" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="29" fill="#264e74">1000 × 600 × 2000 mm</text>
+<text x="1205" y="298" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">外深600暂估；B净500 / 其余320</text>
 <rect x="1205" y="349" width="20" height="20" rx="3" fill="#e7f2ff" stroke="#5d94c8" stroke-width="1"/>
 <text x="1240" y="367" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">上层：其他物品12格，4×3</text>
-<text x="1240" y="401" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净175 ×100 ×300 mm</text>
+<text x="1240" y="401" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净175 ×100 ×320 mm</text>
 <rect x="1205" y="449" width="20" height="20" rx="3" fill="#e7dcff" stroke="#7451b1" stroke-width="1"/>
 <text x="1240" y="467" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">中层：用户商品6格，上4下2</text>
-<text x="1240" y="498" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#60758b">小格185 ×150 ×350 / 大格420 ×150 ×350</text>
+<text x="1240" y="498" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#60758b">小格185 ×150 ×320 / 大格420 ×150 ×320</text>
 <rect x="1205" y="549" width="20" height="20" rx="3" fill="#dcf3ef" stroke="#3a9d8a" stroke-width="1"/>
 <text x="1240" y="567" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">下层左：折叠伞4格，2×2</text>
-<text x="1240" y="601" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净150 ×160 ×350 mm</text>
+<text x="1240" y="601" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净150 ×160 ×500 mm</text>
 <rect x="1205" y="649" width="20" height="20" rx="3" fill="#fff1d7" stroke="#c59636" stroke-width="1"/>
 <text x="1240" y="667" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#172b42">下层右：笔记本4格，2×2</text>
-<text x="1240" y="701" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净200 ×160 ×300 mm</text>
+<text x="1240" y="701" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#60758b">净200 ×160 ×320 mm</text>
 <line x1="1205" y1="765" x2="1695" y2="765" stroke="#dbe3ec" stroke-width="1"/>
 <text x="1205" y="818" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" fill="#172b42">新的门面中心高度</text>
 <text x="1205" y="856" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">用户商品：940 / 1140 mm</text>
 <text x="1205" y="896" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">上层小物：1330 / 1470 / 1610 mm</text>
 <text x="1205" y="936" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">下层伞、本：505 / 715 mm</text>
-<text x="1205" y="976" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">位置改变，锁位与真实取放仍须验证</text>
+<text x="1205" y="976" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#405b78">净体积232 L；后部取放须试验</text>
 <text x="1205" y="1045" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#172b42">高度链（mm）</text>
 <text x="1205" y="1082" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">底座400 + 下层420 + 分隔20</text>
 <text x="1205" y="1120" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">+ 中层400 + 分隔20 + 上层420</text>
 <text x="1205" y="1158" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#60758b">+ 顶部320 = 2000</text>
-<text x="72" y="1321" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#6b5a3f">功能分配图：每个格子的宽/高/深与上一版相同，蓝绿黄紫仅区分类别；整片透明PC门见H02。</text>
-<text x="72" y="1363" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8e5b47">净空间是设计目标；本图不是加工图。顶部320及两条20mm分隔为预算，湿区隔离、结构与安装待校核。</text>
+<text x="72" y="1321" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#6b5a3f">深度预算：门20 + 前配件30 + 可用500 + 后走线40 + 背部10 = 暂估外深600 mm；整片PC门见H02。</text>
+<text x="72" y="1363" text-anchor="start" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#8e5b47">B区可用净深500 mm，其余320 mm；外深600暂估。结构、排水、灯槽、取放与包装余量需复核。</text>
 </svg>

@@ -18,9 +18,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "factory-package"
 H = ROOT / "hardware/deliverables"
-VERSION, DATE = "v0.2", "2026-12-16"
-ZIP_NAME = "Sharebox26-factory-mechanical-v0.2.zip"
-LEGACY_ZIP = "Sharebox26-factory-review-v0.1.zip"
+VERSION, DATE = "v0.3", "2026-12-16"
+ZIP_NAME = "Sharebox26-factory-mechanical-v0.3.zip"
+LEGACY_ZIPS = ["Sharebox26-factory-review-v0.1.zip", "Sharebox26-factory-mechanical-v0.2.zip"]
 sha = lambda b: hashlib.sha256(b).hexdigest()
 old_inventory = {}
 if (PACK / "FILES.csv").exists():
@@ -28,7 +28,7 @@ if (PACK / "FILES.csv").exists():
         old_inventory = {r["相对路径"]: r["SHA256"] for r in csv.DictReader(stream)}
 managed = {
     "README.md", "00-scope/加工范围与交付.md",
-    "02-materials/STRUCTURE_REQUIREMENTS.md", "02-materials/FACTORY_RFQ.md", "02-materials/COLOR_GROUPS.md",
+    "02-materials/STRUCTURE_REQUIREMENTS.md", "02-materials/TECHNICAL_REVIEW.md", "02-materials/COLOR_GROUPS.md",
     "03-assembly/机械试装与交付.md", "04-3d/README.md", "05-feedback/工厂回填与未定参数.md",
 }
 inputs = []
@@ -131,7 +131,7 @@ boxes = [b for b in scene_source["boxes"]
          if b["group"] in allowed_groups and "模块接口区-" not in b["name"]
          and b["name"] != "节点安装背板占位"]
 scene = {
-    "version": "SB26-factory-mechanical-v0.2", "date": DATE, "units": "mm",
+    "version": "SB26-factory-mechanical-v0.3", "date": DATE, "units": "mm",
     "scope": "Outer shell/frame, 26 cell bodies, 26 PC doors; no electronics or wiring",
     "status": "Mechanical review only; thickness, mounting, holes and seals remain provisional",
     "cabinet": [1000, 600, 2000], "depth": {"B01-B04": 500, "remaining_22": 320},
@@ -235,16 +235,6 @@ gaps=[
 csv_out("05-feedback/机械加工参数回填.csv",
         ["编号","项目","已知要求","工厂需回传","拟采用方案","图纸/版本","尺寸影响","工厂负责人","团队确认/日期"],
         [[*g,"","","","",""] for g in gaps],create_only=True)
-quote_items=[
-("外壳/承力外框/底座空舱","1套"),("A格口柜体","12个"),("B湿伞格柜体/接水隔水结构","4个"),
-("C纸本格柜体","4个"),("T小格柜体","4个"),("T大格柜体","2个"),("PC整门/四色边工艺","26扇"),
-("固定门框/铰链/限位/机械加强","按图，与门去重"),("安装耳/模块螺接/防松/支承","按确认图"),
-("门/模块/检修盖密封","按确认图"),("排水顶面/收边/出口","1套"),("表面处理/防腐","与主体去重"),
-("机械图纸/空件试装/机械检查","范围分列"),("包装/运输","是否包含分列"),
-("税费","是否已含分列"),("机械范围总价/不含项","不含锁灯电子及接线安装")]
-csv_out("05-feedback/机械报价明细.csv",
-        ["序号","机械项目","参考数量/口径","确认规格/图纸","数量","单位","单价_CNY","小计_CNY","税费口径","交期","包含/不含项","报价人/日期"],
-        [[i,name,qty,*([""]*9)] for i,(name,qty) in enumerate(quote_items,1)],create_only=True)
 csv_out("05-feedback/26格机械检查记录.csv",
         ["格号","柜体/柜门图纸版本","净宽实测_mm","净高实测_mm","净深实测_mm","门洞尺寸","柜门开闭/限位","密封/隔水配合",
          "定位/螺接/独立拆换","外观/倒钝/涂层","后装件安装接口","机械问题/整改","检验人/日期","结论"],
@@ -261,8 +251,9 @@ for rel, previous_sha in old_inventory.items():
         if sha(path.read_bytes())!=previous_sha:
             raise RuntimeError("Obsolete package file has user edits; preserve before removing: "+rel)
         path.unlink()
-legacy=PACK/LEGACY_ZIP
-if legacy.exists():legacy.unlink()
+for filename in LEGACY_ZIPS:
+    legacy=PACK/filename
+    if legacy.exists():legacy.unlink()
 for directory in sorted((p for p in PACK.rglob("*") if p.is_dir()),key=lambda p:len(p.parts),reverse=True):
     if not any(directory.iterdir()):directory.rmdir()
 
@@ -279,6 +270,6 @@ emit("SOURCE_MANIFEST.json",json.dumps(manifest,ensure_ascii=False,indent=2)+"\n
 csv_out("FILES.csv",["相对路径","字节","SHA256"],
         [[rel,(PACK/rel).stat().st_size,sha((PACK/rel).read_bytes())] for rel in sorted(managed)])
 with zipfile.ZipFile(PACK/ZIP_NAME,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
-    for rel in sorted(managed):archive.write(PACK/rel,"Sharebox26-factory-mechanical-v0.2/"+rel)
+    for rel in sorted(managed):archive.write(PACK/rel,"Sharebox26-factory-mechanical-v0.3/"+rel)
 print(json.dumps({"package":str(PACK.relative_to(ROOT)),"version":VERSION,"files_in_zip":len(managed),
                   "zip_bytes":(PACK/ZIP_NAME).stat().st_size,"cells":26,"scope":"shell/cell bodies/doors only"},ensure_ascii=False))

@@ -1,6 +1,6 @@
 {
   "package": "Sharebox26 factory mechanical-only package",
-  "version": "v0.2",
+  "version": "v0.3",
   "date": "2026-12-16",
   "scope": [
     "outer shell/frame",
@@ -17,7 +17,7 @@
     "wiring"
   ],
   "status": "mechanical review; detailed manufacturing dimensions remain pending",
-  "source_baseline_commit": "3c2dd4352603da6c44077fe5a987424dc6055a57",
+  "source_baseline_commit": "3173e6e8807ce2a1e4b92a494f103f715d522271",
   "inputs": [
     {
       "source": "hardware/deliverables/H01-layout/layout-model.json",
@@ -41,7 +41,7 @@
     },
     {
       "source": "hardware/tools/factory_viewer_template.html",
-      "sha256": "67fa53f1450a46f9477d5807dc8676e518756bc7ae1369920a731c5b80adab44"
+      "sha256": "c34058b824efd469746d34f2ce370c390213158e64c9410fc4489feb16248ddf"
     }
   ],
   "handling": "Geometry and color inputs retained; scene filtered to mechanical-only objects; no electronic files copied."

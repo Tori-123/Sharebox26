@@ -1,8 +1,8 @@
 # Sharebox26 工厂机械加工资料包
 
-> v0.2 · 2026-12-16 · 工厂交付范围：外壳、26个独立格口柜体、26扇柜门及其机械连接。板厚、孔位、公差、连接件和密封细节待确认，本包用于深化图纸与报价。
+> v0.3 · 2026-12-16 · 工厂交付范围：外壳、26个独立格口柜体、26扇柜门及其机械连接。板厚、孔位、公差、连接件和密封细节待确认，本包用于深化图纸与确认加工数据。
 
-**[下载完整机械加工资料包 ZIP](Sharebox26-factory-mechanical-v0.2.zip)**
+**[下载完整机械加工资料包 ZIP](Sharebox26-factory-mechanical-v0.3.zip)**
 
 ## 工厂只做什么
 
@@ -18,10 +18,10 @@
 | --- | --- |
 | [00-scope](00-scope/加工范围与交付.md) | 三项加工范围、工厂与团队分工、交付要求 |
 | [01-dimensions](01-dimensions/DIMENSIONS.md) | 外形/尺寸链、26格坐标与净尺寸、五类规格、尺寸图及机械JSON |
-| [02-materials](02-materials/STRUCTURE_REQUIREMENTS.md) | 钢板、PC柜门、配色、防雨、隔水与机械报价范围 |
+| [02-materials](02-materials/STRUCTURE_REQUIREMENTS.md) | 钢板、PC柜门、配色、防雨、隔水与加工技术确认 |
 | [03-assembly](03-assembly/机械试装与交付.md) | 外框/格口分别加工、可拆连接、机械试装及标号交付 |
 | [04-3d](04-3d/README.md) | 仅外壳、格口、柜门与机械连接的SCAD/HTML及组合/分解图 |
-| [05-feedback](05-feedback/工厂回填与未定参数.md) | 机械参数回填、报价模板及26格机械检查记录 |
+| [05-feedback](05-feedback/工厂回填与未定参数.md) | 机械参数回填及26格机械检查记录 |
 
 ## 保持的尺寸与外观
 

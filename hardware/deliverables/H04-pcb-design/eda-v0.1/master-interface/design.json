@@ -312,7 +312,7 @@
     },
     {
       "ref": "R6",
-      "value": "100R",
+      "value": "1k",
       "fp": "R0805",
       "x": 15,
       "y": 52,
@@ -323,7 +323,7 @@
       },
       "names": {},
       "group": "MASTER_INTERFACE",
-      "mpn": "100R"
+      "mpn": "1k"
     },
     {
       "ref": "JG2",
@@ -345,7 +345,7 @@
     },
     {
       "ref": "R7",
-      "value": "100R",
+      "value": "1k",
       "fp": "R0805",
       "x": 31,
       "y": 52,
@@ -356,7 +356,7 @@
       },
       "names": {},
       "group": "MASTER_INTERFACE",
-      "mpn": "100R"
+      "mpn": "1k"
     },
     {
       "ref": "JG3",
@@ -378,7 +378,7 @@
     },
     {
       "ref": "R8",
-      "value": "100R",
+      "value": "1k",
       "fp": "R0805",
       "x": 47,
       "y": 52,
@@ -389,7 +389,7 @@
       },
       "names": {},
       "group": "MASTER_INTERFACE",
-      "mpn": "100R"
+      "mpn": "1k"
     },
     {
       "ref": "JG4",
@@ -411,7 +411,7 @@
     },
     {
       "ref": "R9",
-      "value": "100R",
+      "value": "1k",
       "fp": "R0805",
       "x": 63,
       "y": 52,
@@ -422,7 +422,7 @@
       },
       "names": {},
       "group": "MASTER_INTERFACE",
-      "mpn": "100R"
+      "mpn": "1k"
     }
   ],
   "nets": {

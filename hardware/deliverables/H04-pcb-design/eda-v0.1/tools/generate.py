@@ -47,7 +47,7 @@ def jlc_comment(value):
  v=value.strip()
  if v.startswith('GREEN'):return '绿色LED'
  if v.startswith('CBI '):return v.split()[1].split('(')[0]
- m=re.match(r'^(\d+\.?\d*)([kKmMnNuUpR])(?:\s+(\d+(?:\.\d+)?)V)?(?:\s+(1%))?(?:\s+\S.*)?$',v)
+ m=re.match(r'^(\d+\.?\d*)([kKmMnNuUpR])(?:\s+(\d+(?:\.\d+)?)V)?(?:\s+(0\.1%|0\.5%|1%))?(?:\s+\S.*)?$',v)
  if m:
   num,u,volt,tol=m.groups()
   if u in 'kK':s=f'{num}kΩ'
@@ -56,7 +56,7 @@ def jlc_comment(value):
   else:
    s=f'{num}{"nF" if u=="n" else "uF" if u in "uU" else "pF" if u=="p" else "mF"}'
    if volt:s+=f' {volt}V'
-  if tol:s+=' ±1%'
+  if tol:s+=f' ±{tol}'
   return s
  for tail in (' flyback',' ADC clamp',' input clamp'):
   if v.endswith(tail):return v[:-len(tail)]
@@ -111,10 +111,10 @@ def node():
  d.add('Q2','2N7002','SOT23',63,98,{1:'ACTUATE',2:'GND',3:'GATE_SINK'},g)
  d.R('100k','ACTUATE','GND',64,104,g)
  d.add('D5','BZT52C10','SOD123',62,88,{1:'LOCK_12',2:'POWER_GATE'},g,names={'1':'K','2':'A'})
- d.R('100k 1%','LOCK_12','VIN_ADC',39,70,g);d.R('22k 1%','VIN_ADC','GND',39,74,g);d.C('100n','VIN_ADC','GND',39,78,g)
+ d.R('10k 1%','LOCK_12','VIN_ADC',39,70,g);d.R('2.2k 1%','VIN_ADC','GND',39,74,g);d.C('100n','VIN_ADC','GND',39,78,g)
  d.add('D50','BAT54S ADC clamp','SOT23',44,60,{1:'GND',2:'+3V3',3:'VIN_ADC'},g)
  d.add('D51','BAT54S ADC clamp','SOT23',49,60,{1:'GND',2:'+3V3',3:'VS_ADC'},g)
- d.R('100k 1%','LOCK_VS','VS_ADC',49,70,g);d.R('22k 1%','VS_ADC','GND',49,74,g);d.C('100n','VS_ADC','GND',49,78,g)
+ d.R('10k 1%','LOCK_VS','VS_ADC',49,70,g);d.R('2.2k 1%','VS_ADC','GND',49,74,g);d.C('100n','VS_ADC','GND',49,78,g)
  g='02_MCU'
  phys=['PC11','PC12','PC13','PC14','PC15','VBAT','VREF','VDD','VSS','PF0','PF1','NRST','PC0','PC1','PC2','PC3','PA0','PA1','PA2','PA3','PA4','PA5','PA6','PA7','PC4','PC5','PB0','PB1','PB2','PB10','PB11','PB12','PB13','PB14','PB15','PA8','PA9','PC6','PC7','PD8','PD9','PA10','PA11','PA12','PA13','PA14','PA15','PC8','PC9','PD0','PD1','PD2','PD3','PD4','PD5','PD6','PB3','PB4','PB5','PB6','PB7','PB8','PB9','PC10']
  alloc={'VBAT':'+3V3','VREF':'+3V3','VDD':'+3V3','VSS':'GND','NRST':'RESET_N',
@@ -147,7 +147,7 @@ def node():
  d.add('U8','SN74HC08PW','TSSOP14',138,62,{1:'GRANT',2:'RESET_N',3:'SAFE_GRANT',4:'SAFE_GRANT',5:'TIMEOUT_Q',6:'WINDOW',7:'GND',8:'ACTUATE',9:'WINDOW',10:'REQUEST_HOLD',11:None,12:'GND',13:'GND',14:'+3V3'},g)
  d.add('U7','SN74LVC1G74DCUR','VSSOP8',125,62,{1:'PULSE_TRIG',2:'+3V3',3:None,4:'GND',5:'ONCE_Q',6:'SAFE_GRANT',7:'+3V3',8:'+3V3'},g)
  d.add('U6','LTC6993IS6-1#TRMPBF','SOT23_6',125,75,{1:'ONCE_Q',2:'GND',3:'TIMER_SET',4:'TIMER_DIV',5:'+3V3',6:'TIMEOUT_Q'},g)
- d.R('191k 1%','TIMER_SET','GND',120,82,g)
+ d.R('191k 0.5%','TIMER_SET','GND',120,82,g)
  d.R('90.9k 1%','+3V3','TIMER_DIV',128,82,g);d.R('62k 1%','TIMER_DIV','GND',128,86,g)
  d.R('100k','PULSE_TRIG','GND',119,67,g);d.R('100k','REQUEST_HOLD','GND',120,57,g)
  for x,y in [(130,57),(132,68),(119,74)]:d.C('100n','+3V3','GND',x,y,g)
@@ -196,7 +196,7 @@ def master():
  for i,net in enumerate(['NSEL0','NSEL1','GRANT_ENABLE']):d.R('10k',net,'GND',50+i*8,42,g)
  for i in range(4):
   x=15+i*16;d.add(f'JG{i+1}',f'NODE{i+1} GRANT GND','HDR2',x,58,{1:f'GRANT{i+1}_EXT',2:'GND'},g)
-  d.R('100R',f'GRANT{i+1}',f'GRANT{i+1}_EXT',x,52,g)
+  d.R('1k',f'GRANT{i+1}',f'GRANT{i+1}_EXT',x,52,g)
  return d
 
 # Deterministic output helpers.

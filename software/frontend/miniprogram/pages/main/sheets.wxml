@@ -1,0 +1,125 @@
+<block wx:if="{{sheet}}">
+  <view class="shade" bindtap="tap" data-act="close"></view>
+  <view class="sheet">
+    <view class="row"><view class="h">{{sheet==='detail'?'物品详情':sheet==='doorOrder'?'确认柜门操作':sheet==='accounts'?'账号设置':sheet==='boxes'?'选择共享柜':sheet==='form'?'登记物品':'选择可用格口'}}</view>
+      <view class="close" data-act="close" bindtap="tap">×</view>
+    </view>
+    <block wx:if="{{sheet==='accounts'}}">
+      <block wx:if="{{demo}}">
+        <view class="sub">本机演示 · 支付与柜门均为模拟。切换身份可测试排队或运营验收。</view>
+        <view wx:for="{{accounts}}" wx:key="id" class="menu row" bindtap="tap" data-act="{{item.staff?'staffLogin':'login'}}" data-id="{{item.id}}">{{item.name}}<text>›</text></view>
+        <block wx:if="{{staffLogin}}">
+          <input class="field" password="true" value="{{pin}}" placeholder="请输入演示值班码" data-field="pin" bindinput="input"/>
+          <view class="btn" bindtap="tap" data-act="login" data-id="staff">进入运营工作台</view>
+        </block>
+      </block>
+      <view wx:if="{{me}}" class="btn muted" bindtap="tap" data-act="logout">退出登录</view>
+    </block>
+    <block wx:if="{{sheet==='doorOrder'}}">
+      <block wx:for="{{orders}}" wx:key="id">
+        <view wx:if="{{item.id===form.order && (item.state==='paid' || item.state==='renting')}}">
+          <view class="detail row">
+            <view><view class="title">{{item.cell}} · {{item.title}}</view>
+            <view class="sub">{{item.state==='renting'?'请将物品放回原格':'请到柜前核对门号后取物'}}</view></view>
+          </view>
+          <view class="btn" bindtap="tap" data-id="{{item.id}}" data-act="{{item.state==='renting'?'return':'pick'}}">{{item.state==='renting'?'确认开门归还':'确认开门取物'}}</view>
+        </view>
+      </block>
+    </block>
+    <block wx:if="{{sheet==='boxes'}}">
+      <view class="menu row" wx:for="{{v.boxes}}" wx:key="id" bindtap="tap" data-act="box" data-id="{{item.id}}">{{item.name}} · {{item.id}}<text>{{item.online?'在线':'离线'}}</text></view>
+      <input class="field" placeholder="输入柜号，例如 SB26-001" data-field="code" value="{{form.code}}" bindinput="input"/>
+      <view class="btn" bindtap="tap" data-act="manual">按编号排队购买</view>
+      <view class="btn muted" bindtap="tap" data-act="scan">扫描柜体二维码</view>
+    </block>
+    <block wx:if="{{sheet==='detail'}}">
+      <view wx:if="{{!selected}}" class="empty">已售罄或暂不可用，请重新选择</view>
+      <block wx:if="{{selected}}">
+        <view class="detail row">
+          <image class="thumb z{{selected.cell[0]}}" src="{{selected.src}}" mode="aspectFit"/>
+          <view class="grow"><view class="title">{{selected.title}}</view><view class="sub">{{selected.cell}} · {{selected.peer?'同学交易':'运营自营'}} · {{selected.condition||selected.category}}</view><view class="cost">{{selected.cost}}</view></view>
+        </view>
+        <view class="sub">{{selected.description}}</view>
+        <view wx:if="{{selected.rent}}">
+          <view class="row gap">自选时长（小时）<view class="row step">
+            <view data-act="hours" data-value="-1" bindtap="tap">−</view>
+            <input type="number" value="{{hours}}" data-field="hours" bindinput="input"/>
+            <view data-act="hours" data-value="1" bindtap="tap">＋</view>
+          </view></view>
+          <view class="hint">最多 {{v.rules.maxHours}} 小时 · 取到后起租，归还到 {{selected.cell}} 原格。逾期扣 {{v.rules.penalty}} 分，低于 {{v.rules.limit}} 分暂停新购及新租。</view>
+        </view>
+        <view wx:if="{{!selected.rent}}" class="hint">商品取走后不支持退货</view>
+        <view wx:if="{{selected.own}}" class="sub">这是你发布的商品</view>
+        <view wx:elif="{{me.limited}}" class="sub">当前信誉受限，请查看信誉明细</view>
+        <block wx:elif="{{!selected.rent && !queue}}">
+          <view class="btn" data-act="{{demo?'join':'scan'}}" bindtap="tap">{{demo?'模拟扫码排队':'扫码排队购买'}}</view>
+        </block>
+        <view class="hint" wx:elif="{{!selected.rent && queue.ahead}}">前方还有 {{queue.ahead}} 人，轮到后请重新核对库存</view>
+        <view class="btn" wx:elif="{{!quote}}" data-act="quote" bindtap="tap">{{selected.rent?'计算租金':'核对订单'}}</view>
+        <block wx:else>
+          <view class="row gap"><view>合计 {{quote.hours?quote.hours+' 小时':''}}</view><view class="title">¥{{quote.amount}}</view></view>
+          <view class="sub" wx:if="{{quote.due}}">预计应还 {{quote.date}} · 以实际取物时间为准</view>
+          <view class="error" wx:if="{{quote.outside}}">超出柜体开放时间，请重选租期</view>
+          <view class="btn" wx:else bindtap="tap" data-act="order">确认费用并下单</view>
+        </block>
+        <view class="foot" data-act="report" data-id="{{selected.id}}" bindtap="tap">举报物品</view>
+      </block>
+    </block>
+    <block wx:if="{{sheet==='form'}}">
+      <view class="sub">请核实实物和价格 · 禁止销售饮料</view>
+      <block wx:if="{{form.mode==='stock'}}">
+        <view class="buttons"><block wx:for="{{available}}" wx:key="id">
+          <view wx:if="{{item.zone!=='T'}}" class="pill {{form.cell===item.id?'primary':''}}" data-act="set" data-kind="cell" data-value="{{item.id}}" bindtap="tap">{{item.id}}</view>
+        </block></view>
+        <view wx:if="{{!form.cell}}" class="error">没有可补货的空格</view>
+        <view class="buttons">
+          <view class="pill {{!form.rent?'primary':''}}" data-act="set" data-kind="rent" data-value="no" bindtap="tap">出售</view>
+          <view class="pill {{form.rent?'primary':''}}" data-act="set" data-kind="rent" data-value="yes" bindtap="tap">出租</view>
+        </view>
+        <input wx:if="{{form.rent}}" class="field" placeholder="唯一资产编号" data-field="asset" value="{{form.asset}}" bindinput="input"/>
+      </block>
+      <input class="field" placeholder="物品名称" maxlength="30" data-field="title" value="{{form.title}}" bindinput="input"/>
+      <input class="field" placeholder="{{form.rent?'每小时租金（元）':'售价（元）'}}" type="digit" data-field="price" value="{{form.price}}" bindinput="input"/>
+      <input class="field" placeholder="类别，例如文具" data-field="category" value="{{form.category}}" bindinput="input"/>
+      <input class="field" placeholder="成色，例如九成新" data-field="condition" value="{{form.condition}}" bindinput="input"/>
+      <input class="field" placeholder="简要说明，勿填写私人联系方式" data-field="description" value="{{form.description}}" bindinput="input"/>
+      <view class="link gap" bindtap="tap" data-act="photo">{{form.photo?'图片已选，点击替换':'＋ 添加图片（可选）'}}</view>
+      <block wx:if="{{form.mode==='draft'}}">
+        <view class="strong gap">选择出售的柜体和格口</view>
+        <view class="buttons">
+          <view class="pill {{form.size==='small'?'primary':''}}" data-act="set" data-kind="size" data-value="small" bindtap="tap">小格 T03–06</view>
+          <view class="pill {{form.size==='large'?'primary':''}}" data-act="set" data-kind="size" data-value="large" bindtap="tap">大格 T01–02</view>
+        </view>
+        <view wx:if="{{!v.depositBoxes[form.size].length}}" class="sub">暂无合适的空格，仍可保存草稿。</view>
+        <block wx:for="{{v.depositBoxes[form.size]}}" wx:key="id" wx:for-item="cabinet">
+          <view class="menu row cabinet-option {{form.cabinet===cabinet.id?'selected':''}}" bindtap="tap" data-act="set" data-kind="cabinet" data-value="{{cabinet.id}}">
+            <view>{{cabinet.name}} · {{cabinet.id}}</view>
+            <view class="small">{{cabinet.cells.length}} 个空格{{form.cabinet===cabinet.id?' · 已选':''}}</view>
+          </view>
+          <view class="buttons registration-cells" wx:if="{{form.cabinet===cabinet.id}}">
+            <view class="pill {{form.depositCell===item.id?'primary':''}}" wx:for="{{cabinet.cells}}" wx:key="id" bindtap="tap" data-act="set" data-kind="depositCell" data-value="{{item.id}}">{{item.id}}</view>
+          </view>
+        </block>
+        <block wx:if="{{form.depositCell}}">
+          <view class="sub gap">到柜后开格存入，待运营人员审核后上架。</view>
+          <view class="btn" bindtap="tap" data-act="registerDeposit">打开 {{form.depositCell}} 存入</view>
+        </block>
+        <view class="btn muted" bindtap="tap" data-act="save">保存草稿</view>
+      </block>
+      <view wx:else class="btn" bindtap="tap" data-act="save">{{form.mode==='stock'?'打开 '+form.cell+' 放入':'保存修改'}}</view>
+    </block>
+    <block wx:if="{{sheet==='choose'}}">
+      <view class="sub">到柜后核对柜号并选择格口。只显示在线柜体内尺寸匹配的空格。</view>
+      <view class="empty" wx:if="{{!v.depositBoxes[form.size].length}}">暂无合适的空格，草稿已保留</view>
+      <view class="menu deposit-cabinet" wx:for="{{v.depositBoxes[form.size]}}" wx:key="id" wx:for-item="cabinet">
+        <view class="row">
+          <view class="strong">{{cabinet.name}} · {{cabinet.id}}</view>
+          <view class="small">{{cabinet.cells.length}} 个空格</view>
+        </view>
+        <view class="buttons">
+          <view class="pill primary" wx:for="{{cabinet.cells}}" wx:key="id" data-act="deposit" data-value="{{cabinet.id}}" data-id="{{item.id}}" bindtap="tap">打开 {{item.id}} 存入</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</block>

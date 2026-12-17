@@ -1,0 +1,82 @@
+<block wx:if="{{tab==='sell'}}">
+  <view class="heading row"><view class="title">同学交易</view><view class="pill primary" data-act="form" data-kind="draft" bindtap="tap">＋ 发布闲置</view></view>
+  <view class="sub">仅限中层 T 区 · 4 个小格、2 个大格。到柜存入并通过审核后上架，禁止饮料。</view>
+  <view wx:if="{{!owned.length}}" class="empty">还没有发布商品</view>
+  <view class="card" wx:for="{{owned}}" wx:key="id">
+    <view class="row"><view class="h">{{item.title}}</view><text class="link">{{item.label}}</text></view>
+    <view class="sub">{{item.cost}} · {{item.size==='large'?'大格':'小格'}} {{item.cell||''}} · {{item.condition}}</view>
+    <view class="buttons">
+      <view wx:if="{{item.state==='draft'}}" class="pill primary" bindtap="tap" data-act="choose" data-id="{{item.id}}">到柜存入</view>
+      <view wx:if="{{item.state==='ready'||item.state==='review'||item.state==='draft'}}" class="pill" bindtap="tap" data-act="form" data-kind="{{item.state==='draft'?'draft':'edit'}}" data-id="{{item.id}}">编辑</view>
+      <view wx:if="{{item.state==='draft'}}" class="pill" bindtap="tap" data-act="remove" data-id="{{item.id}}">删除草稿</view>
+      <view wx:if="{{item.state==='ready'||item.state==='review'||item.state==='rejected'}}" class="pill" bindtap="tap" data-act="withdraw" data-id="{{item.id}}">撤回取走</view>
+      <view wx:if="{{item.state==='loading'||item.state==='withdrawing'}}" class="pill" bindtap="tap" data-act="resume" data-id="{{item.id}}">继续开门</view>
+    </view>
+  </view>
+  <view class="heading h">成交与结算</view>
+  <view class="card row" wx:for="{{sales}}" wx:key="id">{{item.title}} · ¥{{item.amount}}<text>{{item.settlement==='done'?'已登记结算':'待结算'}}</text></view>
+  <view class="empty" wx:if="{{!sales.length}}">暂无成交</view>
+</block>
+
+<block wx:if="{{tab==='user'}}">
+  <view class="heading row"><view class="title">{{me.name}}</view><view class="link" bindtap="tap" data-act="sheet" data-id="accounts">账号设置 ›</view></view>
+  <view class="score row" data-act="profile" data-id="score" bindtap="tap">
+    <view><view class="h">信誉分　{{me.score}}</view><view class="small">{{me.limited?'暂停新购和新租，可归还及申诉':'当前可正常购物'}}</view></view><view>查看明细 ›</view>
+  </view>
+  <view class="seg">
+    <view class="opt {{profile==='orders'?'on':''}}" bindtap="tap" data-act="profile" data-id="orders">全部订单</view>
+    <view class="opt {{profile==='rent'?'on':''}}" bindtap="tap" data-act="profile" data-id="rent">租借</view>
+    <view class="opt {{profile==='score'?'on':''}}" bindtap="tap" data-act="profile" data-id="score">信誉</view>
+    <view class="opt {{profile==='cases'?'on':''}}" bindtap="tap" data-act="profile" data-id="cases">反馈</view>
+  </view>
+  <block wx:if="{{profile==='orders'||profile==='rent'}}">
+    <view wx:for="{{v.other}}" wx:key="index" class="queue" data-act="box" data-id="{{item.box}}" bindtap="tap">{{item.title}} · 在 {{item.box}} 有未完成订单 ›</view>
+    <view wx:if="{{!orders.length || (profile==='rent' && !rentCount)}}" class="empty">本柜暂无相关订单</view>
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="card" wx:if="{{profile==='orders'||item.rent}}">
+        <view class="small">#{{item.sn}} · {{item.time}} · {{item.cell}}</view>
+        <view class="row gap"><view class="h">{{item.title}}</view><view class="link">{{item.label}}</view></view>
+        <view class="strong">¥{{item.amount}} {{item.rent?' · '+item.hours+' 小时 · '+item.asset:' · 取走后不支持退货'}}</view>
+        <view wx:if="{{item.state==='pending'}}" class="sub">请在 {{item.limit}} 前付款</view>
+        <view wx:if="{{item.deadline}}" class="sub">起租 {{item.takenTime}} · 应还 {{item.deadline}}</view>
+        <view wx:if="{{item.state==='renting'}}" class="hint">{{item.remains}} · 归还至 {{item.cell}} 原格</view>
+        <view class="sub" wx:if="{{item.hold}}">归还故障复核中 · 暂缓争议扣分</view>
+        <view class="sub" wx:if="{{item.handed}}">交回 {{item.handTime}} · 凭据 {{item.receipt}}</view>
+        <view wx:if="{{item.note}}" class="sub">验收记录 · {{item.note}}</view>
+        <view class="buttons">
+          <block wx:if="{{item.state==='pending'}}">
+            <view class="pill primary" data-act="pay" data-id="{{item.id}}" bindtap="tap">继续付款</view>
+            <view class="pill" data-act="cancel" data-id="{{item.id}}" bindtap="tap">取消订单</view>
+          </block>
+          <view wx:if="{{item.state==='paying' && item.payArgs}}" class="pill primary" data-act="checkout" data-id="{{item.id}}" bindtap="tap">微信支付</view>
+          <block wx:if="{{item.state==='paid'}}">
+            <view class="pill primary" data-act="pick" data-id="{{item.id}}" bindtap="tap">开门取物</view>
+            <view class="pill" data-act="help" data-kind="pickup" data-id="{{item.id}}" bindtap="tap">未取到货</view>
+          </block>
+          <block wx:if="{{item.state==='renting'}}">
+            <view class="pill primary" data-act="return" data-id="{{item.id}}" bindtap="tap">归还开门</view>
+            <view class="pill" data-act="help" data-kind="fault" data-id="{{item.id}}" bindtap="tap">归还故障</view>
+          </block>
+          <view class="pill" data-act="help" data-kind="feedback" data-id="{{item.id}}" bindtap="tap">问题反馈</view>
+        </view>
+      </view>
+    </block>
+  </block>
+  <block wx:if="{{profile==='score'}}">
+    <view class="sub">低于 {{v.rules.limit}} 分暂停新购与新租。逾期每单扣 {{v.rules.penalty}} 分。申诉通过后恢复误扣分数，仍可归还和处理已有订单。</view>
+    <view class="empty" wx:if="{{!scores.length}}">暂无信誉变动</view>
+    <view class="card" wx:for="{{scores}}" wx:key="id">
+      <view class="row"><view>{{item.reason}}</view><view>{{item.before}} → {{item.after}}</view></view>
+      <view class="sub">{{item.time}} · {{item.order}}</view>
+      <view class="link" wx:if="{{item.kind==='late'}}" data-act="help" data-kind="appeal" data-id="{{item.order}}" bindtap="tap">提交申诉 ›</view>
+    </view>
+  </block>
+  <block wx:if="{{profile==='cases'}}">
+    <view class="empty" wx:if="{{!cases.length}}">暂无反馈</view>
+    <view class="card" wx:for="{{cases}}" wx:key="id">
+      <view class="strong">{{item.title}} · {{item.label}}</view>
+      <view class="sub">{{item.time}} · {{item.reason}}</view>
+      <view class="hint">{{item.reply||'等待运营人员核查'}}</view>
+    </view>
+  </block>
+</block>

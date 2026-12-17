@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><link rel="icon" href="/assets/brand.svg" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sharebox · 小程序本机预览</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #e4e6f3;
+      font:
+        14px -apple-system,
+        'PingFang SC',
+        sans-serif;
+      color: #262842;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+    }
+    main {
+      width: min(100%, 410px);
+    }
+    aside {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 12px 12px;
+    }
+    a {
+      color: #493ea8;
+      text-decoration: none;
+    }
+    iframe {
+      display: block;
+      border: none;
+      background: #f7f8fc;
+      width: 100%;
+      height: min(850px, calc(100dvh - 62px));
+      border-radius: 26px;
+      box-shadow: 0 14px 46px #35305e21;
+    }
+    @media (max-width: 420px) {
+      aside {
+        font-size: 12px;
+      }
+      iframe {
+        height: calc(100dvh - 40px);
+        border-radius: 0;
+      }
+    }
+  </style>
+  <main>
+    <aside>
+      <b id="preview-heading">小程序 · 本地模拟</b>
+      <a href="/preview/?role=operator" target="_blank" rel="noopener">运营端 ↗</a>
+      <a href="/preview/" target="_blank" rel="noopener">新开一台设备 ↗</a>
+    </aside>
+    <iframe src="/preview/device.html" title="小程序预览"></iframe>
+    <script>
+      const cabinetQuery = new URLSearchParams(location.search)
+      const scene = cabinetQuery.get('scene') || cabinetQuery.get('bc')
+      const deviceQuery = new URLSearchParams()
+      if (scene) deviceQuery.set('scene', scene)
+      if (cabinetQuery.get('role') === 'operator') {
+        deviceQuery.set('role', 'operator')
+        document.getElementById('preview-heading').textContent = '运营端 · 本地模拟'
+      }
+      if (deviceQuery.size) document.querySelector('iframe').src = '/preview/device.html?' + deviceQuery
+    </script>
+  </main>
+</html>

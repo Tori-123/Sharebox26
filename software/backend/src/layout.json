@@ -1,0 +1,162 @@
+{
+  "version": "H01-v0.6",
+  "mapping": "H03-map-v0.2",
+  "doors": [
+    {
+      "id": "A09",
+      "zone": "A",
+      "size": "small",
+      "row": 1540
+    },
+    {
+      "id": "A10",
+      "zone": "A",
+      "size": "small",
+      "row": 1540
+    },
+    {
+      "id": "A11",
+      "zone": "A",
+      "size": "small",
+      "row": 1540
+    },
+    {
+      "id": "A12",
+      "zone": "A",
+      "size": "small",
+      "row": 1540
+    },
+    {
+      "id": "A05",
+      "zone": "A",
+      "size": "small",
+      "row": 1400
+    },
+    {
+      "id": "A06",
+      "zone": "A",
+      "size": "small",
+      "row": 1400
+    },
+    {
+      "id": "A07",
+      "zone": "A",
+      "size": "small",
+      "row": 1400
+    },
+    {
+      "id": "A08",
+      "zone": "A",
+      "size": "small",
+      "row": 1400
+    },
+    {
+      "id": "A01",
+      "zone": "A",
+      "size": "small",
+      "row": 1260
+    },
+    {
+      "id": "A02",
+      "zone": "A",
+      "size": "small",
+      "row": 1260
+    },
+    {
+      "id": "A03",
+      "zone": "A",
+      "size": "small",
+      "row": 1260
+    },
+    {
+      "id": "A04",
+      "zone": "A",
+      "size": "small",
+      "row": 1260
+    },
+    {
+      "id": "T03",
+      "zone": "T",
+      "size": "small",
+      "row": 1040
+    },
+    {
+      "id": "T04",
+      "zone": "T",
+      "size": "small",
+      "row": 1040
+    },
+    {
+      "id": "T05",
+      "zone": "T",
+      "size": "small",
+      "row": 1040
+    },
+    {
+      "id": "T06",
+      "zone": "T",
+      "size": "small",
+      "row": 1040
+    },
+    {
+      "id": "T01",
+      "zone": "T",
+      "size": "large",
+      "row": 840
+    },
+    {
+      "id": "T02",
+      "zone": "T",
+      "size": "large",
+      "row": 840
+    },
+    {
+      "id": "B03",
+      "zone": "B",
+      "size": "small",
+      "row": 610
+    },
+    {
+      "id": "B04",
+      "zone": "B",
+      "size": "small",
+      "row": 610
+    },
+    {
+      "id": "C03",
+      "zone": "C",
+      "size": "small",
+      "row": 610
+    },
+    {
+      "id": "C04",
+      "zone": "C",
+      "size": "small",
+      "row": 610
+    },
+    {
+      "id": "B01",
+      "zone": "B",
+      "size": "small",
+      "row": 400
+    },
+    {
+      "id": "B02",
+      "zone": "B",
+      "size": "small",
+      "row": 400
+    },
+    {
+      "id": "C01",
+      "zone": "C",
+      "size": "small",
+      "row": 400
+    },
+    {
+      "id": "C02",
+      "zone": "C",
+      "size": "small",
+      "row": 400
+    }
+  ]
+}

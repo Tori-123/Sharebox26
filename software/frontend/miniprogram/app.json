@@ -1,0 +1,6 @@
+{
+  "pages":["pages/main/main"],
+  "window":{"navigationBarTitleText":"Sharebox 共享盒子","navigationBarTextStyle":"black","navigationBarBackgroundColor":"#f7f8fc","backgroundColor":"#f7f8fc","enablePullDownRefresh":true},
+  "style":"v2",
+  "sitemapLocation":"sitemap.json"
+}

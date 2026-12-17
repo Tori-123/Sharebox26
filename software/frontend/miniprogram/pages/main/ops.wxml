@@ -1,0 +1,83 @@
+<block wx:if="{{tab==='tools' && me.staff}}">
+  <view class="heading row"><view class="title">运营工作台</view><view class="pill primary" bindtap="tap" data-act="form" data-kind="stock">＋ 现场补货</view></view>
+  <view class="row sub">当前柜体 {{boxInfo.name}} · {{box}}<view class="link" bindtap="tap" data-act="sheet" data-id="boxes">切换柜体</view></view>
+  <view class="seg">
+    <view class="opt {{opsSection==='tasks'?'on':''}}" bindtap="tap" data-act="opsSection" data-id="tasks">待办</view>
+    <view class="opt {{opsSection==='stock'?'on':''}}" bindtap="tap" data-act="opsSection" data-id="stock">库存和审核</view>
+    <view class="opt {{opsSection==='doors'?'on':''}}" bindtap="tap" data-act="opsSection" data-id="doors">设备</view>
+    <view class="opt {{opsSection==='logs'?'on':''}}" bindtap="tap" data-act="opsSection" data-id="logs">记录</view>
+  </view>
+  <view class="sub" wx:if="{{!ops}}">正在加载运营数据…</view>
+  <block wx:if="{{ops && opsSection==='tasks'}}">
+  <view class="card">
+    <view class="h">待处理</view>
+    <view class="sub">{{ops.checks.length}} 笔归还待验 · {{ops.cases.length}} 条反馈 · {{ops.sales.length}} 笔待登记结算</view>
+    <view class="link" bindtap="tap" data-act="opsSection" data-id="stock">{{ops.reviewCount}} 件个人商品待审核 ›</view>
+  </view>
+  <view class="card" wx:if="{{ops.move}}">
+    <view class="h">当前操作 · {{ops.move.cell}} · {{ops.move.status}}</view>
+    <view class="sub">{{ops.move.title}} · {{ops.move.label}}</view>
+    <view class="buttons">
+      <view wx:if="{{ops.move.state==='closed'}}" class="pill" bindtap="tap" data-act="staffConfirm" data-id="{{ops.move.id}}">现场核实已交接</view>
+      <view wx:else class="pill" bindtap="tap" data-act="reconcile" data-id="{{ops.move.id}}" data-kind="closed">核实已关门</view>
+      <view class="pill" bindtap="tap" data-act="reconcile" data-id="{{ops.move.id}}" data-kind="notDelivered">已关且未交接</view>
+    </view>
+  </view>
+  <view class="card" wx:for="{{ops.cases}}" wx:key="id">
+    <view class="strong">{{item.cell}} · {{item.label}} · {{item.title}}</view>
+    <view class="sub">{{item.time}} · {{item.reason}}</view>
+    <view class="buttons" wx:if="{{item.kind==='pickup'}}">
+      <view class="pill" data-act="resolve" data-id="{{item.id}}" data-kind="retry" bindtap="tap">核实未取 · 重试</view>
+      <view class="pill" data-act="resolve" data-id="{{item.id}}" data-kind="refund" bindtap="tap">未交付退款</view>
+    </view>
+    <view class="buttons" wx:elif="{{item.kind==='fault'||item.kind==='appeal'}}">
+      <view class="pill" data-act="resolve" data-id="{{item.id}}" data-kind="approve" bindtap="tap">属实免扣</view>
+      <view class="pill" data-act="resolve" data-id="{{item.id}}" data-kind="deny" bindtap="tap">不通过</view>
+    </view>
+    <view class="link" wx:else data-act="resolve" data-id="{{item.id}}" data-kind="close" bindtap="tap">登记处理结果 ›</view>
+  </view>
+  <view class="card" wx:for="{{ops.checks}}" wx:key="id">
+    <view class="h">待验收 · {{item.cell}} {{item.title}}</view>
+    <view class="sub">{{item.asset}} · 交回 {{item.handTime}} · 应还 {{item.deadline}}</view>
+    <view class="buttons">
+      <view class="pill primary" data-act="inspect" data-kind="pass" data-id="{{item.id}}" bindtap="tap">合格再租</view>
+      <view class="pill" data-act="inspect" data-kind="wrong" data-id="{{item.id}}" bindtap="tap">空还或错还</view>
+      <view class="pill" data-act="inspect" data-kind="damaged" data-id="{{item.id}}" bindtap="tap">损坏停用</view>
+    </view>
+  </view>
+  <view class="card" wx:for="{{ops.sales}}" wx:key="id">
+    <view class="strong">{{item.title}} · ¥{{item.amount}} · 卖家 {{item.seller}}</view>
+    <view class="link" data-act="settle" data-id="{{item.id}}" bindtap="tap">登记已完成结算 ›</view>
+  </view>
+  </block>
+  <block wx:if="{{ops && opsSection==='doors'}}">
+  <view class="heading row"><view class="h">格口巡检</view><view class="pill" data-act="pause" data-kind="{{ops.paused?'resume':'pause'}}" bindtap="tap">{{ops.paused?'恢复整柜':'整柜停用'}}</view></view>
+  <view class="buttons">
+    <view wx:for="{{cells}}" wx:key="id" class="pill {{item.blocked?'alert':''}}" bindtap="tap" data-act="maintenance" data-id="{{item.id}}" data-kind="{{item.blocked?'enable':'block'}}">{{item.id}} {{item.blocked?'恢复':'停用'}}</view>
+  </view>
+  </block>
+  <block wx:if="{{ops && opsSection==='stock'}}">
+  <view class="heading h">库存与审核</view>
+  <view class="card" wx:for="{{ops.items}}" wx:key="id">
+    <view class="row"><view class="strong">{{item.cell}} {{item.title}}</view>{{item.cost}} · {{item.label}}</view>
+    <view class="small">{{item.asset||item.condition}} {{item.description}}</view>
+    <image wx:if="{{item.photo}}" class="thumb" src="{{item.src}}" mode="aspectFit"/>
+    <view class="buttons">
+      <block wx:if="{{item.state==='review'}}">
+        <view class="pill primary" data-act="approve" data-id="{{item.id}}" data-value="{{item.revision}}" bindtap="tap">实物核对上架</view>
+        <view class="pill" data-act="reject" data-id="{{item.id}}" data-value="{{item.revision}}" bindtap="tap">退回卖家处理</view>
+      </block>
+      <block wx:if="{{!item.peer}}">
+        <view wx:if="{{item.state==='ready'}}" class="pill" data-act="form" data-id="{{item.id}}" data-kind="edit" bindtap="tap">编辑</view>
+        <view wx:if="{{item.state==='ready'||item.state==='rejected'}}" class="pill" data-act="withdraw" data-id="{{item.id}}" bindtap="tap">下架取走</view>
+        <view wx:if="{{item.state==='loading'||item.state==='withdrawing'}}" class="pill" data-act="resume" data-id="{{item.id}}" bindtap="tap">继续开门</view>
+      </block>
+    </view>
+  </view>
+  </block>
+  <block wx:if="{{ops && opsSection==='logs'}}">
+  <view class="heading h">最近操作</view>
+  <view class="card" wx:for="{{ops.logs}}" wx:key="seq">{{item.time}} · {{item.actor}} · {{item.action}} · {{item.result}}</view>
+  <view class="empty" wx:if="{{!ops.logs.length}}">暂无操作记录</view>
+  </block>
+</block>

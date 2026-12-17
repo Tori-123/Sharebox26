@@ -313,19 +313,34 @@ def write_schematic(d,folder):
  root=f'(kicad_sch (version 20250114) (generator "sharebox26-draft") (uuid {q(rootid)}) (paper "A4") (title_block (title {q(d.name)}) (date "2026-12-14") (rev "0.1 DRAFT")) (lib_symbols)'+''.join(sheets)+')'
  (folder/(d.name+'.kicad_sch')).write_text(root);sexpr(root)
 
+# Reference labels that otherwise land on a solder-mask opening. Offsets are
+# from the default position, and only apply to the node board.
+NODE_SILK={
+ 'C4':(1.2,0),'J4':(1.8,0),'SW3':(2.4,0),'R11':(-2.4,0),'J3':(0,-5.6),
+ 'U9':(-3.2,-4),'R29':(3.2,-3.2),'D7':(1.2,1.2),'JL01':(0,1.2),'JL02':(0,1.2),
+ 'JL04':(0,1.2),'R38':(3.2,-3.2),'JL05':(0,1.2),'JL06':(0,1.2),'JL07':(0,1.2),
+ 'JL08':(0,1.2),'D38':(1.2,1.2),'C38':(-3.2,-3.2),'R73':(1.2,0),'C40':(-1.2,0),
+}
+
+def sheet_origin(d):
+ # KiCad's A4 sheet is 297 x 210 mm. A board drawn from (0, 0) sits on the
+ # corner and crosses the 10 mm drawing-sheet frame.
+ return (297-d.w)/2,(210-d.h)/2
+
 def make_board(d,folder,routes=None):
- nm=d.netmap();ni={n:i+1 for i,n in enumerate(nm)}
+ nm=d.netmap();ni={n:i+1 for i,n in enumerate(nm)};ox,oy=sheet_origin(d)
  lines=['(kicad_pcb (version 20240108) (generator "sharebox26-draft") (general (thickness 1.6)) (paper "A4")',
  '(title_block (title "Sharebox26 DRAFT - NOT FOR FABRICATION") (date "2026-12-14") (rev "0.1"))',
  '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user))',
  '(setup (pad_to_mask_clearance 0.05) (solder_mask_min_width 0.1))','(net 0 "")']
  lines += [f'(net {i} {q(n)})' for n,i in ni.items()]
  for c in d.parts:
-  lines.append(f'(footprint {q("Sharebox26_Draft:"+c["fp"])} (layer "F.Cu") (tstamp {q(uid(d.name+c["ref"]))}) (at {c["x"]} {c["y"]}) (attr {"through_hole" if any(z["drill"] for z in FPS[c["fp"]]) else "smd"})')
+  lines.append(f'(footprint {q("Sharebox26_Draft:"+c["fp"])} (layer "F.Cu") (tstamp {q(uid(d.name+c["ref"]))}) (at {c["x"]+ox} {c["y"]+oy}) (attr {"through_hole" if any(z["drill"] for z in FPS[c["fp"]]) else "smd"})')
   bb=body(c)
   lines.append(f'(fp_rect (start {bb[0]} {bb[1]}) (end {bb[2]} {bb[3]}) (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd"))')
   lines.append(f'(path {q("/"+uid(d.name)+"/"+uid(d.name+"/sheet/"+c["group"])+"/"+uid(d.name+"/"+c["ref"]))})')
-  lines.append(f'(fp_text reference {q(c["ref"])} (at 0 {bb[1]-.8}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness .12))))')
+  dx,dy=NODE_SILK.get(c['ref'],(0,0)) if d.name=='SB26_NODE8_DRAFT' else (0,0)
+  lines.append(f'(fp_text reference {q(c["ref"])} (at {dx} {bb[1]-.8+dy}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness .12))))')
   lines.append(f'(fp_text value {q(c["value"])} (at 0 3.8) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))')
   for field,text in (('Comment',jlc_comment(c['value'])),('JLC_Footprint',JLC_FP[c['fp']]),('JLC_Place',jlc_place(c['fp']))):
    lines.append(f'(property {q(field)} {q(text)} (at 0 0 0) (layer "F.Fab") (hide yes) (uuid {q(uid(d.name+"/"+c["ref"]+"/"+field))}) (effects (font (size 0.8 0.8) (thickness 0.1))))')
@@ -335,18 +350,18 @@ def make_board(d,folder,routes=None):
    if c['rotation']%180:w,h=h,w
    lines.append(f'(pad {q(z["n"])} {"thru_hole" if pth else "smd"} rect (at {z["ax"]-c["x"]:.4f} {z["ay"]-c["y"]:.4f}) (size {w} {h}) '+(f'(drill {z["drill"]}) ' if pth else '')+f'(layers {"\"*.Cu\" \"*.Mask\"" if pth else "\"F.Cu\" \"F.Paste\" \"F.Mask\""}) '+pn+')')
   lines.append(')')
- for a,b in [((0,0),(d.w,0)),((d.w,0),(d.w,d.h)),((d.w,d.h),(0,d.h)),((0,d.h),(0,0))]:lines.append(f'(gr_line (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (stroke (width .05) (type default)) (layer "Edge.Cuts") (tstamp {q(uid(d.name+str(a)))}))')
+ for a,b in [((ox,oy),(d.w+ox,oy)),((d.w+ox,oy),(d.w+ox,d.h+oy)),((d.w+ox,d.h+oy),(ox,d.h+oy)),((ox,d.h+oy),(ox,oy))]:lines.append(f'(gr_line (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (stroke (width .05) (type default)) (layer "Edge.Cuts") (tstamp {q(uid(d.name+str(a)))}))')
  for x,y in [(4,4),(d.w-4,4),(4,d.h-4),(d.w-4,d.h-4)]:
-  lines.append(f'(footprint "MountingHole_3.2mm_DRAFT" (layer "F.Cu") (at {x} {y}) (attr exclude_from_pos_files exclude_from_bom) (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))')
- lines.append(f'(gr_text "{d.name}  v0.1  REVIEW ONLY" (at {d.w/2} {d.h-1.5}) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))')
+  lines.append(f'(footprint "Sharebox26_Draft:MountingHole_3.2mm_DRAFT" (layer "F.Cu") (at {x+ox} {y+oy}) (attr exclude_from_pos_files exclude_from_bom) (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))')
+ lines.append(f'(gr_text "{d.name}  v0.1  REVIEW ONLY" (at {d.w/2+ox} {d.h-1.5+oy}) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))')
  if routes:
   for net,L,w,pts in routes['wires']:
-   for a,b in zip(pts,pts[1:]):lines.append(f'(segment (start {a[0]:.4f} {a[1]:.4f}) (end {b[0]:.4f} {b[1]:.4f}) (width {w:.4f}) (layer {q(L)}) (net {ni[net]}))')
-  for net,x,y,sz in routes['vias']:lines.append(f'(via (at {x:.4f} {y:.4f}) (size {sz}) (drill .3) (layers "F.Cu" "B.Cu") (net {ni[net]}))')
+   for a,b in zip(pts,pts[1:]):lines.append(f'(segment (start {a[0]+ox:.4f} {a[1]+oy:.4f}) (end {b[0]+ox:.4f} {b[1]+oy:.4f}) (width {w:.4f}) (layer {q(L)}) (net {ni[net]}))')
+  for net,x,y,sz in routes['vias']:lines.append(f'(via (at {x+ox:.4f} {y+oy:.4f}) (size {sz}) (drill .3) (layers "F.Cu" "B.Cu") (net {ni[net]}))')
  if routes and routes.get('ground_triangles'):
   # Graphic polygons, not a KiCad zone: KiCad 8 refills a zone and pulls this pour inside the 0.15 mm gap.
   for i,tri in enumerate(routes['ground_triangles']):
-   pts=''.join(f'(xy {x:.6f} {y:.6f}) ' for x,y in tri)
+   pts=''.join(f'(xy {x+ox:.6f} {y+oy:.6f}) ' for x,y in tri)
    lines.append(f'(gr_poly (pts {pts}) (stroke (width 0) (type solid)) (fill solid) (layer "B.Cu") (tstamp {q(uid(d.name+"/gnd/"+str(i)))}))')
  lines.append(')');content='\n'.join(lines);sexpr(content);(folder/(d.name+'.kicad_pcb')).write_text(content)
  # Minimal project settings. Numerical rule checking still done independently, no native KiCad claim.
@@ -417,11 +432,12 @@ def pack(d):
 def footprint_library(ds):
  folder=BASE/'Sharebox26_Draft.pretty';folder.mkdir(exist_ok=True)
  for fp in sorted({c['fp'] for d in ds for c in d.parts}):
-  ps=FPS[fp];b=body({'fp':fp});lines=[f'(footprint {q(fp)} (version 20240108) (generator "sharebox26-draft") (layer "F.Cu")',f'(fp_text reference "REF**" (at 0 {b[1]-.8}) (layer "F.SilkS") (effects (font (size .8 .8) (thickness .12))))',f'(fp_text value {q(fp)} (at 0 {b[3]+.8}) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))',f'(fp_rect (start {b[0]} {b[1]}) (end {b[2]} {b[3]}) (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd"))']
+  ps=FPS[fp];b=body({'fp':fp});attr='through_hole' if any(z['drill'] for z in ps) else 'smd';lines=[f'(footprint {q(fp)} (version 20240108) (generator "sharebox26-draft") (layer "F.Cu") (attr {attr})',f'(fp_text reference "REF**" (at 0 {b[1]-.8}) (layer "F.SilkS") (effects (font (size .8 .8) (thickness .12))))',f'(fp_text value {q(fp)} (at 0 {b[3]+.8}) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))',f'(fp_rect (start {b[0]} {b[1]}) (end {b[2]} {b[3]}) (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd"))']
   for z in ps:
    pth=bool(z['drill']);layers='"*.Cu" "*.Mask"' if pth else '"F.Cu" "F.Paste" "F.Mask"';drill=f'(drill {z["drill"]})' if pth else ''
    lines.append(f'(pad {q(z["n"])} {"thru_hole" if pth else "smd"} rect (at {z["x"]} {z["y"]}) (size {z["w"]} {z["h"]}) {drill} (layers {layers}))')
   lines.append(')');(folder/(fp+'.kicad_mod')).write_text(''.join(lines))
+ (folder/'MountingHole_3.2mm_DRAFT.kicad_mod').write_text('(footprint "MountingHole_3.2mm_DRAFT" (version 20240108) (generator "sharebox26-draft") (layer "F.Cu") (attr exclude_from_pos_files exclude_from_bom)(pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))')
  for sub in ['node8','master-interface']:(BASE/sub/'fp-lib-table').write_text('(fp_lib_table (lib (name "Sharebox26_Draft") (type "KiCad") (uri "${KIPRJMOD}/../Sharebox26_Draft.pretty") (options "") (descr "Review-only footprints; exact ordered parts must be checked")))')
 
 def main():

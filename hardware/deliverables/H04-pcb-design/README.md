@@ -2,7 +2,7 @@
 
 > H04-v0.4 · 2026-12-14 · **EDA-v0.1已生成原理图、PCB与真实布线；未批准打样，H04保持进行中。**
 
-[本版工程、PDF和预览](eda-v0.1/README.md) · [电路逐项解释](eda-v0.1/DESIGN_NOTES.md) · [柜内接线](eda-v0.1/WIRING.md) · [检查与放行边界](eda-v0.1/CHECKS_AND_RELEASE.md)
+[本版工程、PDF和预览](eda-v0.1/README.md) · [两块板走线图](eda-v0.1/ROUTING.md) · [电路逐项解释](eda-v0.1/DESIGN_NOTES.md) · [柜内接线](eda-v0.1/WIRING.md) · [检查与放行边界](eda-v0.1/CHECKS_AND_RELEASE.md)
 
 [H04任务](../../TASKS.md#h04) · [分阶段计划](PLAN.md) · [全部确认项目](DECISION_REGISTER.md) · [主控与节点解释](CONTROLLER_AND_BUS.md) · [接口评审](INTERFACES_AND_REVIEW.md) · [节点需求](NODE_REQUIREMENTS.md) · [当前物理引脚草案](PIN_PLAN.md) · [诊断字段](DIAGNOSTIC_FIELDS.md)
 

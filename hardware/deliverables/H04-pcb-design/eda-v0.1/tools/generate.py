@@ -297,8 +297,15 @@ def write_schematic(d,folder):
      # Local labels deliberately global type: connectivity crosses sheets by exact net name.
      ang=0 if side=='L' else 180
      items.append(f'(global_label {q(net)} (shape bidirectional) (at {ex} {yy:.4f} {ang}) (effects (font (size .85 .85)) (justify {"right" if side=="L" else "left"})) (uuid {q(uid(symboluuid+pin+"label"))}) (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {ex} {yy:.4f} {ang}) (effects (font (size 1 1)) hide)))')
+     from schematic_notes import note_for, text_item
+     body=note_for(c['ref'], pin, x, len(pads))
+     if body:
+      tx=ex+(-9 if side=='L' else 9); just='right bottom' if side=='L' else 'left bottom'
+      items.append(text_item(body, tx, yy, just, d.name+'/'+c['ref']+'/'+pin))
     else:items.append(f'(no_connect (at {xx} {yy:.4f}) (uuid {q(uid(symboluuid+pin+"NC"))}))')
-  content=f'(kicad_sch (version 20250114) (generator "sharebox26-draft") (uuid {q(sheetid)}) (paper "A3" portrait) (title_block (title {q(d.name+" / "+group)}) (date "2026-12-14") (rev "0.1 DRAFT") (comment 1 "NOT FOR FABRICATION. Physical pins shown; net labels connect globally.") (comment 2 "Generic embedded symbols: native ERC pin-type review still required.")) (lib_symbols '+''.join(libs)+')'+''.join(items)+')'
+  from schematic_notes import BANNERS, text_item as banner_item
+  if group in BANNERS: items.append(banner_item(BANNERS[group], 12, 8, 'left bottom', d.name+'/'+group+'/banner'))
+  content=f'(kicad_sch (version 20250114) (generator "sharebox26-draft") (uuid {q(sheetid)}) (paper "A3" portrait) (title_block (title {q(d.name+" / "+group)}) (date "2026-12-14") (rev "0.1 DRAFT") (comment 1 "NOT FOR FABRICATION. Connector text says where each pin goes. Net labels still connect globally.") (comment 2 "Generic embedded symbols: native ERC pin-type review still required.")) (lib_symbols '+''.join(libs)+')'+''.join(items)+')'
   (folder/file).write_text(content)
   sx=20+(idx-1)%3*85;sy=25+(idx-1)//3*38
   sheets.append(f'(sheet (at {sx} {sy}) (size 75 25) (stroke (width .1524) (type default)) (fill (color 0 0 0 0)) (uuid {q(sheetuuid)}) (property "Sheetname" {q(group)} (at {sx} {sy-1} 0) (effects (font (size 1 1)) (justify left bottom))) (property "Sheetfile" {q(file)} (at {sx} {sy+26} 0) (effects (font (size 1 1)) (justify left top))) (instances (project {q(d.name)} (path {q("/"+rootid)} (page {q(idx+1)})))))')

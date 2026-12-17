@@ -155,6 +155,16 @@ def render_schematic(d,folder):
   for label in children(t,'global_label'):
    x,y,angle=map(float,one(label,'at')[1:]);pdf.setFont('Helvetica',3.3);pdf.setFillColorRGB(.05,.35,.2)
    (pdf.drawRightString if angle==0 else pdf.drawString)(x*mm,(420-y+.25)*mm,label[1])
+  from reportlab.pdfbase import pdfmetrics
+  from reportlab.pdfbase.ttfonts import TTFont
+  if 'Hei' not in pdfmetrics.getRegisteredFontNames():
+   pdfmetrics.registerFont(TTFont('Hei','/System/Library/Fonts/STHeiti Medium.ttc',subfontIndex=0))
+  pdf.setFont('Hei',3.2);pdf.setFillColorRGB(.15,.2,.35)
+  for note in children(t,'text'):
+   x,y=map(float,one(note,'at')[1:3]);justify='left'
+   for part in one(note,'effects'):
+    if isinstance(part,list) and part and part[0]=='justify': justify=part[1]
+   (pdf.drawRightString if justify=='right' else pdf.drawString)(x*mm,(420-y+.2)*mm,note[1])
   pdf.showPage()
  pdf.save()
 

@@ -319,8 +319,24 @@ NODE_SILK={
  'C4':(1.2,0),'J4':(1.8,0),'SW3':(2.4,0),'R11':(-2.4,0),'J3':(0,-5.6),
  'U9':(-3.2,-4),'R29':(3.2,-3.2),'D7':(1.2,1.2),'JL01':(0,1.2),'JL02':(0,1.2),
  'JL04':(0,1.2),'R38':(3.2,-3.2),'JL05':(0,1.2),'JL06':(0,1.2),'JL07':(0,1.2),
- 'JL08':(0,1.2),'D38':(1.2,1.2),'C38':(-3.2,-3.2),'R73':(1.2,0),'C40':(-1.2,0),
+ 'JL08':(0,1.2),'D38':(1.2,1.2),'C38':(-3.2,-3.2), 'R73':(1.2,0),'C40':(-1.2,0),
 }
+# Silk "1" beside pad 1, in the footprint's own coordinates. An 0.8 mm glyph
+# occupies about 1.0 x 1.4 mm, so crowded parts get a node-specific spot.
+PIN1_FP={
+ 'SOT23':(-2.11,-2.00),'SOT23_6':(-2.11,-2.00),'SOIC8':(-4.07,-2.87),
+ 'VSSOP8':(-2.55,-1.59),'TSSOP14':(-4.85,-2.08),'TSSOP16':(-4.16,-3.26),
+ 'HTSSOP28_EP':(-3.90,-6.41),'LQFP64':(-6.67,-5.89),'SIP3':(-4.38,-1.06),
+}
+NODE_PIN1={
+ 'D50':(-3.01,-0.72),'D51':(-2.01,-4.35),'D38':(-2.31,-4.29),'D39':(-2.18,-2.55),
+ 'U3':(-4.35,-2.20),'U8':(-3.96,-3.40),'U9':(-3.47,-1.55),'U11':(-4.04,-5.11),
+ 'U5':(-4.54,-3.95),
+}
+def pin1_at(d,c):
+ if c['fp'] not in PIN1_FP:return None
+ if d.name=='SB26_NODE8_DRAFT' and c['ref'] in NODE_PIN1:return NODE_PIN1[c['ref']]
+ return PIN1_FP[c['fp']]
 
 def sheet_origin(d):
  # KiCad's A4 sheet is 297 x 210 mm. A board drawn from (0, 0) sits on the
@@ -332,7 +348,7 @@ def make_board(d,folder,routes=None):
  lines=['(kicad_pcb (version 20240108) (generator "sharebox26-draft") (general (thickness 1.6)) (paper "A4")',
  '(title_block (title "Sharebox26 DRAFT - NOT FOR FABRICATION") (date "2026-12-14") (rev "0.1"))',
  '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user))',
- '(setup (pad_to_mask_clearance 0.05) (solder_mask_min_width 0.1))','(net 0 "")']
+ '(setup (pad_to_mask_clearance 0.05) (solder_mask_min_width 0.1) (aux_axis_origin {ox} {oy+d.h}))','(net 0 "")']
  lines += [f'(net {i} {q(n)})' for n,i in ni.items()]
  for c in d.parts:
   lines.append(f'(footprint {q("Sharebox26_Draft:"+c["fp"])} (layer "F.Cu") (tstamp {q(uid(d.name+c["ref"]))}) (at {c["x"]+ox} {c["y"]+oy}) (attr {"through_hole" if any(z["drill"] for z in FPS[c["fp"]]) else "smd"})')
@@ -341,6 +357,8 @@ def make_board(d,folder,routes=None):
   lines.append(f'(path {q("/"+uid(d.name)+"/"+uid(d.name+"/sheet/"+c["group"])+"/"+uid(d.name+"/"+c["ref"]))})')
   dx,dy=NODE_SILK.get(c['ref'],(0,0)) if d.name=='SB26_NODE8_DRAFT' else (0,0)
   lines.append(f'(fp_text reference {q(c["ref"])} (at {dx} {bb[1]-.8+dy}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness .12))))')
+  p1=pin1_at(d,c)
+  if p1:lines.append(f'(fp_text user "1" (at {p1[0]} {p1[1]}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))')
   lines.append(f'(fp_text value {q(c["value"])} (at 0 3.8) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))')
   for field,text in (('Comment',jlc_comment(c['value'])),('JLC_Footprint',JLC_FP[c['fp']]),('JLC_Place',jlc_place(c['fp']))):
    lines.append(f'(property {q(field)} {q(text)} (at 0 0 0) (layer "F.Fab") (hide yes) (uuid {q(uid(d.name+"/"+c["ref"]+"/"+field))}) (effects (font (size 0.8 0.8) (thickness 0.1))))')
@@ -433,6 +451,7 @@ def footprint_library(ds):
  folder=BASE/'Sharebox26_Draft.pretty';folder.mkdir(exist_ok=True)
  for fp in sorted({c['fp'] for d in ds for c in d.parts}):
   ps=FPS[fp];b=body({'fp':fp});attr='through_hole' if any(z['drill'] for z in ps) else 'smd';lines=[f'(footprint {q(fp)} (version 20240108) (generator "sharebox26-draft") (layer "F.Cu") (attr {attr})',f'(fp_text reference "REF**" (at 0 {b[1]-.8}) (layer "F.SilkS") (effects (font (size .8 .8) (thickness .12))))',f'(fp_text value {q(fp)} (at 0 {b[3]+.8}) (layer "F.Fab") (effects (font (size .8 .8) (thickness .1))))',f'(fp_rect (start {b[0]} {b[1]}) (end {b[2]} {b[3]}) (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd"))']
+  if fp in PIN1_FP:lines.append(f'(fp_text user "1" (at {PIN1_FP[fp][0]} {PIN1_FP[fp][1]}) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))')
   for z in ps:
    pth=bool(z['drill']);layers='"*.Cu" "*.Mask"' if pth else '"F.Cu" "F.Paste" "F.Mask"';drill=f'(drill {z["drill"]})' if pth else ''
    lines.append(f'(pad {q(z["n"])} {"thru_hole" if pth else "smd"} rect (at {z["x"]} {z["y"]}) (size {z["w"]} {z["h"]}) {drill} (layers {layers}))')

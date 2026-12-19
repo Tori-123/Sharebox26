@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write JLC SMT BOM/centroid files and stamp the same fields onto the current schematic and PCB.
 
-Does not move parts or rewrite copper. Coordinates use the gerber origin: KiCad Y is negated.
+Does not move parts or rewrite copper. Coordinates use the drill/place origin: X right, Y up, both positive.
 """
 import csv, math, re, zipfile
 from pathlib import Path
@@ -55,12 +55,21 @@ def absolute(fp, px, py):
     return fp['x'] + rx, fp['y'] + ry
 
 
-def gerber_xy(x, y):
-    # KiCad plots gerbers with Y negated and the same origin, so the centroid must use that frame.
-    return x, -y
+def plot_origin(path):
+    # Drill/place origin sits on the board's lower-left once Y is plotted upward.
+    # JLCPCB mirrors a negative Mid Y, so the centroid and the Gerbers share this corner and stay positive.
+    m = re.search(r'\(aux_axis_origin ([0-9.]+) ([0-9.]+)\)', Path(path).read_text())
+    if not m:
+        raise SystemExit(f'no aux origin in {path}')
+    return float(m.group(1)), float(m.group(2))
 
 
-def rows_for(design, pcb):
+def gerber_xy(x, y, origin):
+    ox, oy = origin
+    return x - ox, oy - y
+
+
+def rows_for(design, pcb, origin):
     missing = [c['ref'] for c in design.parts if c['ref'] not in pcb]
     extra = sorted(set(pcb) - {c['ref'] for c in design.parts})
     if missing or extra:
@@ -74,11 +83,11 @@ def rows_for(design, pcb):
         pads = []
         for n, px, py in fp['pads']:
             ax, ay = absolute(fp, px, py)
-            pads.append((n, *gerber_xy(ax, ay)))
+            pads.append((n, *gerber_xy(ax, ay, origin)))
         xs = [p[1] for p in pads]
         ys = [p[2] for p in pads]
         mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-        ref = gerber_xy(fp['x'], fp['y'])
+        ref = gerber_xy(fp['x'], fp['y'], origin)
         pad1 = next(p for p in pads if p[0] == '1')
         rec = dict(ref=c['ref'], comment=comment, footprint=jfp, place=place, value=c['value'],
                    mid=mid, refxy=ref, pad1=(pad1[1], pad1[2]),
@@ -220,8 +229,9 @@ def main():
     for d in designs:
         folder = folders[d.name]
         g.write_schematic(d, folder)
-        pcb = parse_pcb(folder / f'{d.name}.kicad_pcb')
-        smt, skip = rows_for(d, pcb)
+        pcb_path = folder / f'{d.name}.kicad_pcb'
+        pcb = parse_pcb(pcb_path)
+        smt, skip = rows_for(d, pcb, plot_origin(pcb_path))
         stamp_pcb(folder / f'{d.name}.kicad_pcb', {p['ref']: p for p in smt + skip})
         write_design_bom(folder, d)
         out = BASE / 'smt' / subs[d.name]

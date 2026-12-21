@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1250px;
+  padding: 0 5% 56px;
+  background: #f8f9fd;
+  color: #21213c;
+  font:
+    15px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: white;
+  border-radius: 30px;
+  padding: 10px 18px;
+}
+button,
+select {
+  cursor: pointer;
+}
+header,
+.brand,
+.bar,
+.attr,
+.cover,
+#filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  height: 92px;
+}
+.brand {
+  color: inherit;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -1px;
+  font-size: 24px;
+  margin-right: auto;
+}
+.brand img {
+  width: 38px;
+}
+#status {
+  font-size: 13px;
+  color: #4f7567;
+}
+#status.offline {
+  color: #a14223;
+}
+select,
+input {
+  border: 1px solid #dee2ee;
+}
+.cover {
+  background: linear-gradient(108deg, #e8e5ff, #c6bdff);
+  border-radius: 34px;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: 26px 6%;
+}
+.cover img {
+  width: 32%;
+  max-width: 328px;
+}
+small {
+  font-weight: 750;
+  letter-spacing: 3px;
+  color: #5c51a7;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(26px, 3.6vw, 52px);
+  letter-spacing: -1px;
+  margin: 12px 0 4px;
+}
+p {
+  color: #615e7c;
+}
+.cover strong {
+  display: inline-block;
+  margin-top: 24px;
+  color: #4e3bb9;
+}
+.bar {
+  margin: 36px 0 22px;
+  flex-wrap: wrap;
+}
+.bar h2 {
+  font-size: 26px;
+  margin-right: 12px;
+}
+#count {
+  color: #7564d8;
+  font-size: 18px;
+}
+#filters {
+  gap: 4px;
+}
+#filters button {
+  background: transparent;
+  color: #65677c;
+}
+#filters .active {
+  background: #282946;
+  color: white;
+}
+input {
+  margin-left: auto;
+  max-width: 100%;
+}
+#goods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.product,
+dialog {
+  background: white;
+  border-radius: 24px;
+  padding: 12px;
+  text-align: left;
+  min-width: 0;
+  box-shadow: 0 5px 20px #20195607;
+}
+.product:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 24px #20195617;
+}
+.art {
+  height: 180px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #e2efff;
+}
+.T {
+  background: #ece4ff;
+}
+.C {
+  background: #fff0c3;
+}
+.art img {
+  width: 72%;
+  height: 145px;
+  object-fit: contain;
+}
+.art label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffffffe6;
+  border-radius: 9px;
+  padding: 3px 10px;
+  font-weight: 650;
+  font-size: 13px;
+}
+h3,
+.attr {
+  margin: 12px 8px 6px;
+  overflow-wrap: anywhere;
+}
+.attr {
+  margin-top: 0;
+  justify-content: space-between;
+  color: #75788d;
+  font-size: 13px;
+}
+.attr strong {
+  color: #5243cf;
+  font-size: 18px;
+}
+dialog {
+  color: inherit;
+  border: 0;
+  width: min(92%, 410px);
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #090e304d;
+}
+dialog form {
+  text-align: right;
+}
+dialog button {
+  font-size: 24px;
+  padding: 0 8px;
+}
+dialog p {
+  margin: 16px 6px;
+}
+.hint {
+  padding: 14px;
+  background: #f1efff;
+  border-radius: 12px;
+  color: #4c4485;
+}
+@media (max-width: 880px) {
+  #goods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bar input {
+    width: 100%;
+  }
+  .cover {
+    padding: 24px;
+  }
+}
+@media (max-width: 650px) {
+  header {
+    height: 76px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 29px;
+  }
+  select {
+    padding: 6px;
+    font-size: 12px;
+  }
+  #status {
+    font-size: 10px;
+    max-width: 88px;
+  }
+  #goods {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .cover img {
+    width: 30%;
+  }
+  .cover {
+    padding: 18px;
+    gap: 0;
+  }
+  .cover small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .cover h1 {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .cover p,
+  .cover strong {
+    font-size: 12px;
+  }
+  .cover strong {
+    margin-top: 12px;
+  }
+  .bar {
+    margin: 18px 0;
+  }
+  .bar h2 {
+    font-size: 21px;
+  }
+  .bar button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .art {
+    height: 125px;
+  }
+  .art img {
+    height: 100px;
+  }
+  .product {
+    padding: 8px;
+  }
+  .attr {
+    font-size: 11px;
+    gap: 0;
+  }
+  .attr strong,
+  h3 {
+    font-size: 15px;
+  }
+  .attr,
+  h3 {
+    margin-left: 3px;
+    margin-right: 3px;
+  }
+}

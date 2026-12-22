@@ -1,5 +1,5 @@
 import { id } from './store.js'
-import { doors, mappingVersion } from './layout.js'
+import { mappingVersion } from './layout.js'
 
 export class RuleError extends Error {
   constructor(message, status = 409) {
@@ -137,7 +137,7 @@ export function tick(s, cfg, now) {
   }
 }
 
-export function enqueue(s, b, user, now, purpose, item, order) {
+export function enqueue(s, b, user, now, purpose, item, order, doors) {
   check(
     !s.moves.some((m) => !m.end && (m.uid === user.id || m.item === item.id)),
     '请先完成上次柜门操作'

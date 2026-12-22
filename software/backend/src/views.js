@@ -1,5 +1,5 @@
 import { byId, queue, online, occupied, current, isCellFree } from './core.js'
-import { doors } from './layout.js'
+import { doors as defaultDoors } from './layout.js'
 
 function summary(x) {
   const {
@@ -36,6 +36,7 @@ export function catalog(s, cfg, now) {
   }
 }
 export function view(s, sql, cfg, now, user, box, includeOperations = true) {
+  const doors = cfg.doors ?? defaultDoors
   const b = byId(s.boxes, box),
     uid = user.id
   const staff = !!user.staff && (!user.boxes || user.boxes.includes(box))

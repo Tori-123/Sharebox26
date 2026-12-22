@@ -20,9 +20,11 @@ const errorLabels = {
   inspection_required: '请先在现场核对上次操作后的柜门状态。',
   service_restarted: '服务已重启，请核对设备后再次确认。',
   session_full: '本次记录已满，请核对柜门后重启本地服务。',
+  operator_login_required: '请先在本页的管理员入口登录。',
+  maintenance: '该柜门或整柜已由管理员停用。',
 };
 
-const reasons = { timeout: '超时', offline: '设备离线', device_restarted: '设备重启' };
+const reasons = { timeout: '超时', offline: '设备离线', device_restarted: '设备重启', maintenance: '管理员已停用' };
 const time = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 let state;
 let sending = false;
@@ -35,7 +37,7 @@ let refreshRequest = 0;
 
 const needsInspection = operation => ['unknown', 'io_error'].includes(operation?.status);
 
-function renderCards(channels, disabled) {
+function renderCards(channels, enabled, disabled) {
   const key = channels.join(',');
   if (cardsKey !== key) {
     cardsKey = key;
@@ -61,7 +63,11 @@ function renderCards(channels, disabled) {
     elements.goods.replaceChildren(...cards);
     buttons = cards.map(card => card.querySelector('button'));
   }
-  for (const button of buttons) button.disabled = disabled;
+  buttons.forEach((button, index) => {
+    const available = enabled.includes(channels[index]);
+    button.disabled = disabled || !available;
+    button.textContent = available ? '测试开锁' : '已停用';
+  });
 }
 
 function render() {
@@ -74,7 +80,7 @@ function render() {
   elements.connection.classList.toggle('online', Boolean(state?.online));
   elements.device.textContent = state?.deviceId ?? '';
   elements.count.textContent = state ? state.channels.length : '';
-  renderCards(state?.channels ?? [], !state?.online || pending || sending);
+  renderCards(state?.channels ?? [], state?.enabledChannels ?? [], !state?.online || pending || sending);
   elements.notice.textContent = error || (!state ? '等待本地服务。'
     : !state.online ? '设备上线后可操作。'
     : pending ? statusLabels[latest.status]
@@ -109,7 +115,7 @@ function render() {
 async function refresh() {
   const request = ++refreshRequest;
   try {
-    const response = await fetch('/api/state', { signal: AbortSignal.timeout(2500) });
+    const response = await fetch('/api/bench/state', { signal: AbortSignal.timeout(2500) });
     if (!response.ok) throw new Error();
     const next = await response.json();
     if (request !== refreshRequest) return;
@@ -133,7 +139,10 @@ async function send(snapshot, channel, confirmed = false) {
     const response = await fetch('/api/unlock', {
       method: 'POST',
       signal: AbortSignal.timeout(3000),
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + (sessionStorage.getItem('sb-token') ?? ''),
+      },
       body: JSON.stringify({
         id: crypto.randomUUID(), instanceId: snapshot.instanceId, channel,
         confirmed, checkedId: confirmed && elements.inspected.checked ? snapshot.history[0]?.id : undefined,

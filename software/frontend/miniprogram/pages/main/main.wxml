@@ -40,7 +40,7 @@
         <image class="hero-art" src="/assets/cabinet.svg" mode="aspectFit"/>
         <view class="kicker">SHAREBOX / {{box}}</view>
         <view class="hero-title">校园共享柜</view>
-        <view class="summary">{{total}} 件可选 · 26 个格口</view>
+        <view class="summary">{{total}} 件可选 · {{cells.length}} 个格口</view>
         <view class="scan" bindtap="tap" data-act="{{queue?'tab':demo?'demoScan':'scan'}}" data-id="grid">
           <image class="ico" src="/assets/scan.svg"/>{{queue?'查看柜体':demo?'模拟扫柜体码':'扫柜体码'}}
         </view>

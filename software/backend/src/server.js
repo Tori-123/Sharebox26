@@ -37,7 +37,11 @@ async function body(req) {
   throw new RuleError('请求格式有误', 400)
 }
 export function server(cfg, service) {
-  return createServer(async (req, res) => {
+  return createServer(requestHandler(cfg, service))
+}
+
+export function requestHandler(cfg, service) {
+  return async (req, res) => {
     function send(data, type = 'application/json; charset=utf-8', code = 200) {
       res.writeHead(code, {
         'Content-Type': type,
@@ -103,7 +107,7 @@ export function server(cfg, service) {
       if (status === 500) console.error(e.name, e.code, e.stack?.split('\n')[1])
       send({ error: e instanceof RuleError ? e.message : '服务暂不可用' }, undefined, status)
     }
-  })
+  }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cfg = options(),

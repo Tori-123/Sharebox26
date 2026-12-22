@@ -1,5 +1,5 @@
 import { id } from './store.js'
-import { doors } from './layout.js'
+import { doors as defaultDoors } from './layout.js'
 import {
   byId,
   check,
@@ -48,6 +48,7 @@ function photo(sql, p, existing) {
 }
 
 export function perform(s, sql, cfg, user, now, p) {
+  const doors = cfg.doors ?? defaultDoors
   const uid = user.id,
     r = cfg.rules
   const b = byId(s.boxes, p.box)
@@ -68,7 +69,7 @@ export function perform(s, sql, cfg, user, now, p) {
   const buyer = () => check(o && o.box === box && o.uid === uid, '无权访问此订单', 403)
   const door = (purpose, x, order) => {
     available()
-    return { move: enqueue(s, b, user, now, purpose, x, order).id }
+    return { move: enqueue(s, b, user, now, purpose, x, order, doors).id }
   }
   const noMove = (x) =>
     check(!s.moves.some((m) => !m.end && m.item === x), '请先核实并完成当前开门操作')

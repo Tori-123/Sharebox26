@@ -2,6 +2,11 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIPv4 } from 'node:net';
+import { options } from '../../software/backend/src/config.js';
+import { doors } from '../../software/backend/src/layout.js';
+import { requestHandler } from '../../software/backend/src/server.js';
+import { createService } from '../../software/backend/src/service.js';
+import { RuleError } from '../../software/backend/src/core.js';
 import { BenchError, createBench, identifier } from './bench.mjs';
 import { startSimulator } from './simulator.mjs';
 
@@ -34,18 +39,42 @@ const devicePort = physical ? integer(env.DEVICE_PORT ?? '3271', 'DEVICE_PORT', 
 if (physical && (!isIPv4(deviceHost) || !/^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(deviceHost))) {
   throw new Error('DEVICE_HOST must be the private IPv4 address of the test Wi-Fi interface');
 }
+if (physical && (!env.BENCH_ADMIN_PIN || env.BENCH_ADMIN_PIN.length < 8 || env.BENCH_ADMIN_PIN === '260026')) {
+  throw new Error('BENCH_ADMIN_PIN must be a separate operator code of at least 8 characters');
+}
 
 const assets = new Map([
-  ['/', ['../frontend/index.html', 'text/html; charset=utf-8']],
+  ['/bench/', ['../frontend/index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['../frontend/app.js', 'text/javascript; charset=utf-8']],
   ['/style.css', ['../frontend/style.css', 'text/css; charset=utf-8']],
+  ['/assets/cabinet.svg', ['../frontend/cabinet.svg', 'image/svg+xml']],
   ['/website/style.css', ['../../software/frontend/website/style.css', 'text/css; charset=utf-8']],
-  ['/assets/brand.svg', ['../../software/frontend/miniprogram/assets/brand.svg', 'image/svg+xml']],
-  ['/assets/cabinet.svg', ['../../software/frontend/miniprogram/assets/cabinet.svg', 'image/svg+xml']],
+  ['/website/site.js', ['../../software/frontend/website/site.js', 'text/javascript; charset=utf-8']],
 ]);
 const digest = value => createHash('sha256').update(value).digest();
 const credential = digest(`Bearer ${token}`);
-const bench = createBench({ mode, deviceId, channels, log: entry => console.log(JSON.stringify(entry)) });
+const testCells = ['A01', 'A02', 'T01'];
+const businessOptions = options({ SB_DEMO_PIN: physical ? env.BENCH_ADMIN_PIN : undefined });
+businessOptions.boxes = businessOptions.boxes.slice(0, 1);
+businessOptions.doors = testCells.map(id => doors.find(door => door.id === id));
+const testBox = businessOptions.boxes[0].id;
+const business = createService(businessOptions);
+const bench = createBench({
+  mode, deviceId, channels,
+  allowed: () => business.availableDoors(testBox, testCells).map(cell => channels[testCells.indexOf(cell)]),
+  log: entry => console.log(JSON.stringify(entry)),
+});
+const businessRoute = requestHandler(businessOptions, business);
+const businessPosts = new Set(['/api/login', '/api/logout', '/api/action', '/api/ops/action']);
+const businessGets = new Set(['/api/config', '/api/state', '/api/ops/state']);
+const oldWebsite = readFileSync(new URL('../../software/frontend/website/index.html', import.meta.url), 'utf8')
+  .replace('26 格校园共享柜', '3 格校园共享柜')
+  .replace('</header>', '<a class="admin-entry" href="/preview/?role=operator">管理员</a></header>')
+  .replace('</head>', '<link rel="stylesheet" href="/test-navigation.css"></head>');
+const operatorPreview = readFileSync(new URL('../../software/frontend/preview/index.html', import.meta.url), 'utf8')
+  .replace('</main>', '<nav><a href="/">商品网站</a> · <a href="/bench/">三锁测试</a></nav></main>');
+const navStyle = '.admin-entry { white-space: nowrap; color: #4e3bb9; font-size: 13px; }';
+const htmlType = 'text/html; charset=utf-8';
 
 function respond(response, status, data, type = 'application/json; charset=utf-8') {
   response.writeHead(status, {
@@ -54,7 +83,7 @@ function respond(response, status, data, type = 'application/json; charset=utf-8
     'X-Content-Type-Options': 'nosniff',
     'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'",
   });
-  response.end(Buffer.isBuffer(data) ? data : JSON.stringify(data));
+  response.end(type.startsWith('application/json') ? JSON.stringify(data) : data);
 }
 
 async function body(request) {
@@ -96,17 +125,35 @@ async function deviceRoute(request, response) {
 async function webRoute(request, response) {
   if (request.headers.host !== host) throw new BenchError(403, 'invalid_host');
   if (!physical && request.url.startsWith('/v1/devices/')) return deviceRoute(request, response);
+  const { pathname } = new URL(request.url, baseUrl);
   if (request.method === 'GET') {
-    if (request.url === '/api/state') return respond(response, 200, bench.snapshot());
-    const asset = assets.get(request.url);
+    if (pathname === '/' || pathname === '/website/') return respond(response, 200, oldWebsite, htmlType);
+    if (pathname === '/api/catalog') return respond(response, 200, business.public());
+    if (pathname === '/api/bench/state') return respond(response, 200, bench.snapshot());
+    if (pathname === '/test-navigation.css') return respond(response, 200, navStyle, 'text/css; charset=utf-8');
+    if (pathname === '/preview/') {
+      // The local preview evaluates the original WXML templates in the browser.
+      response.writeHead(200, { 'Content-Type': htmlType, 'Cache-Control': 'no-store', 'X-Frame-Options': 'SAMEORIGIN' });
+      return response.end(operatorPreview);
+    }
+    const asset = assets.get(pathname);
     if (asset) {
       const [file, type] = asset;
       return respond(response, 200, readFileSync(new URL(file, import.meta.url)), type);
     }
+    if (businessGets.has(pathname) || /^\/(assets|preview|miniprogram|media)\//.test(pathname)) {
+      return businessRoute(request, response);
+    }
   }
-  if (request.method === 'POST' && request.url === '/api/unlock') {
+  if (request.method === 'POST' && (pathname === '/api/unlock' || businessPosts.has(pathname))) {
     if (request.headers.origin !== baseUrl) throw new BenchError(403, 'invalid_origin');
-    return respond(response, 200, bench.enqueue(await body(request)));
+    if (businessPosts.has(pathname)) return businessRoute(request, response);
+    const payload = await body(request);
+    if (physical) {
+      const staffToken = (request.headers.authorization ?? '').replace(/^Bearer /, '');
+      business.state(staffToken, testBox, 'ops');
+    }
+    return respond(response, 200, bench.enqueue(payload));
   }
   throw new BenchError(404, 'not_found');
 }
@@ -119,6 +166,8 @@ function listener(route) {
       if (error instanceof BenchError) {
         if (error.status === 413) response.setHeader('Connection', 'close');
         respond(response, error.status, { error: error.message });
+      } else if (error instanceof RuleError) {
+        respond(response, error.status, { error: error.status === 401 || error.status === 403 ? 'operator_login_required' : 'business_error' });
       } else {
         console.error(error);
         respond(response, 500, { error: 'internal_error' });
@@ -145,7 +194,7 @@ try {
   }
 
   await listen(web, '127.0.0.1', webPort);
-  console.log(`测试网页 ${baseUrl} · ${mode}`);
+  console.log(`商品网站 ${baseUrl} · 三锁测试 ${baseUrl}/bench/ · ${mode}`);
   if (!physical) stopSimulator = startSimulator({ baseUrl, deviceId, token });
 } catch (error) {
   console.error(error.message);

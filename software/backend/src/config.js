@@ -43,6 +43,8 @@ export function init(s, config, now) {
     })
     if (!config.demo || b.id !== demoBoxes[0].id) continue
     for (const [cell, title, price, icon, rent] of demoStock) {
+      const door = (config.doors ?? doors).find((d) => d.id === cell)
+      if (!door) continue
       const peer = cell.startsWith('T')
       s.items.push({
         id: id(),
@@ -61,7 +63,7 @@ export function init(s, config, now) {
         state: 'ready',
         revision: 1,
         created: now,
-        size: doors.find((d) => d.id === cell).size,
+        size: door.size,
       })
     }
   }

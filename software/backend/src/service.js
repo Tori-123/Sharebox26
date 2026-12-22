@@ -155,6 +155,12 @@ export function createService(cfg, file = ':memory:', clock = Date.now) {
       sql.prepare('DELETE FROM sessions WHERE token=?').run(hash(token))
     },
     public: () => transaction((s) => catalog(s, cfg, clock())),
+    availableDoors(box, ids) {
+      return transaction((s) => {
+        const cabinet = byId(s.boxes, box)
+        return cabinet && !cabinet.paused ? ids.filter((cell) => !cabinet.blocked.includes(cell)) : []
+      })
+    },
     image(key) {
       return sql.prepare('SELECT bytes FROM media WHERE id=?').get(key)?.bytes
     },

@@ -107,3 +107,17 @@ test('each configured lock dispatches and records its own channel', () => {
   }
   assert.deepEqual(bench.snapshot().history.map(operation => operation.channel), [7, 5, 2]);
 });
+
+test('maintenance cancels a queued operation if it starts before the device polls', () => {
+  const { config, boot } = setup();
+  let allowed = [2, 5, 7];
+  const bench = createBench({ ...config, allowed: () => allowed });
+  bench.poll(boot);
+  const { instanceId } = bench.snapshot();
+  bench.enqueue({ instanceId, id: 'queued', channel: 2, confirmed: true });
+  allowed = [5, 7];
+  assert.deepEqual(bench.poll(boot), { command: null });
+  assert.deepEqual(bench.snapshot().enabledChannels, [5, 7]);
+  assert.equal(bench.snapshot().history[0].reason, 'maintenance');
+  assert.throws(() => bench.enqueue({ instanceId, id: 'new', channel: 2, confirmed: true }), /maintenance/);
+});

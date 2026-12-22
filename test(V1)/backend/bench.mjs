@@ -14,7 +14,7 @@ export class BenchError extends Error {
 
 export function createBench({
   mode, deviceId, channels, now = () => performance.now(),
-  wallTime = () => new Date().toISOString(), log = () => {},
+  wallTime = () => new Date().toISOString(), log = () => {}, allowed = () => channels,
 }) {
   const instanceId = randomUUID();
   const operations = new Map();
@@ -45,7 +45,7 @@ export function createBench({
   function snapshot() {
     expire();
     return {
-      instanceId, mode, deviceId, channels, online: online(),
+      instanceId, mode, deviceId, channels, enabledChannels: allowed(), online: online(),
       history: [...operations.values()].slice(-20).reverse().map(view),
     };
   }
@@ -62,6 +62,7 @@ export function createBench({
     }
     if (mode === 'physical' && confirmed !== true) throw new BenchError(403, 'confirmation_required');
     if (pending()) throw new BenchError(409, 'busy');
+    if (!allowed().includes(requestedChannel)) throw new BenchError(409, 'maintenance');
     if (mode === 'physical' && ['unknown', 'io_error'].includes(current?.status) && checkedId !== current.id) {
       throw new BenchError(409, 'inspection_required');
     }
@@ -86,6 +87,10 @@ export function createBench({
     lastSeen = now();
 
     if (current?.status !== 'queued') return { command: null };
+    if (!allowed().includes(current.channel)) {
+      update(current, 'rejected', 'maintenance');
+      return { command: null };
+    }
     const ttlMs = Math.floor(current.deadline - now());
     if (ttlMs <= 0) {
       update(current, 'expired', 'timeout');

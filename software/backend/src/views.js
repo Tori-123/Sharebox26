@@ -88,6 +88,7 @@ export function view(s, sql, cfg, now, user, box, includeOperations = true) {
     depositBoxes,
     online: up,
     cells,
+    ...(cfg.cabinetLayout ? { cabinetLayout: cfg.cabinetLayout } : {}),
     peopleAhead: q.length,
     queue: turn
       ? {

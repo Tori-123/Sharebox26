@@ -97,6 +97,10 @@ function display(v, filter, query, selected) {
     label: labels[c.state],
     item: c.item ? product(c.item) : null,
   }))
+  const layoutCells = v.cabinetLayout
+    ? v.cabinetLayout.map((door) => cells.find((cell) => cell.id === door.id) ||
+      { ...door, unconnected: true, label: '未接入' })
+    : cells
   const list = cells.filter((c) => c.available).map((c) => c.item)
   const items = list.filter(
     (x) =>
@@ -118,9 +122,9 @@ function display(v, filter, query, selected) {
     cells,
     items,
     total: list.length,
-    rows: [...new Set(cells.map((c) => c.row))].map((row) => ({
+    rows: [...new Set(layoutCells.map((c) => c.row))].map((row) => ({
       row,
-      cells: cells.filter((c) => c.row === row),
+      cells: layoutCells.filter((c) => c.row === row),
     })),
     available: cells.filter((c) => c.state === 'free'),
     boxInfo,

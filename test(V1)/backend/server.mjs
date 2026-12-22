@@ -47,7 +47,6 @@ const assets = new Map([
   ['/bench/', ['../frontend/index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['../frontend/app.js', 'text/javascript; charset=utf-8']],
   ['/style.css', ['../frontend/style.css', 'text/css; charset=utf-8']],
-  ['/assets/cabinet.svg', ['../frontend/cabinet.svg', 'image/svg+xml']],
   ['/website/style.css', ['../../software/frontend/website/style.css', 'text/css; charset=utf-8']],
   ['/website/site.js', ['../../software/frontend/website/site.js', 'text/javascript; charset=utf-8']],
 ]);
@@ -57,6 +56,10 @@ const testCells = ['A01', 'A02', 'T01'];
 const businessOptions = options({ SB_DEMO_PIN: physical ? env.BENCH_ADMIN_PIN : undefined });
 businessOptions.boxes = businessOptions.boxes.slice(0, 1);
 businessOptions.doors = testCells.map(id => doors.find(door => door.id === id));
+businessOptions.cabinetLayout = doors;
+const cabinetLayout = doors.map(({ id, row, zone }) => ({
+  id, row, zone, channel: channels[testCells.indexOf(id)] ?? null,
+}));
 const testBox = businessOptions.boxes[0].id;
 const business = createService(businessOptions);
 const bench = createBench({
@@ -68,7 +71,6 @@ const businessRoute = requestHandler(businessOptions, business);
 const businessPosts = new Set(['/api/login', '/api/logout', '/api/action', '/api/ops/action']);
 const businessGets = new Set(['/api/config', '/api/state', '/api/ops/state']);
 const oldWebsite = readFileSync(new URL('../../software/frontend/website/index.html', import.meta.url), 'utf8')
-  .replace('26 格校园共享柜', '3 格校园共享柜')
   .replace('</header>', '<a class="admin-entry" href="/preview/?role=operator">管理员</a></header>')
   .replace('</head>', '<link rel="stylesheet" href="/test-navigation.css"></head>');
 const operatorPreview = readFileSync(new URL('../../software/frontend/preview/index.html', import.meta.url), 'utf8')
@@ -129,7 +131,7 @@ async function webRoute(request, response) {
   if (request.method === 'GET') {
     if (pathname === '/' || pathname === '/website/') return respond(response, 200, oldWebsite, htmlType);
     if (pathname === '/api/catalog') return respond(response, 200, business.public());
-    if (pathname === '/api/bench/state') return respond(response, 200, bench.snapshot());
+    if (pathname === '/api/bench/state') return respond(response, 200, { ...bench.snapshot(), cabinetLayout });
     if (pathname === '/test-navigation.css') return respond(response, 200, navStyle, 'text/css; charset=utf-8');
     if (pathname === '/preview/') {
       // The local preview evaluates the original WXML templates in the browser.

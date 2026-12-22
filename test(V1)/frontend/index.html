@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharebox · 柜门测试</title>
+  <link rel="icon" href="/assets/brand.svg">
+  <link rel="stylesheet" href="/website/style.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img alt="" src="/assets/brand.svg">Sharebox</a>
+    <span id="connection" role="status">连接中</span>
+    <span class="mode" id="mode">正在连接</span>
+  </header>
+  <main>
+    <section class="cover">
+      <div>
+        <h1>柜门测试</h1>
+        <p>选择一个柜门，查看开锁回执。</p>
+        <strong id="device"></strong>
+      </div>
+      <img src="/assets/cabinet.svg" alt="">
+    </section>
+    <section aria-labelledby="controls-title">
+      <div class="bar">
+        <h2 id="controls-title">测试柜门 <span id="count"></span></h2>
+        <p class="notice" id="notice" role="status">正在读取设备状态。</p>
+      </div>
+      <div id="goods" class="locks"></div>
+    </section>
+    <section aria-labelledby="results-title" class="results">
+      <div class="bar"><h2 id="results-title">操作记录</h2></div>
+      <p id="empty" class="empty">暂无开锁记录</p>
+      <ol id="history" class="history" aria-live="polite"></ol>
+    </section>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2>确认实体开锁</h2>
+      <p id="confirm-text"></p>
+      <label id="inspect-label" hidden><input id="inspected" type="checkbox"> 我已在现场核对上次操作后的柜门状态</label>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary" autofocus>取消</button>
+        <button value="unlock" id="confirm-unlock">确认开锁</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

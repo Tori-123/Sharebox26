@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/assets/brand.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sharebox · 校园在售好物</title>
+    <link rel="stylesheet" href="/website/style.css" />
+    <script defer src="/website/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/assets/brand.svg" alt="" />Sharebox</a>
+      <span id="status" role="status">同步库存中</span
+      ><select id="boxes" aria-label="选择柜体"></select>
+    </header>
+    <main>
+      <section class="cover">
+        <div>
+          <small>SHAREBOX　/　校园好物</small>
+          <h1>今天，柜里有什么？</h1>
+          <p>先在这里看看，到柜前用微信小程序扫码排队购买。</p>
+          <strong id="location"></strong>
+        </div>
+        <img src="/assets/cabinet.svg" alt="26 格校园共享柜" />
+      </section>
+      <div class="bar">
+        <h2>正在出售 <span id="count"></span></h2>
+        <div id="filters">
+          <button data-k="all" class="active">全部</button><button data-k="store">校园自营</button
+          ><button data-k="peer">同学交易</button>
+        </div>
+        <input type="search" id="search" placeholder="搜索商品或格口" aria-label="搜索商品或格口" />
+      </div>
+      <section id="goods"></section>
+      <p id="empty" role="status"></p>
+    </main>
+    <dialog id="detail">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>

@@ -2,6 +2,8 @@
 
 > SB26-3D-v0.2 · 2026-12-16 · 对应H01-v0.6。安装评审用，不是制造工程图。
 
+当前照明已改为[每格一盏独立LED灯](../../H06-lighting/README.md)。本版三维草图的灯条属于旧占位，独立灯体和开孔随样灯尺寸更新。
+
 **建模源文件：[cabinet-layout.scad](cabinet-layout.scad)**，可用OpenSCAD打开、旋转及编辑。直接查看交互三维图用 [cabinet-3d.html](cabinet-3d.html)：下载后用浏览器打开，无需联网或安装依赖。GitHub文件页只显示源码。
 
 ![正面三维布置](01-overall.png)

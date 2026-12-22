@@ -17,14 +17,13 @@ assert len(rows) == 7
 with (folder / "LIGHTING_SCHEDULE.csv").open("w", newline="") as stream:
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow([
-        "灯段编号", "格号", "分区", "横排", "目标净宽_mm", "左端留量假设_mm",
-        "右端留量假设_mm", "候选安装长度_mm", "实际裁剪长度_mm", "灯带电压_V", "功率_W",
+        "灯具编号", "格号", "分区", "横排", "数量_盏", "安装位置",
+        "灯具型号", "开孔_mm", "灯具电压_V", "单盏功率_W",
     ])
     for cell in cells:
         writer.writerow([
             "LED-" + cell["id"], cell["id"], cell["zone"], row_names[cell["z"]],
-            cell["clear"][0], 20, 20, cell["clear"][0] - 40,
-            "待剖面及裁剪节距", "待选", "待选型核算",
+            1, "格口内顶前部试装", "待选", "待样灯", "待选", "待选型核算",
         ])
 
 procurement = hardware / "procurement/PURCHASE_LIST.md"
@@ -60,7 +59,7 @@ with (folder / "SYSTEM_BOM.csv").open("w", newline="") as stream:
         ])
     writer.writerow([
         "MAT-020/024子项", "照明控制", "定时器、三档开关与功率开关",
-        "全柜统一控制，准确型号与灯带电压及电流配合",
+        "全柜统一控制，准确型号与灯具电压及电流配合",
         "H05/H06/H07", "1", "套", "待核实", "待核实", "待认领",
         "功能方案已同意，器件参数待核", "计入配电和照明报价，避免重复计费",
         "待同版本报价", "待供应商确认", "核对直流额定、时钟保持、触点及浪涌，变更由用户确认",
@@ -70,15 +69,12 @@ summary = {
     "layout": model["version"],
     "cells": len(cells),
     "rows": len(rows),
-    "net_width_sum_mm": sum(cell["clear"][0] for cell in cells),
-    "end_allowance_each_mm_assumed": 20,
-    "candidate_installed_strip_total_mm": sum(cell["clear"][0] - 40 for cell in cells),
-    "strip_voltage": "unselected",
-    "switching": "all strips together",
+    "fixture_count": len(cells),
+    "fixtures_per_cell": 1,
+    "fixture_voltage": "unselected",
+    "switching": "all fixtures together",
     "procurement_rows_read": len(materials),
     "lighting_control_assembly_extra_row": 1,
-    "purchase_length": "pending profile, cut pitch, connectors and spares",
 }
-assert summary["candidate_installed_strip_total_mm"] == 4040
 (folder / "SCHEDULE_CHECK.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
 print(json.dumps(summary, ensure_ascii=False))

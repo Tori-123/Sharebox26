@@ -37,43 +37,37 @@ let refreshRequest = 0;
 
 const needsInspection = operation => ['unknown', 'io_error'].includes(operation?.status);
 
-function renderDoors(layout, enabled, disabled) {
-  if (layout) {
-    const key = JSON.stringify(layout);
-    if (cardsKey !== key) {
-      cardsKey = key;
-      buttons = [];
-      const rows = new Map();
-      for (const { id, row, zone, channel } of layout) {
-        if (!rows.has(row)) {
-          const container = document.createElement('div');
-          container.className = 'cabinet-row';
-          rows.set(row, container);
-        }
-        const connected = channel !== null;
-        const door = document.createElement(connected ? 'button' : 'div');
-        door.className = `cabinet-door zone-${zone}${connected ? '' : ' unconnected'}`;
-        const label = document.createElement('strong');
-        label.textContent = id;
-        const detail = document.createElement('span');
-        detail.textContent = '未接入';
-        door.append(label, detail);
-        if (connected) {
-          door.type = 'button';
-          door.setAttribute('aria-label', `测试开锁 · ${id} · 通道 ${channel}`);
-          door.addEventListener('click', () => choose(channel));
-          buttons.push({ door, detail, channel });
-        }
-        rows.get(row).append(door);
-      }
-      elements.goods.replaceChildren(...rows.values());
-    }
+function renderCards(channels, enabled, disabled) {
+  const key = channels.join(',');
+  if (cardsKey !== key) {
+    cardsKey = key;
+    const colors = ['', 'T', 'C'];
+    const cards = channels.map((channel, index) => {
+      const card = document.createElement('article');
+      card.className = 'product';
+      const art = document.createElement('div');
+      art.className = 'art ' + colors[index];
+      const number = document.createElement('span');
+      number.className = 'lock-number';
+      number.textContent = String(channel).padStart(2, '0');
+      art.append(number);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'lock-action';
+      button.textContent = '测试开锁';
+      button.setAttribute('aria-label', `测试开锁 · 通道 ${channel}`);
+      button.addEventListener('click', () => choose(channel));
+      card.append(art, button);
+      return card;
+    });
+    elements.goods.replaceChildren(...cards);
+    buttons = cards.map(card => card.querySelector('button'));
   }
-  for (const { door, detail, channel } of buttons) {
-    const available = enabled.includes(channel);
-    door.disabled = disabled || !available;
-    if (layout) detail.textContent = available ? `测试开锁 · ${String(channel).padStart(2, '0')}` : '已停用';
-  }
+  buttons.forEach((button, index) => {
+    const available = enabled.includes(channels[index]);
+    button.disabled = disabled || !available;
+    button.textContent = available ? '测试开锁' : '已停用';
+  });
 }
 
 function render() {
@@ -85,8 +79,8 @@ function render() {
   elements.connection.textContent = state ? (state.online ? '设备在线' : '设备离线') : '服务离线';
   elements.connection.classList.toggle('online', Boolean(state?.online));
   elements.device.textContent = state?.deviceId ?? '';
-  elements.count.textContent = state ? `${state.channels.length} 个已接入` : '';
-  renderDoors(state?.cabinetLayout, state?.enabledChannels ?? [], !state?.online || pending || sending);
+  elements.count.textContent = state ? state.channels.length : '';
+  renderCards(state?.channels ?? [], state?.enabledChannels ?? [], !state?.online || pending || sending);
   elements.notice.textContent = error || (!state ? '等待本地服务。'
     : !state.online ? '设备上线后可操作。'
     : pending ? statusLabels[latest.status]

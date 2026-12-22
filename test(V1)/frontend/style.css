@@ -2,17 +2,12 @@
 .mode.physical { background: #fff0c3; color: #723a16; }
 #connection { font-size: 13px; color: #a14223; }
 #connection.online { color: #4f7567; }
-#goods.cabinet-board { display: grid; grid-template-columns: 1fr; gap: 6px; max-width: 720px; padding: 12px; border-radius: 22px; background: white; }
-.cabinet-row { display: flex; gap: 6px; }
-.cabinet-door { display: grid; justify-items: center; align-content: center; gap: 3px; flex: 1; min-width: 0; min-height: 62px; padding: 5px 2px; text-align: center; border-radius: 9px; border-bottom: 3px solid #28204a14; }
-.cabinet-door span { font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
-.zone-A { background: #e2efff; }
-.zone-T { background: #ece4ff; }
-.zone-B { background: #e3f5ee; }
-.zone-C { background: #fff0c3; }
-.cabinet-door.unconnected { opacity: .62; }
-button.cabinet-door:not(:disabled) { border: 2px solid #5243cf; color: #3c2aad; }
-.dialog-actions button[value="unlock"] { background: #5243cf; color: white; font-weight: 650; }
+#goods.locks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.locks .product { padding-bottom: 16px; }
+.locks .product:hover { transform: none; }
+.lock-number { font-size: clamp(30px, 5vw, 62px); font-weight: 750; color: #3d406b; }
+.lock-action, .dialog-actions button[value="unlock"] { background: #5243cf; color: white; font-weight: 650; }
+.lock-action { display: block; width: calc(100% - 16px); margin: 12px 8px 0; }
 button:disabled { background: #ececf5; color: #636582; cursor: default; }
 button:focus-visible { outline: 2px solid #5243cf; outline-offset: 3px; }
 .notice { margin-left: auto; }
@@ -30,5 +25,9 @@ button:focus-visible { outline: 2px solid #5243cf; outline-offset: 3px; }
 .dialog-actions button { font-size: inherit; padding: 8px 16px; }
 .secondary { background: #f1efff; }
 @media (max-width: 650px) {
+  #goods.locks { gap: 8px; }
+  .locks .product { border-radius: 16px; padding: 8px; }
+  .locks .art { height: 74px; border-radius: 10px; }
+  .lock-action { width: 100%; margin-inline: 0; padding: 8px 2px; font-size: 12px; }
   .notice { margin-left: 0; }
 }

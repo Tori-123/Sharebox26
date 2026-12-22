@@ -42,7 +42,7 @@ export function init(s, config, now) {
       paused: false,
     })
     if (!config.demo || b.id !== demoBoxes[0].id) continue
-    for (const [cell, title, price, icon, rent] of demoStock) {
+    for (const [cell, title, price, icon, rent] of config.demoStock ?? demoStock) {
       const door = (config.doors ?? doors).find((d) => d.id === cell)
       if (!door) continue
       const peer = cell.startsWith('T')

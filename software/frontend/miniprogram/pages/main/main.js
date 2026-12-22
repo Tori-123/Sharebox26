@@ -78,6 +78,7 @@ Page({
   },
   onShow() {
     if (this.data.me) this.refresh()
+    else this.start()
     clearInterval(this.timer)
     this.timer = setInterval(() => {
       if (this.data.me && !this.data.busy) this.refresh()
@@ -96,6 +97,8 @@ Page({
     wx.stopPullDownRefresh()
   },
   async start() {
+    if (this.starting) return
+    this.starting = true
     try {
       const config = await api('config')
       const box = this.nextBox || wx.getStorageSync('sb-box') || config.first
@@ -119,6 +122,8 @@ Page({
       else await this.refresh()
     } catch (e) {
       this.showError(e)
+    } finally {
+      this.starting = false
     }
   },
   async login(account, pin) {

@@ -3,7 +3,8 @@
   <view wx:if="{{!me}}" class="welcome">
     <image class="welcome-art" src="/assets/cabinet.svg" mode="aspectFit"/>
     <view class="title">Sharebox 共享盒子</view>
-    <view class="sub">{{ready?'登录后查看校园好物':'正在连接校园柜…'}}</view>
+    <view class="sub">{{ready?'登录后查看校园好物':(error?'还没连上服务':'正在连接校园柜…')}}</view>
+    <view wx:if="{{!ready && error}}" class="btn" bindtap="tap" data-act="retry">重新连接</view>
     <view wx:if="{{ready}}" class="btn" bindtap="tap" data-act="{{demo?'sheet':'login'}}" data-id="accounts">{{demo?'选择演示账号':'微信登录'}}</view>
   </view>
   <block wx:if="{{me}}">

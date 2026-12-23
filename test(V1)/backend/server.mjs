@@ -28,7 +28,11 @@ const deviceId = physical ? env.DEVICE_ID : 'simulator';
 const channels = physical
   ? (env.DEVICE_CHANNELS ?? '').split(',').map(value => integer(value.trim(), 'DEVICE_CHANNELS', 1, 65535))
   : [1, 2, 3];
-if (channels.length !== 3 || new Set(channels).size !== 3) {
+if (physical) {
+  if (channels.length < 1 || channels.length > 3 || new Set(channels).size !== channels.length) {
+    throw new Error('DEVICE_CHANNELS must specify one to three distinct channels');
+  }
+} else if (channels.length !== 3 || new Set(channels).size !== 3) {
   throw new Error('DEVICE_CHANNELS must specify three distinct channels');
 }
 const token = physical ? env.DEVICE_TOKEN : randomBytes(32).toString('hex');
@@ -53,7 +57,7 @@ const assets = new Map([
 ]);
 const digest = value => createHash('sha256').update(value).digest();
 const credential = digest(`Bearer ${token}`);
-const testCells = ['A01', 'A02', 'T01'];
+const testCells = ['A01', 'A02', 'T01'].slice(0, channels.length);
 const stockSources = ['A01', 'A04', 'T01'];
 const businessOptions = options({ SB_DEMO_PIN: physical ? env.BENCH_ADMIN_PIN : undefined });
 businessOptions.boxes = businessOptions.boxes.slice(0, 1);

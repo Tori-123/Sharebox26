@@ -20,14 +20,19 @@
     <section class="cover">
       <div>
         <h1>柜门测试</h1>
-        <p>选择一个柜门，查看开锁回执。</p>
+        <p>选择已接线的通道，确认后等待 3 秒再开锁。</p>
         <strong id="device"></strong>
+        <form id="login" class="login">
+          <label>值班码 <input id="pin" type="password" autocomplete="current-password" required></label>
+          <button type="submit">登录值班员</button>
+          <span id="login-state" role="status">开锁前先在本页登录。</span>
+        </form>
       </div>
       <img src="/assets/cabinet.svg" alt="">
     </section>
     <section aria-labelledby="controls-title">
       <div class="bar">
-        <h2 id="controls-title">测试柜门 <span id="count"></span></h2>
+        <h2 id="controls-title">已接线通道 <span id="count"></span></h2>
         <p class="notice" id="notice" role="status">正在读取设备状态。</p>
       </div>
       <div id="goods" class="locks"></div>

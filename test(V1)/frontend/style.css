@@ -1,3 +1,9 @@
+.login { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.login[hidden] { display: none; }
+.login label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.login input { width: 160px; padding: 8px 10px; border: 1px solid #dee2ee; border-radius: 10px; }
+.login button { padding: 8px 14px; border: 0; border-radius: 10px; background: #5243cf; color: white; font-weight: 650; }
+#login-state { font-size: 13px; color: #615e7c; }
 .mode { padding: 5px 12px; border: 1px solid #dee2ee; border-radius: 30px; background: white; font-size: 13px; }
 .mode.physical { background: #fff0c3; color: #723a16; }
 #connection { font-size: 13px; color: #a14223; }

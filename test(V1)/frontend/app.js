@@ -1,6 +1,7 @@
 const elements = Object.fromEntries([
   'mode', 'connection', 'device', 'count', 'goods', 'notice', 'empty', 'history',
   'confirm', 'confirm-text', 'inspect-label', 'inspected', 'confirm-unlock',
+  'login', 'pin', 'login-state',
 ].map(id => [id, document.getElementById(id)]));
 
 const statusLabels = {
@@ -20,7 +21,7 @@ const errorLabels = {
   inspection_required: '请先在现场核对上次操作后的柜门状态。',
   service_restarted: '服务已重启，请核对设备后再次确认。',
   session_full: '本次记录已满，请核对柜门后重启本地服务。',
-  operator_login_required: '请先在本页的管理员入口登录。',
+  operator_login_required: '请先在本页登录值班员。',
   maintenance: '该柜门或整柜已由管理员停用。',
 };
 
@@ -34,8 +35,17 @@ let confirmation;
 let cardsKey;
 let buttons = [];
 let refreshRequest = 0;
+let delayLeft = 0;
+const UNLOCK_DELAY_MS = 3000;
 
 const needsInspection = operation => ['unknown', 'io_error'].includes(operation?.status);
+const loggedIn = () => Boolean(sessionStorage.getItem('sb-token'));
+
+function renderLogin() {
+  const ready = loggedIn();
+  elements.login.hidden = ready;
+  elements['login-state'].textContent = ready ? '已登录值班员。' : '开锁前先在本页登录。';
+}
 
 function renderCards(channels, enabled, disabled) {
   const key = channels.join(',');
@@ -54,7 +64,7 @@ function renderCards(channels, enabled, disabled) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'lock-action';
-      button.textContent = '测试开锁';
+      button.textContent = `测试开锁 · ${channel}`;
       button.setAttribute('aria-label', `测试开锁 · 通道 ${channel}`);
       button.addEventListener('click', () => choose(channel));
       card.append(art, button);
@@ -66,7 +76,7 @@ function renderCards(channels, enabled, disabled) {
   buttons.forEach((button, index) => {
     const available = enabled.includes(channels[index]);
     button.disabled = disabled || !available;
-    button.textContent = available ? '测试开锁' : '已停用';
+    button.textContent = available ? `测试开锁 · ${channels[index]}` : '已停用';
   });
 }
 
@@ -80,8 +90,9 @@ function render() {
   elements.connection.classList.toggle('online', Boolean(state?.online));
   elements.device.textContent = state?.deviceId ?? '';
   elements.count.textContent = state ? state.channels.length : '';
+  renderLogin();
   renderCards(state?.channels ?? [], state?.enabledChannels ?? [], !state?.online || pending || sending);
-  elements.notice.textContent = error || (!state ? '等待本地服务。'
+  elements.notice.textContent = delayLeft > 0 ? `${delayLeft} 秒后开锁。` : error || (!state ? '等待本地服务。'
     : !state.online ? '设备上线后可操作。'
     : pending ? statusLabels[latest.status]
     : physical && needsInspection(latest) ? '请在现场核对柜门状态。' : '');
@@ -134,6 +145,7 @@ async function send(snapshot, channel, confirmed = false) {
   if (sending || !snapshot?.online) return;
   sending = true;
   error = '';
+  delayLeft = 0;
   render();
   try {
     const response = await fetch('/api/unlock', {
@@ -150,6 +162,7 @@ async function send(snapshot, channel, confirmed = false) {
     });
     if (!response.ok) {
       const result = await response.json();
+      if (result.error === 'operator_login_required') sessionStorage.removeItem('sb-token');
       error = errorLabels[result.error] ?? '指令未被接受。';
     }
   } catch {
@@ -161,13 +174,19 @@ async function send(snapshot, channel, confirmed = false) {
 }
 
 function choose(channel) {
+  if (!loggedIn()) {
+    error = '请先在本页登录值班员。';
+    render();
+    elements.pin.focus();
+    return;
+  }
   if (!state?.online) return;
   if (state.mode === 'simulation') {
     void send(state, channel);
     return;
   }
   confirmation = { snapshot: state, channel };
-  elements['confirm-text'].textContent = `将操作 ${state.deviceId} 的通道 ${channel}。请确认现场柜门已准备好。`;
+  elements['confirm-text'].textContent = `将操作 ${state.deviceId} 的通道 ${channel}。确认后等待 3 秒再开锁。请确认现场柜门已准备好。`;
   const inspect = needsInspection(state.history[0]);
   elements['inspect-label'].hidden = !inspect;
   elements.inspected.checked = false;
@@ -180,8 +199,52 @@ elements.inspected.addEventListener('change', () => {
   elements['confirm-unlock'].disabled = !elements.inspected.checked;
 });
 
+async function unlockAfterDelay(channel) {
+  if (sending || !state?.online) return;
+  sending = true;
+  error = '';
+  for (let left = UNLOCK_DELAY_MS / 1000; left > 0; left--) {
+    delayLeft = left;
+    render();
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    if (!state?.online) {
+      delayLeft = 0;
+      sending = false;
+      error = '设备离线。';
+      render();
+      return;
+    }
+  }
+  delayLeft = 0;
+  sending = false;
+  await send(state, channel, true);
+}
+
 elements.confirm.addEventListener('close', () => {
-  if (elements.confirm.returnValue === 'unlock') void send(confirmation.snapshot, confirmation.channel, true);
+  if (elements.confirm.returnValue === 'unlock') void unlockAfterDelay(confirmation.channel);
+});
+
+elements.login.addEventListener('submit', async event => {
+  event.preventDefault();
+  elements['login-state'].textContent = '正在登录。';
+  try {
+    const response = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account: 'staff', pin: elements.pin.value }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.token) {
+      elements['login-state'].textContent = '值班码不正确。';
+      return;
+    }
+    sessionStorage.setItem('sb-token', result.token);
+    elements.pin.value = '';
+    error = '';
+    render();
+  } catch {
+    elements['login-state'].textContent = '登录失败，请稍候再试。';
+  }
 });
 
 async function pollState() {

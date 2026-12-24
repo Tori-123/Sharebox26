@@ -39,8 +39,12 @@ const token = physical ? env.DEVICE_TOKEN : randomBytes(32).toString('hex');
 if (!deviceId || !identifier.test(deviceId)) throw new Error('Invalid DEVICE_ID');
 if (!token || !/^[a-zA-Z0-9_-]{24,128}$/.test(token)) throw new Error('Invalid DEVICE_TOKEN');
 const deviceHost = env.DEVICE_HOST ?? '';
-const devicePort = physical ? integer(env.DEVICE_PORT ?? '3271', 'DEVICE_PORT', 1024, 65535) : null;
-if (physical && (!isIPv4(deviceHost) || !/^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(deviceHost))) {
+const publicHost = (env.PUBLIC_HOST ?? '').trim();
+const publicMode = publicHost.length > 0;
+if (publicMode && !/^[a-zA-Z0-9.-]+$/.test(publicHost)) throw new Error('Invalid PUBLIC_HOST');
+const lanDevice = physical && isIPv4(deviceHost) && /^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(deviceHost);
+const devicePort = lanDevice ? integer(env.DEVICE_PORT ?? '3271', 'DEVICE_PORT', 1024, 65535) : null;
+if (physical && !publicMode && !lanDevice) {
   throw new Error('DEVICE_HOST must be the private IPv4 address of the test Wi-Fi interface');
 }
 if (physical && (!env.BENCH_ADMIN_PIN || env.BENCH_ADMIN_PIN.length < 8 || env.BENCH_ADMIN_PIN === '260026')) {
@@ -54,6 +58,7 @@ const assets = new Map([
   ['/assets/cabinet.svg', ['../frontend/cabinet.svg', 'image/svg+xml']],
   ['/website/style.css', ['../../software/frontend/website/style.css', 'text/css; charset=utf-8']],
   ['/website/site.js', ['../../software/frontend/website/site.js', 'text/javascript; charset=utf-8']],
+  ['/website/locks.js', ['../../software/frontend/website/locks.js', 'text/javascript; charset=utf-8']],
 ]);
 const digest = value => createHash('sha256').update(value).digest();
 const credential = digest(`Bearer ${token}`);
@@ -61,7 +66,14 @@ const testCells = ['A01', 'A02', 'T01'].slice(0, channels.length);
 const stockSources = ['A01', 'A04', 'T01'];
 const businessOptions = options({ SB_DEMO_PIN: physical ? env.BENCH_ADMIN_PIN : undefined });
 businessOptions.boxes = businessOptions.boxes.slice(0, 1);
-businessOptions.doors = testCells.map(id => doors.find(door => door.id === id));
+businessOptions.physical = physical;
+businessOptions.publicHost = publicHost;
+businessOptions.onlineMs = publicMode ? 20000 : 3500;
+if (physical) businessOptions.people = [{ id: 'staff', name: '管理员', staff: true }];
+businessOptions.doors = testCells.map((id, index) => ({
+  ...doors.find(door => door.id === id),
+  channel: channels[index],
+}));
 // Reuse two campus-sale fixtures and one peer-sale fixture for the test cabinet.
 businessOptions.demoStock = testCells.map((cell, index) => [
   cell, ...demoStock.find(([originalCell]) => originalCell === stockSources[index]).slice(1),
@@ -72,16 +84,33 @@ const bench = createBench({
   mode, deviceId, channels,
   allowed: () => business.availableDoors(testBox, testCells).map(cell => channels[testCells.indexOf(cell)]),
   log: entry => console.log(JSON.stringify(entry)),
+  onlineMs: publicMode ? 20000 : 3500,
+  queueMs: publicMode ? 20000 : 5000,
+  resultMs: publicMode ? 15000 : 8000,
 });
 const businessRoute = requestHandler(businessOptions, business);
 const businessPosts = new Set(['/api/login', '/api/logout', '/api/action', '/api/ops/action']);
 const businessGets = new Set(['/api/config', '/api/state', '/api/ops/state']);
 const oldWebsite = readFileSync(new URL('../../software/frontend/website/index.html', import.meta.url), 'utf8')
-  .replace('26 格校园共享柜', '3 格校园共享柜')
-  .replace('</header>', '<a class="admin-entry" href="/preview/?role=operator">管理员</a></header>')
+  .replace('26 格校园共享柜', `${testCells.length} 格校园共享柜`)
   .replace('</head>', '<link rel="stylesheet" href="/test-navigation.css"></head>');
 const operatorPreview = readFileSync(new URL('../../software/frontend/preview/index.html', import.meta.url), 'utf8')
-  .replace('</main>', '<nav><a href="/">商品网站</a> · <a href="/bench/">三锁测试</a></nav></main>');
+  .replace('小程序 · 本地模拟', physical ? '小程序 · 实体柜' : '小程序 · 本地模拟')
+  .replace('运营端 · 本地模拟', physical ? '管理员 · 实体柜' : '运营端 · 本地模拟')
+  .replace('</main>', `<nav><a href="/">商品网站</a> · <a href="/preview/?role=operator">管理员小程序</a>${physical ? '' : ' · <a href="/bench/">三锁测试</a>'}</nav></main>`);
+const allowedHosts = new Set([host, `localhost:${webPort}`]);
+if (lanDevice) allowedHosts.add(`${deviceHost}:${webPort}`);
+if (publicMode) {
+  allowedHosts.add(publicHost);
+  allowedHosts.add(`${publicHost}:443`);
+}
+const allowedOrigins = new Set([baseUrl, `http://localhost:${webPort}`]);
+if (lanDevice) allowedOrigins.add(`http://${deviceHost}:${webPort}`);
+if (publicMode) allowedOrigins.add(`https://${publicHost}`);
+let inspectedId = null;
+let delayedMove = null;
+let delayedAt = 0;
+const UNLOCK_DELAY_MS = 3000;
 const navStyle = '.admin-entry { white-space: nowrap; color: #4e3bb9; font-size: 13px; }';
 const htmlType = 'text/html; charset=utf-8';
 
@@ -127,18 +156,103 @@ async function deviceRoute(request, response) {
   }
 
   const payload = await body(request);
+  if (match[2] === 'poll') business.touch(testBox);
   const result = match[2] === 'poll' ? bench.poll(payload) : bench.result(payload);
+  syncPhysical();
   respond(response, 200, result);
 }
 
+function latestOperation() {
+  return bench.snapshot().history[0] ?? null;
+}
+
+function needsInspection() {
+  return physical && ['unknown', 'io_error'].includes(latestOperation()?.status);
+}
+
+function syncBusinessResult() {
+  if (!physical) return;
+  const move = business.currentMove(testBox);
+  if (!move) return;
+  const operation = bench.snapshot().history.find(entry => entry.id === move.id);
+  if (!operation) return;
+  try {
+    if (operation.status === 'door_open_confirmed' && ['sent', 'unknown'].includes(move.state)) {
+      business.deviceFeedback(testBox, { id: move.id, cell: move.cell, event: 'open' });
+    } else if (['rejected', 'expired'].includes(operation.status) && ['sent', 'unknown'].includes(move.state)) {
+      business.deviceFeedback(testBox, { id: move.id, cell: move.cell, event: 'failed' });
+    }
+  } catch (error) {
+    if (!(error instanceof RuleError)) throw error;
+  }
+}
+
+function dispatchPhysical() {
+  if (!physical) return;
+  const snapshot = bench.snapshot();
+  if (!snapshot.online) return;
+  if (['queued', 'dispatched'].includes(latestOperation()?.status)) return;
+  const pending = business.pendingMove(testBox);
+  if (!pending) {
+    delayedMove = null;
+    return;
+  }
+  if (delayedMove !== pending.id) {
+    delayedMove = pending.id;
+    delayedAt = Date.now() + UNLOCK_DELAY_MS;
+  }
+  if (Date.now() < delayedAt) return;
+  const latest = latestOperation();
+  if (needsInspection() && inspectedId !== latest.id) return;
+  const channel = channels[testCells.indexOf(pending.cell)];
+  if (!channel) {
+    try {
+      business.claimMove(testBox);
+      business.deviceFeedback(testBox, { id: pending.id, cell: pending.cell, event: 'failed' });
+    } catch (error) {
+      if (!(error instanceof RuleError)) throw error;
+    }
+    return;
+  }
+  try {
+    const claimed = business.claimMove(testBox);
+    if (!claimed) return;
+    bench.enqueue({
+      id: pending.id,
+      channel,
+      confirmed: true,
+      instanceId: snapshot.instanceId,
+      checkedId: needsInspection() ? inspectedId : undefined,
+    });
+    inspectedId = null;
+  } catch (error) {
+    try {
+      business.deviceFeedback(testBox, { id: pending.id, cell: pending.cell, event: 'failed' });
+    } catch (feedbackError) {
+      if (!(feedbackError instanceof RuleError)) throw feedbackError;
+    }
+    if (!(error instanceof BenchError) && !(error instanceof RuleError)) throw error;
+  }
+}
+
+function syncPhysical() {
+  if (!physical) return;
+  business.poll();
+  syncBusinessResult();
+  dispatchPhysical();
+}
+
 async function webRoute(request, response) {
-  if (request.headers.host !== host) throw new BenchError(403, 'invalid_host');
-  if (!physical && request.url.startsWith('/v1/devices/')) return deviceRoute(request, response);
+  if (!allowedHosts.has(request.headers.host)) throw new BenchError(403, 'invalid_host');
+  if (request.url.startsWith('/v1/devices/') && (publicMode || !physical)) return deviceRoute(request, response);
   const { pathname } = new URL(request.url, baseUrl);
   if (request.method === 'GET') {
     if (pathname === '/' || pathname === '/website/') return respond(response, 200, oldWebsite, htmlType);
     if (pathname === '/api/catalog') return respond(response, 200, business.public());
-    if (pathname === '/api/bench/state') return respond(response, 200, bench.snapshot());
+    if (pathname === '/api/bench/state') {
+      syncPhysical();
+      return respond(response, 200, { ...bench.snapshot(), inspectionRequired: needsInspection() && inspectedId !== latestOperation()?.id });
+    }
     if (pathname === '/test-navigation.css') return respond(response, 200, navStyle, 'text/css; charset=utf-8');
     if (pathname === '/preview/') {
       // The local preview evaluates the original WXML templates in the browser.
@@ -154,13 +268,25 @@ async function webRoute(request, response) {
       return businessRoute(request, response);
     }
   }
-  if (request.method === 'POST' && (pathname === '/api/unlock' || businessPosts.has(pathname))) {
-    if (request.headers.origin !== baseUrl) throw new BenchError(403, 'invalid_origin');
-    if (businessPosts.has(pathname)) return businessRoute(request, response);
+  if (request.method === 'POST' && (pathname === '/api/unlock' || pathname === '/api/bench/inspect' || businessPosts.has(pathname))) {
+    const origin = request.headers.origin;
+    if (origin && !allowedOrigins.has(origin)) throw new BenchError(403, 'invalid_origin');
+    if (businessPosts.has(pathname)) {
+      await businessRoute(request, response);
+      syncPhysical();
+      return;
+    }
     const payload = await body(request);
     if (physical) {
       const staffToken = (request.headers.authorization ?? '').replace(/^Bearer /, '');
       business.state(staffToken, testBox, 'ops');
+    }
+    if (pathname === '/api/bench/inspect') {
+      const latest = latestOperation();
+      if (!needsInspection() || payload.id !== latest?.id) throw new BenchError(409, 'inspection_required');
+      inspectedId = latest.id;
+      syncPhysical();
+      return respond(response, 200, { ok: true });
     }
     return respond(response, 200, bench.enqueue(payload));
   }
@@ -168,7 +294,8 @@ async function webRoute(request, response) {
 }
 
 function listener(route) {
-  return createServer({ requestTimeout: 5000, headersTimeout: 5000 }, async (request, response) => {
+  const timeout = publicMode ? 15000 : 5000;
+  return createServer({ requestTimeout: timeout, headersTimeout: timeout }, async (request, response) => {
     try {
       await route(request, response);
     } catch (error) {
@@ -176,7 +303,7 @@ function listener(route) {
         if (error.status === 413) response.setHeader('Connection', 'close');
         respond(response, error.status, { error: error.message });
       } else if (error instanceof RuleError) {
-        respond(response, error.status, { error: error.status === 401 || error.status === 403 ? 'operator_login_required' : 'business_error' });
+        respond(response, error.status, { error: error.status === 401 || error.status === 403 ? 'operator_login_required' : error.message });
       } else {
         console.error(error);
         respond(response, 500, { error: 'internal_error' });
@@ -186,7 +313,7 @@ function listener(route) {
 }
 
 const web = listener(webRoute);
-const devices = physical ? listener(deviceRoute) : null;
+const devices = lanDevice ? listener(deviceRoute) : null;
 let stopSimulator = () => {};
 
 function listen(server, address, port) {
@@ -203,8 +330,16 @@ try {
   }
 
   await listen(web, '127.0.0.1', webPort);
-  console.log(`商品网站 ${baseUrl} · 三锁测试 ${baseUrl}/bench/ · ${mode}`);
+  if (publicMode) console.log(`公网设备接口 https://${publicHost}/v1/devices/${deviceId}/poll`);
+  console.log(`商品网站 ${baseUrl} · 开锁页 ${baseUrl}/ · ${mode}`);
   if (!physical) stopSimulator = startSimulator({ baseUrl, deviceId, token });
+  else setInterval(() => {
+    try {
+      syncPhysical();
+    } catch (error) {
+      console.error(error);
+    }
+  }, 400).unref();
 } catch (error) {
   console.error(error.message);
   devices?.close();

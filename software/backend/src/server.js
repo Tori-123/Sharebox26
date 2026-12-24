@@ -55,13 +55,28 @@ export function requestHandler(cfg, service) {
     try {
       const { pathname: path, searchParams } = new URL(req.url, 'http://localhost')
       const token = (req.headers.authorization || '').replace(/^Bearer /, '')
-      if (cfg.demo)
-        check(/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host), '演示仅支持本机', 403)
+      if (cfg.demo) {
+        const host = req.headers.host || ''
+        const localHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)
+        const lanHost =
+          cfg.physical &&
+          /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/.test(
+            host
+          )
+        const publicHost =
+          cfg.publicHost && (host === cfg.publicHost || host === cfg.publicHost + ':443')
+        check(localHost || lanHost || publicHost, '演示仅支持本机', 403)
+      }
       if (req.method === 'GET') {
         if (path === '/api/state') return send(service.state(token, searchParams.get('box'), 'customer'))
         if (path === '/api/ops/state') return send(service.state(token, searchParams.get('box'), 'ops'))
         if (path === '/api/config')
-          return send({ demo: cfg.demo, accounts: cfg.demo ? cfg.people : [], first: cfg.boxes[0].id })
+          return send({
+            demo: cfg.demo,
+            physical: !!cfg.physical,
+            accounts: cfg.demo ? cfg.people : [],
+            first: cfg.boxes[0].id,
+          })
         if (/^\/media\/[a-f0-9-]+$/.test(path)) {
           const img = service.image(path.slice(7))
           check(img, '图片不存在', 404)

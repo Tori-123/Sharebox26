@@ -19,7 +19,11 @@ export const isCellFree = (s, box, cell) =>
 export const queue = (s, b) =>
   s.tickets.filter((t) => t.box === b && !t.end).sort((a, b) => a.number - b.number)
 export const current = (s, b) => s.moves.find((m) => m.box === b && !m.end)
-export const online = (b, cfg, now) => !b.paused && (cfg.demo || (b.seen > 0 && now - b.seen < 30000))
+export const online = (b, cfg, now) =>
+  !b.paused &&
+  (cfg.physical
+    ? b.seen > 0 && now - b.seen < (cfg.onlineMs || 3500)
+    : cfg.demo || (b.seen > 0 && now - b.seen < 30000))
 export function audit(sql, now, actor, action, target, result = 'ok') {
   sql
     .prepare('INSERT INTO audit(at,actor,action,target,result) VALUES(?,?,?,?,?)')

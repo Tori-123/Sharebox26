@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { database } from './store.js'
-import { byId, check, text, tick, audit, claim, feedback, RuleError } from './core.js'
+import { byId, check, text, tick, audit, claim, feedback, current, RuleError } from './core.js'
+import { mappingVersion } from './layout.js'
 import { init } from './config.js'
 import { perform } from './actions.js'
 import { settle } from './payments.js'
@@ -20,7 +21,7 @@ export function createService(cfg, file = ':memory:', clock = Date.now) {
   transaction((s) => init(s, cfg, clock()))
   function update(s, now) {
     tick(s, cfg, now)
-    if (cfg.demo)
+    if (cfg.demo && !cfg.physical)
       for (const b of s.boxes) {
         const cmd = claim(s, b, cfg, now)
         if (cmd) feedback(s, b, now, { ...cmd, event: 'open' })
@@ -159,6 +160,46 @@ export function createService(cfg, file = ':memory:', clock = Date.now) {
       return transaction((s) => {
         const cabinet = byId(s.boxes, box)
         return cabinet && !cabinet.paused ? ids.filter((cell) => !cabinet.blocked.includes(cell)) : []
+      })
+    },
+    touch(box) {
+      return transaction((s) => {
+        const cabinet = byId(s.boxes, box)
+        if (cabinet) cabinet.seen = clock()
+      })
+    },
+    pendingMove(box) {
+      return transaction((s) => {
+        const move = current(s, box)
+        return move && move.state === 'waiting' ? { id: move.id, cell: move.cell, state: move.state } : null
+      })
+    },
+    currentMove(box) {
+      return transaction((s) => {
+        const move = current(s, box)
+        return move ? { id: move.id, cell: move.cell, state: move.state } : null
+      })
+    },
+    claimMove(box) {
+      return transaction((s) => {
+        const cabinet = byId(s.boxes, box)
+        check(cabinet, '柜号不存在', 404)
+        return claim(s, cabinet, cfg, clock())
+      })
+    },
+    deviceFeedback(box, payload) {
+      return transaction((s) => {
+        const cabinet = byId(s.boxes, box)
+        check(cabinet, '柜号不存在', 404)
+        const move = current(s, box)
+        check(move && move.id === payload.id && move.cell === payload.cell, '反馈与柜门授权不一致')
+        feedback(s, cabinet, clock(), {
+          id: move.id,
+          cell: move.cell,
+          mapping: move.mapping || mappingVersion,
+          event: payload.event,
+        })
+        return { ok: true }
       })
     },
     image(key) {

@@ -51,6 +51,95 @@ header {
 .brand img {
   width: 38px;
 }
+.admin-entry {
+  white-space: nowrap;
+  color: #4e3bb9;
+  font-size: 13px;
+  text-decoration: none;
+}
+.locks-panel {
+  margin-top: 36px;
+}
+.lock-lead,
+.lock-notice,
+.lock-empty,
+#lock-connection {
+  color: #615e7c;
+}
+#lock-connection.online {
+  color: #4f7567;
+}
+.lock-login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.lock-login[hidden] {
+  display: none;
+}
+.lock-login input {
+  width: 180px;
+}
+.lock-login button,
+.lock-action,
+.lock-dialog-actions button[value='unlock'] {
+  background: #5243cf;
+  color: white;
+  font-weight: 650;
+}
+.lock-goods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lock-card {
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+}
+.lock-action {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+.lock-action:disabled {
+  background: #ececf5;
+  color: #636582;
+  cursor: default;
+}
+.lock-history {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.lock-history li {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: white;
+}
+.log-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.log-meta {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: #615e7c;
+}
+.lock-dialog-actions {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  margin-top: 20px;
+}
+.secondary {
+  background: #f1efff;
+}
 #status {
   font-size: 13px;
   color: #4f7567;

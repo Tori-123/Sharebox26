@@ -58,6 +58,9 @@ Page({
     tabs,
     ready: false,
     demo: false,
+    physical: false,
+    bench: null,
+    delayLeft: 0,
     error: '',
     busy: false,
     filters: ['全部', '购买', '租借', '同学交易'],
@@ -105,12 +108,13 @@ Page({
       this.setData({
         ready: true,
         demo: config.demo,
+        physical: !!config.physical,
         accounts: config.accounts,
         box,
         error: '',
         first: config.first,
       })
-      if (config.demo && this.operatorPreview) {
+      if (config.physical || (config.demo && this.operatorPreview)) {
         if (wx.getStorageSync('sb-token')) await this.refresh()
         if (this.data.me?.staff) {
           this.setData({ tab: 'tools' })
@@ -127,7 +131,7 @@ Page({
     }
   },
   async login(account, pin) {
-    const data = this.data.demo ? { account, pin } : { code: (await call('login')).code }
+    const data = this.data.demo || this.data.physical ? { account, pin } : { code: (await call('login')).code }
     const res = await api('login', data)
     wx.setStorageSync('sb-token', res.token)
     this.sequence++
@@ -169,6 +173,13 @@ Page({
         v.lastMove.id === this.data.move.id
       wx.setStorageSync('sb-box', box)
       this.render(v)
+      if (this.data.physical && v.me?.staff) {
+        try {
+          this.setData({ bench: await api('bench/state') })
+        } catch {
+          this.setData({ bench: null })
+        }
+      }
       if (becameFirst) notice('轮到你了，库存已更新')
       if (failed) notice('未取到物品可在订单中登记')
       if (this.nextBox === box) {
@@ -409,6 +420,10 @@ Page({
       return
     }
     if (act === 'cancel' || act === 'pick' || act === 'return') {
+      if (d.physical && act !== 'cancel') {
+        if (!(await confirm('确认开锁', '确认后 3 秒打开对应柜门。请确认现场柜门已准备好。')))
+          return false
+      }
       await post(act, { order: id })
       if (d.sheet === 'doorOrder') close()
       return
@@ -489,9 +504,13 @@ Page({
     }
     if (act === 'save') {
       const f = d.form
+      if (d.physical && f.mode === 'stock') {
+        if (!(await confirm('确认开锁补货', '确认后 3 秒打开 ' + f.cell + '。请确认现场柜门已准备好。')))
+          return false
+      }
       await post(f.mode, { ...f, price: priceInCents(f.price) })
       close()
-      notice(f.mode === 'stock' ? '请放入并核对实物' : '已保存')
+      notice(f.mode === 'stock' ? (d.physical ? '已确认，3 秒后开锁' : '请放入并核对实物') : '已保存')
       return
     }
     if (act === 'choose') {
@@ -527,7 +546,22 @@ Page({
     if (['resume', 'withdraw', 'remove', 'approve', 'reject'].includes(act)) {
       if (act !== 'resume' && !(await confirm('确认操作', '请核对商品及格口。操作提交后立即生效。')))
         return false
+      if (d.physical && ['resume', 'withdraw'].includes(act)) {
+        if (!(await confirm('确认开锁', '确认后 3 秒打开对应柜门。请确认现场柜门已准备好。')))
+          return false
+      }
       await post(act, { item: id, revision: Number(value) })
+      return
+    }
+    if (act === 'unlock') {
+      await this.unlockChannel(Number(id))
+      return
+    }
+    if (act === 'inspectLock') {
+      const latest = d.bench?.history?.[0]
+      if (!latest) throw Error('没有需要核对的开锁记录')
+      await api('bench/inspect', { id: latest.id }, key())
+      notice('已记录现场核对')
       return
     }
     if (
@@ -560,12 +594,59 @@ Page({
   async pay(id, total) {
     if (
       !(await confirm(
-        this.data.demo ? '模拟付款' : '确认付款',
-        '¥' + money(total) + (this.data.demo ? ' · 不会真实扣款' : '')
+        this.data.demo && !this.data.physical ? '模拟付款' : '确认付款',
+        '¥' + money(total) + (this.data.demo && !this.data.physical ? ' · 不会真实扣款' : '')
       ))
     )
       return
     await this.send('pay', { order: id, total })
-    notice(this.data.demo ? '模拟付款成功，请开门取物' : '正在核实，请在订单中继续支付')
+    notice(this.data.demo && !this.data.physical ? '模拟付款成功，请开门取物' : '正在核实，请在订单中继续支付')
+  },
+  async unlockChannel(channel) {
+    const bench = this.data.bench || (await api('bench/state'))
+    if (!bench.online) throw Error('设备离线。')
+    const cell = this.data.cells.find((item) => item.channel === channel)
+    if (
+      !(await confirm(
+        '确认开锁',
+        '将操作通道 ' + channel + (cell ? ' · ' + cell.id : '') + '。确认后等待 3 秒再开锁。请确认现场柜门已准备好。'
+      ))
+    )
+      return
+    if (bench.inspectionRequired) {
+      const latest = bench.history[0]
+      if (!(await confirm('请先核对柜门', '上次开锁结果未知。确认现场柜门状态后继续。'))) return
+      await api('bench/inspect', { id: latest.id }, key())
+    }
+    for (let left = 3; left > 0; left--) {
+      this.setData({ delayLeft: left })
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    }
+    this.setData({ delayLeft: 0 })
+    const latest = await api('bench/state')
+    try {
+      await api(
+        'unlock',
+        {
+          id: key(),
+          instanceId: latest.instanceId,
+          channel,
+          confirmed: true,
+          checkedId: latest.inspectionRequired ? latest.history[0]?.id : undefined,
+        },
+        key()
+      )
+      notice('已发送开锁')
+    } catch (e) {
+      const labels = {
+        offline: '设备离线。',
+        busy: '上一条指令尚未结束。',
+        inspection_required: '请先在现场核对上次操作后的柜门状态。',
+        service_restarted: '服务已重启，请核对设备后再次确认。',
+        operator_login_required: '请先登录管理员。',
+        maintenance: '该柜门或整柜已停用。',
+      }
+      throw Error(labels[e.message] || e.message || '开锁未被接受')
+    }
   },
 })

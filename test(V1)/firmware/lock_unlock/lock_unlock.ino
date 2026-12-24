@@ -4,6 +4,7 @@
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
@@ -34,6 +35,8 @@ static String bootId;
 static String lastCommandId;
 static uint32_t lastPollAt = 0;
 static bool serverLinked = false;
+static WiFiClientSecure secureClient;
+static bool secureReady = false;
 
 static uint8_t xorChecksum(const uint8_t *data, size_t length) {
   uint8_t value = 0;
@@ -185,8 +188,22 @@ static bool configReady() {
   return strlen(WIFI_SSID) > 0 && strlen(WIFI_PASSWORD) > 0 && strlen(DEVICE_TOKEN) >= 24;
 }
 
+#ifndef DEVICE_TLS
+#define DEVICE_TLS 0
+#endif
+
 static String deviceUrl(const char *endpoint) {
-  return String("http://") + DEVICE_HOST + ":" + String(DEVICE_PORT) + "/v1/devices/" + DEVICE_ID + "/" + endpoint;
+  String url = String(DEVICE_TLS ? "https://" : "http://") + DEVICE_HOST;
+  const bool defaultPort = (DEVICE_TLS && DEVICE_PORT == 443) || (!DEVICE_TLS && DEVICE_PORT == 80);
+  if (!defaultPort) {
+    url += ":";
+    url += String(DEVICE_PORT);
+  }
+  url += "/v1/devices/";
+  url += DEVICE_ID;
+  url += "/";
+  url += endpoint;
+  return url;
 }
 
 static bool postJson(const char *endpoint, const String &body, String *responseBody) {
@@ -194,8 +211,21 @@ static bool postJson(const char *endpoint, const String &body, String *responseB
     return false;
   }
   HTTPClient http;
-  http.setTimeout(2000);
-  if (!http.begin(deviceUrl(endpoint))) {
+  http.setTimeout(8000);
+  http.setConnectTimeout(8000);
+  http.setReuse(true);
+  bool begun = false;
+  if (DEVICE_TLS) {
+    if (!secureReady) {
+      secureClient.setInsecure();
+      secureClient.setHandshakeTimeout(8);
+      secureReady = true;
+    }
+    begun = http.begin(secureClient, deviceUrl(endpoint));
+  } else {
+    begun = http.begin(deviceUrl(endpoint));
+  }
+  if (!begun) {
     return false;
   }
   http.addHeader("Content-Type", "application/json");
@@ -207,13 +237,17 @@ static bool postJson(const char *endpoint, const String &body, String *responseB
     Serial.print(" 失败: ");
     Serial.println(status);
     http.end();
+    if (DEVICE_TLS) {
+      secureClient.stop();
+      secureReady = false;
+    }
     return false;
   }
   *responseBody = http.getString();
   http.end();
   if (!serverLinked) {
     serverLinked = true;
-    Serial.println("已连上本地服务，等待开锁命令");
+    Serial.println("已连上网站服务，等待开锁命令");
   }
   return true;
 }
@@ -339,10 +373,14 @@ static void connectWifi() {
   if (WiFi.status() == WL_CONNECTED) {
     Serial.print("Wi-Fi 已连接，IP ");
     Serial.println(WiFi.localIP());
-    Serial.print("正在连接本地服务 ");
+    Serial.print("正在连接网站 ");
+    Serial.print(DEVICE_TLS ? "https://" : "http://");
     Serial.print(DEVICE_HOST);
-    Serial.print(":");
-    Serial.println(DEVICE_PORT);
+    if (!((DEVICE_TLS && DEVICE_PORT == 443) || (!DEVICE_TLS && DEVICE_PORT == 80))) {
+      Serial.print(":");
+      Serial.print(DEVICE_PORT);
+    }
+    Serial.println();
   } else {
     Serial.println("Wi-Fi 连接失败。ESP32 只能连 2.4GHz");
   }
@@ -375,6 +413,10 @@ void loop() {
   }
   if (WiFi.status() != WL_CONNECTED) {
     serverLinked = false;
+    if (secureReady) {
+      secureClient.stop();
+      secureReady = false;
+    }
     connectWifi();
     delay(1000);
     return;

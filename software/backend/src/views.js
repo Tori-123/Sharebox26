@@ -81,6 +81,7 @@ export function view(s, sql, cfg, now, user, box, includeOperations = true) {
   const data = {
     now,
     demo: cfg.demo,
+    physical: !!cfg.physical,
     rules: r,
     me: { name: user.name, staff, score: account.score, limited: account.score < r.limit },
     box,

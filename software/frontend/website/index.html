@@ -7,22 +7,40 @@
     <title>Sharebox · 校园在售好物</title>
     <link rel="stylesheet" href="/website/style.css" />
     <script defer src="/website/site.js"></script>
+    <script defer src="/website/locks.js"></script>
   </head>
   <body>
     <header>
       <a class="brand" href="/"><img src="/assets/brand.svg" alt="" />Sharebox</a>
       <span id="status" role="status">同步库存中</span
       ><select id="boxes" aria-label="选择柜体"></select>
+      <a class="admin-entry" href="#locks">开锁</a>
     </header>
     <main>
       <section class="cover">
         <div>
           <small>SHAREBOX　/　校园好物</small>
           <h1>今天，柜里有什么？</h1>
-          <p>先在这里看看，到柜前用微信小程序扫码排队购买。</p>
+          <p>管理员可在本页登录后开锁。柜门指令经网站转发到已联网的控制板。</p>
           <strong id="location"></strong>
         </div>
         <img src="/assets/cabinet.svg" alt="26 格校园共享柜" />
+      </section>
+      <section id="locks" class="locks-panel">
+        <div class="bar">
+          <h2>柜门控制</h2>
+          <span id="lock-connection" role="status">正在读取设备状态</span>
+        </div>
+        <p class="lock-lead">登录管理员后，选择已接线通道。确认后等待 3 秒再开锁。网站只转发指令，锁控板协议不变。</p>
+        <form id="lock-login" class="lock-login">
+          <label>管理员值班码 <input id="lock-pin" type="password" autocomplete="current-password" required /></label>
+          <button type="submit">登录</button>
+          <span id="lock-login-state" role="status">开锁前先登录管理员。</span>
+        </form>
+        <p id="lock-notice" class="lock-notice" role="status"></p>
+        <div id="lock-goods" class="lock-goods"></div>
+        <p id="lock-empty" class="lock-empty">暂无开锁记录</p>
+        <ol id="lock-history" class="lock-history" aria-live="polite"></ol>
       </section>
       <div class="bar">
         <h2>正在出售 <span id="count"></span></h2>
@@ -38,6 +56,17 @@
     <dialog id="detail">
       <form method="dialog"><button aria-label="关闭">×</button></form>
       <div id="inside"></div>
+    </dialog>
+    <dialog id="lock-confirm">
+      <form method="dialog">
+        <h2>确认实体开锁</h2>
+        <p id="lock-confirm-text"></p>
+        <label id="lock-inspect-label" hidden><input id="lock-inspected" type="checkbox" /> 我已在现场核对上次操作后的柜门状态</label>
+        <div class="lock-dialog-actions">
+          <button value="cancel" class="secondary" autofocus>取消</button>
+          <button value="unlock" id="lock-confirm-unlock">确认开锁</button>
+        </div>
+      </form>
     </dialog>
   </body>
 </html>

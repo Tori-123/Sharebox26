@@ -5,7 +5,12 @@
       <view class="close" data-act="close" bindtap="tap">×</view>
     </view>
     <block wx:if="{{sheet==='accounts'}}">
-      <block wx:if="{{demo}}">
+      <block wx:if="{{physical}}">
+        <view class="sub">管理员账号。登录后可补货，并按原协议控制已接通的柜门锁。</view>
+        <input class="field" password="true" value="{{pin}}" placeholder="请输入管理员值班码" data-field="pin" bindinput="input"/>
+        <view class="btn" bindtap="tap" data-act="login" data-id="staff">进入管理工作台</view>
+      </block>
+      <block wx:elif="{{demo}}">
         <view class="sub">本机演示 · 支付与柜门均为模拟。切换身份可测试排队或运营验收。</view>
         <view wx:for="{{accounts}}" wx:key="id" class="menu row" bindtap="tap" data-act="{{item.staff?'staffLogin':'login'}}" data-id="{{item.id}}">{{item.name}}<text>›</text></view>
         <block wx:if="{{staffLogin}}">
@@ -52,7 +57,7 @@
         <view wx:if="{{selected.own}}" class="sub">这是你发布的商品</view>
         <view wx:elif="{{me.limited}}" class="sub">当前信誉受限，请查看信誉明细</view>
         <block wx:elif="{{!selected.rent && !queue}}">
-          <view class="btn" data-act="{{demo?'join':'scan'}}" bindtap="tap">{{demo?'模拟扫码排队':'扫码排队购买'}}</view>
+          <view class="btn" data-act="{{physical?'tab':demo?'join':'scan'}}" data-id="grid" bindtap="tap">{{physical?'查看柜体':demo?'模拟扫码排队':'扫码排队购买'}}</view>
         </block>
         <view class="hint" wx:elif="{{!selected.rent && queue.ahead}}">前方还有 {{queue.ahead}} 人，轮到后请重新核对库存</view>
         <view class="btn" wx:elif="{{!quote}}" data-act="quote" bindtap="tap">{{selected.rent?'计算租金':'核对订单'}}</view>

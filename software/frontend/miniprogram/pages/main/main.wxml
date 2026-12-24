@@ -3,9 +3,9 @@
   <view wx:if="{{!me}}" class="welcome">
     <image class="welcome-art" src="/assets/cabinet.svg" mode="aspectFit"/>
     <view class="title">Sharebox 共享盒子</view>
-    <view class="sub">{{ready?'登录后查看校园好物':(error?'还没连上服务':'正在连接校园柜…')}}</view>
+    <view class="sub">{{ready?(physical?'管理员登录后管理柜门和补货':'登录后查看校园好物'):(error?'还没连上服务':'正在连接校园柜…')}}</view>
     <view wx:if="{{!ready && error}}" class="btn" bindtap="tap" data-act="retry">重新连接</view>
-    <view wx:if="{{ready}}" class="btn" bindtap="tap" data-act="{{demo?'sheet':'login'}}" data-id="accounts">{{demo?'选择演示账号':'微信登录'}}</view>
+    <view wx:if="{{ready}}" class="btn" bindtap="tap" data-act="{{physical||demo?'sheet':'login'}}" data-id="accounts">{{physical?'管理员登录':demo?'选择演示账号':'微信登录'}}</view>
   </view>
   <block wx:if="{{me}}">
     <view class="top row">
@@ -14,16 +14,17 @@
         <view class="strong">{{boxInfo.name}} <text class="arrow">⌄</text></view>
         <view class="dot {{boxInfo.online?'':'off'}}"></view>
       </view>
-      <view class="small chip" bindtap="tap" data-act="sheet" data-id="accounts">{{me.name}} {{demo?'· 模拟':''}}</view>
+      <view class="small chip" bindtap="tap" data-act="sheet" data-id="accounts">{{me.name}} {{physical?'· 实体柜':demo?'· 模拟':''}}</view>
     </view>
+    <view wx:if="{{delayLeft}}" class="error">{{delayLeft}} 秒后开锁</view>
     <view wx:if="{{!v.online}}" class="error">设备离线或检修中 · 无法开门，遇到归还问题请登记故障</view>
     <view wx:if="{{me.limited}}" class="error" data-act="tab" data-id="user" data-value="score" bindtap="tap">信誉受限 · 已暂停购买及新租借，查看原因 ›</view>
     <view wx:if="{{move}}" class="actioncard">
       <view class="row"><view class="h">{{move.cell}} · {{move.label}}</view><view>{{move.status}}</view></view>
       <view class="caption">{{move.title}} · {{move.state==='closed'?'请核对实际交接结果':move.state==='open'?'操作后请关门':'请留在柜前，有问题联系值班员'}}</view>
       <view class="buttons" wx:if="{{demo && move.state==='open'}}">
-        <view class="btn light" bindtap="tap" data-act="demoClose" data-id="{{move.id}}">模拟关门</view>
-        <view class="btn ghost" bindtap="tap" data-act="demoFail" data-id="{{move.id}}">模拟未取放</view>
+        <view class="btn light" bindtap="tap" data-act="demoClose" data-id="{{move.id}}">{{physical?'确认已关门':'模拟关门'}}</view>
+        <view wx:if="{{!physical}}" class="btn ghost" bindtap="tap" data-act="demoFail" data-id="{{move.id}}">模拟未取放</view>
       </view>
       <view wx:if="{{move.state==='closed'}}" class="btn light" bindtap="tap" data-act="confirm" data-id="{{move.id}}">确认已{{move.label}}</view>
     </view>
@@ -42,7 +43,7 @@
         <view class="hero-title">校园共享柜</view>
         <view class="summary">{{total}} 件可选 · {{cells.length}} 个格口</view>
         <view class="scan" bindtap="tap" data-act="{{queue?'tab':demo?'demoScan':'scan'}}" data-id="grid">
-          <image class="ico" src="/assets/scan.svg"/>{{queue?'查看柜体':demo?'模拟扫柜体码':'扫柜体码'}}
+          <image class="ico" src="/assets/scan.svg"/>{{queue||physical?'查看柜体':demo?'模拟扫柜体码':'扫柜体码'}}
         </view>
       </view>
       <view class="heading row"><view class="title">柜内好物</view>
@@ -71,7 +72,7 @@
         </view>
       </view>
       <view class="row legend"><text class="zA">A 日用品</text><text class="zT">T 同学交易</text><text class="zB">B 雨伞</text><text class="zC">C 纸本</text></view>
-      <view class="btn" wx:if="{{!queue && !me.staff && !me.limited && v.online}}" bindtap="tap" data-act="{{demo?'demoScan':'scan'}}">{{demo?'模拟扫柜体码':'扫柜体码'}}</view>
+      <view class="btn" wx:if="{{!queue && !me.staff && !me.limited && v.online}}" bindtap="tap" data-act="{{physical?'tab':demo?'demoScan':'scan'}}" data-id="grid">{{physical?'查看柜体':demo?'模拟扫柜体码':'扫柜体码'}}</view>
     </block>
     <include src="personal.wxml"/>
     <include src="ops.wxml"/>

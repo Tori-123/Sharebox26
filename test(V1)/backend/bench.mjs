@@ -15,6 +15,7 @@ export class BenchError extends Error {
 export function createBench({
   mode, deviceId, channels, now = () => performance.now(),
   wallTime = () => new Date().toISOString(), log = () => {}, allowed = () => channels,
+  onlineMs = 3500, queueMs = 5000, resultMs = 8000,
 }) {
   const instanceId = randomUUID();
   const operations = new Map();
@@ -23,7 +24,7 @@ export function createBench({
   let lastSeen = -Infinity;
   let current = null;
 
-  const online = () => now() - lastSeen < 3500;
+  const online = () => now() - lastSeen < onlineMs;
   const pending = () => current && ['queued', 'dispatched'].includes(current.status);
   const view = ({ id, channel, status, doorState, updatedAt, reason }) => ({
     id, channel, status, doorState, updatedAt, reason,
@@ -69,7 +70,7 @@ export function createBench({
     if (!online()) throw new BenchError(409, 'offline');
     if (operations.size >= 2048) throw new BenchError(503, 'session_full');
 
-    current = { id, channel: requestedChannel, deadline: now() + 5000 };
+    current = { id, channel: requestedChannel, deadline: now() + queueMs };
     operations.set(id, current);
     update(current, 'queued');
     return view(current);
@@ -97,7 +98,7 @@ export function createBench({
       return { command: null };
     }
     current.bootId = bootId;
-    current.deadline = now() + 8000;
+    current.deadline = now() + resultMs;
     update(current, 'dispatched');
     return { command: { id: current.id, action: 'unlock', channel: current.channel, ttlMs } };
   }

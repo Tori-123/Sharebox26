@@ -52,6 +52,12 @@
   </block>
   <block wx:if="{{ops && opsSection==='doors'}}">
   <view class="heading row"><view class="h">格口巡检</view><view class="pill" data-act="pause" data-kind="{{ops.paused?'resume':'pause'}}" bindtap="tap">{{ops.paused?'恢复整柜':'整柜停用'}}</view></view>
+  <view class="sub" wx:if="{{physical}}">{{bench.online?'设备在线':'设备离线'}} · 开锁协议与现场锁控板一致</view>
+  <view class="error" wx:if="{{physical && bench.inspectionRequired}}">上次开锁结果未知，请先现场核对柜门。</view>
+  <view wx:if="{{physical && bench.inspectionRequired}}" class="btn light" bindtap="tap" data-act="inspectLock">已现场核对柜门</view>
+  <view class="buttons" wx:if="{{physical}}">
+    <view wx:for="{{cells}}" wx:key="id" class="pill primary" bindtap="tap" data-act="unlock" data-id="{{item.channel}}">开锁 {{item.id}} · 通道 {{item.channel}}</view>
+  </view>
   <view class="buttons">
     <view wx:for="{{cells}}" wx:key="id" class="pill {{item.blocked?'alert':''}}" bindtap="tap" data-act="maintenance" data-id="{{item.id}}" data-kind="{{item.blocked?'enable':'block'}}">{{item.id}} {{item.blocked?'恢复':'停用'}}</view>
   </view>

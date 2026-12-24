@@ -37,7 +37,7 @@ export function init(s, config, now) {
       id: b.id,
       name: b.name,
       seq: 0,
-      seen: config.demo ? now : 0,
+      seen: config.physical ? 0 : config.demo ? now : 0,
       blocked: [],
       paused: false,
     })

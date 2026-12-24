@@ -69,7 +69,8 @@ export function perform(s, sql, cfg, user, now, p) {
   const buyer = () => check(o && o.box === box && o.uid === uid, '无权访问此订单', 403)
   const door = (purpose, x, order) => {
     available()
-    return { move: enqueue(s, b, user, now, purpose, x, order, doors).id }
+    const move = enqueue(s, b, user, now, purpose, x, order, doors)
+    return { move: move.id, cell: move.cell }
   }
   const noMove = (x) =>
     check(!s.moves.some((m) => !m.end && m.item === x), '请先核实并完成当前开门操作')
